@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>상담 관리 · EGP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#f4f2fb}.box{max-width:1000px;margin:0 auto;padding:24px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top .logo{background:var(--navy);padding:4px 14px;border-radius:10px}
+.login{max-width:340px;margin:80px auto;background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.login input,.row input,.row select,.row textarea{font:inherit;border:1px solid #d9d3ec;border-radius:10px;padding:10px 12px;width:100%}
+.b{border:0;cursor:pointer;background:var(--navy);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:10px 20px}
+.b.s{background:#fff;color:var(--navy);border:1px solid #cfc8e8;padding:6px 14px;font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs .b.on{background:var(--pur-d)}
+.card2{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px;box-shadow:0 4px 14px rgba(28,31,43,.05)}
+.card2 .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.card2 h3{margin:4px 0}.msg{white-space:pre-wrap;background:#faf8ff;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.row{display:grid;grid-template-columns:140px 1fr auto;gap:8px;align-items:start}
+.st{font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}.st.new{background:var(--lime)}.st.doing{background:#ffe3a3}.st.done{background:#e3e3ea}
+.err{color:#c0392b;font-size:13px}.hide{display:none}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<div id="L" class="login"><span class="logo" style="background:var(--navy);width:fit-content;padding:4px 14px;border-radius:10px">EGP</span><b>상담 관리자 로그인</b>
+<input id="em" type="email" placeholder="이메일" autocomplete="username"><input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+<button class="b" id="go">로그인</button><div class="err" id="le"></div></div>
+<div id="A" class="box hide"><div class="top"><span class="logo">EGP</span><div><span id="who" style="font-size:13px;margin-right:10px"></span><button class="b s" id="out">로그아웃</button></div></div>
+<div class="tabs" id="tabs"></div><div id="list"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+(function(){
+var C=window.EGP||{};var $=function(i){return document.getElementById(i)};
+if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY){$('le').textContent='config.js에 Supabase 값이 설정되지 않았습니다.';$('go').disabled=true;return}
+var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+var ST={new:'신규',doing:'처리중',done:'완료'},filter='all',rows=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+async function show(){
+ var u=(await sb.auth.getUser()).data.user;
+ if(!u){$('L').classList.remove('hide');$('A').classList.add('hide');return}
+ var ok=await sb.rpc('is_admin');
+ if(!ok.data){$('le').textContent='관리자 권한이 없는 계정입니다.';await sb.auth.signOut();return}
+ $('L').classList.add('hide');$('A').classList.remove('hide');$('who').textContent=u.email;load()}
+async function load(){
+ var r=await sb.from('inquiries').select('*').order('created_at',{ascending:false});
+ if(r.error){$('list').textContent='불러오기 실패: '+r.error.message;return}
+ rows=r.data;draw()}
+function draw(){
+ var tabs=$('tabs');tabs.textContent='';
+ [['all','전체']].concat(Object.entries(ST)).forEach(function(p){
+  var n=p[0]=='all'?rows.length:rows.filter(function(x){return x.status==p[0]}).length;
+  var b=el('button','b s'+(filter==p[0]?' on':''),p[1]+' '+n);if(filter==p[0])b.className='b on';
+  b.onclick=function(){filter=p[0];draw()};tabs.appendChild(b)});
+ var list=$('list');list.textContent='';
+ var v=rows.filter(function(x){return filter=='all'||x.status==filter});
+ if(!v.length){list.appendChild(el('p','',"신청이 없습니다."));return}
+ v.forEach(function(x){
+  var c=el('div','card2'),h=el('div','h');
+  h.appendChild(el('span','',new Date(x.created_at).toLocaleString('ko-KR')));h.appendChild(el('span','st '+x.status,ST[x.status]));c.appendChild(h);
+  c.appendChild(el('h3','',x.company+' · '+x.name));
+  var meta=el('div','h');meta.appendChild(el('span','','연락처 '+x.phone+' · 업종 '+x.industry));if(x.url)meta.appendChild(el('span','','홈페이지 '+x.url));c.appendChild(meta);
+  if(x.message)c.appendChild(el('div','msg',x.message));
+  var row=el('div','row'),sel=el('select');Object.entries(ST).forEach(function(p){var o=el('option','',p[1]);o.value=p[0];if(p[0]==x.status)o.selected=true;sel.appendChild(o)});
+  var memo=el('textarea');memo.rows=2;memo.placeholder='메모';memo.value=x.memo||'';
+  var box=el('div');var sv=el('button','b','저장');var dl=el('button','b s','삭제');dl.style.marginTop='6px';box.appendChild(sv);box.appendChild(dl);
+  sv.onclick=async function(){var e=await sb.from('inquiries').update({status:sel.value,memo:memo.value||null}).eq('id',x.id);if(e.error)alert('저장 실패: '+e.error.message);else load()};
+  dl.onclick=async function(){if(!confirm('삭제할까요? 되돌릴 수 없습니다.'))return;var e=await sb.from('inquiries').delete().eq('id',x.id);if(e.error)alert('삭제 실패: '+e.error.message);else load()};
+  row.appendChild(sel);row.appendChild(memo);row.appendChild(box);c.appendChild(row);list.appendChild(c)})}
+$('go').onclick=async function(){$('le').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(r.error)$('le').textContent='로그인 실패: '+r.error.message;else show()};
+$('out').onclick=async function(){await sb.auth.signOut();show()};
+show()})();
+</script></body></html>

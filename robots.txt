@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /thanks.html
+
+Sitemap: https://medisite.shop/sitemap.xml
