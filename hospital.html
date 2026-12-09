@@ -21,7 +21,7 @@
 <body>
 <header class="hd"><div class="wrap">
  <a class="logo" href="index.html">EGP</a>
- <nav><a href="index.html">홈</a><a href="#service">서비스</a><a href="#plan">패키지</a><a href="#faq">FAQ</a><a class="btn lime" href="#contact">무료 상담</a></nav>
+ <nav><a href="index.html">홈</a><a href="#service">서비스</a><a href="#sample">샘플</a><a href="#plan">패키지</a><a href="#faq">FAQ</a><a class="btn lime" href="#contact">무료 상담</a></nav>
 </div></header>
 
 <main id="top">
@@ -51,6 +51,23 @@
   <div class="card"><span class="no">03</span><h3>관리자 페이지</h3><p>배너, 영상, 언론보도, 공지·소식을 병원이 직접 수정합니다. 이미지 업로드도 가능합니다.</p></div>
   <div class="card"><span class="no">04</span><h3>콘텐츠 제작</h3><p>숏츠를 제작하고 블로그에 연동해 자동 발행하며, 해외 검색 노출까지 이어갑니다. <a class="lnk" href="#blog" data-modal="blog">자세히 보기 ↗</a></p></div>
  </div>
+</div></section>
+
+<section id="sample" style="background:#faf8ff"><div class="wrap">
+ <div class="eyebrow">SAMPLE</div>
+ <h2>제작 <em>샘플</em></h2>
+ <p class="sub">병원명과 인물 정보는 비공개 처리한 샘플 화면입니다. 눌러서 크게 볼 수 있습니다.</p>
+ <div class="samples">
+  <a class="sample" href="#sample" data-modal="s-home">
+   <img src="assets/sample-homepage-thumb.webp" width="662" height="430" loading="lazy" alt="병원 홈페이지 샘플 화면(병원명·인물 비공개 처리)">
+   <div class="sample-b"><h3>홈페이지 샘플</h3><div class="lc2"><span>1개국어</span><span>3개국어</span><span>10개국어</span></div><span class="lnk">크게 보기 ↗</span></div>
+  </a>
+  <a class="sample" href="#sample" data-modal="s-blog">
+   <img src="assets/sample-blog-thumb.webp" width="1200" height="779" loading="lazy" alt="병원 블로그 샘플 화면(병원명·인물 비공개 처리)">
+   <div class="sample-b"><h3>블로그 샘플</h3><div class="lc2"><span>1개국어</span><span>3개국어</span><span>10개국어</span></div><span class="lnk">크게 보기 ↗</span></div>
+  </a>
+ </div>
+ <p class="note">※ 샘플 화면의 병원명, 인물, 연락처는 모자이크 처리했습니다. 실제 제작 결과는 병원 자료에 따라 달라집니다.</p>
 </div></section>
 
 <section id="plan" style="background:#faf8ff"><div class="wrap">
@@ -106,6 +123,14 @@
  <div class="lc"><b>PREMIUM</b><span>한국어</span><span>영어</span><span>중국어 간체</span><span>중국어 번체</span><span>일본어</span><span>몽골어</span><span>베트남어</span><span>러시아어</span><span>태국어</span><span>인도네시아어</span><span>아랍어</span></div>
  <p class="note">※ 번역 내용과 발행 방식은 계약 시 협의합니다. 검색·AI 답변 노출은 보장하지 않습니다.</p>
 </dialog>
+<dialog id="s-home" class="modal wide" aria-label="병원 홈페이지 샘플">
+ <button class="x" type="button" aria-label="닫기" data-close>×</button>
+ <img src="assets/sample-homepage.webp" width="662" height="2000" loading="lazy" alt="병원 홈페이지 샘플 전체 화면(병원명·인물 비공개 처리)">
+</dialog>
+<dialog id="s-blog" class="modal wide" aria-label="병원 블로그 샘플">
+ <button class="x" type="button" aria-label="닫기" data-close>×</button>
+ <img src="assets/sample-blog.webp" width="1200" height="1349" loading="lazy" alt="병원 블로그 샘플 전체 화면(병원명·인물 비공개 처리)">
+</dialog>
 </main>
 
 <footer class="ft"><div class="wrap">
@@ -117,12 +142,10 @@
  <div class="info">상호 주식회사 이지피 · 대표자 김우형 · 사업자등록번호 653-87-02666<br>주소 서울특별시 강남구 역삼동 680-1 4층<br>© 2026 EGP. All rights reserved.</div>
 </div></footer>
 <script>
-(function(){var d=document.getElementById('blog');if(!d||!d.showModal)return;
-function open(e){if(e)e.preventDefault();d.showModal()}
-document.querySelectorAll('[data-modal="blog"]').forEach(function(a){a.addEventListener('click',open)});
-d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()});
-if(location.hash==='#blog'){history.replaceState(null,'',location.pathname+location.search);}
-})();
+(function(){if(!window.HTMLDialogElement)return;
+document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById(a.getAttribute('data-modal'));if(d&&d.showModal)d.showModal()})});
+document.querySelectorAll('dialog.modal').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()})});
+if(/^#(blog|sample|s-)/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}})();
 </script>
 </body>
 </html>

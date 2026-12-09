@@ -173,3 +173,16 @@ body:has(dialog[open]){overflow:hidden}
 .chat-a .fade{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
 .hero-img.chatcard .cap{position:static;border-radius:0;background:#faf8ff;border-top:1px solid #ece7fa;text-align:center;line-height:1.5;padding:9px 14px;font-size:11px;color:var(--mute);font-weight:600}
 @media(max-width:760px){.chat-q{font-size:13px;margin-left:24px}.chat-a{font-size:13px;padding:12px 16px 0}}
+
+#sample{scroll-margin-top:60px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sample{display:block;background:#fff;border:1px solid #e6e2f3;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(109,63,209,.07);transition:.15s}
+.sample:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(109,63,209,.14)}
+.sample img{display:block;width:100%;height:auto;aspect-ratio:662/430;object-fit:cover;object-position:top;border-bottom:1px solid #eee9f8}
+.sample-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.sample-b h3{font-size:17px}
+.lc2{display:flex;gap:6px;flex-wrap:wrap}.lc2 span{background:var(--pur-xl);color:var(--pur-d);font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px}
+.sample-b .lnk{font-size:13px;font-weight:700}
+dialog.modal.wide{max-width:900px;padding:44px 14px 14px}
+dialog.modal.wide img{display:block;width:100%;height:auto;border-radius:10px}
+@media(max-width:760px){.samples{grid-template-columns:1fr}dialog.modal.wide{padding:44px 8px 8px}}
