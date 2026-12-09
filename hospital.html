@@ -22,7 +22,8 @@
 <header class="hd"><div class="wrap">
  <a class="logo" href="index.html">EGP</a>
  <nav><a href="index.html">홈</a><a href="#service">서비스</a><a href="#plan">패키지</a><a href="#faq">FAQ</a><a class="btn lime" href="#contact">무료 상담</a></nav>
-</div></header>
+<button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+</div><div class="mpanel" id="mnav" hidden><a href="index.html">홈</a><a href="#service">서비스</a><a href="#plan">패키지</a><a href="#faq">FAQ</a></div></header>
 
 <main id="top">
 <div class="hero">
@@ -150,6 +151,15 @@
 document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById(a.getAttribute('data-modal'));if(d&&d.showModal)d.showModal()})});
 document.querySelectorAll('dialog.modal').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='IMG'||e.target.hasAttribute('data-close'))d.close()})});
 if(/^#(blog|sample|s-)/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}})();
+</script>
+<script>
+(function(){var b=document.querySelector('.mbtn'),p=document.getElementById('mnav');if(!b||!p)return;
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');b.classList.toggle('on',o)}
+b.addEventListener('click',function(){set(p.hidden)});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('.hd'))set(false)});
+window.addEventListener('resize',function(){if(innerWidth>760)set(false)})})();
 </script>
 </body>
 </html>
