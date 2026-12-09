@@ -126,10 +126,12 @@
 <dialog id="s-home" class="modal wide" aria-label="병원 홈페이지 샘플">
  <button class="x" type="button" aria-label="닫기" data-close>×</button>
  <img src="assets/sample-homepage.webp" width="662" height="2000" loading="lazy" alt="병원 홈페이지 샘플 전체 화면(병원명·인물 비공개 처리)">
+ <button class="closeb" type="button" data-close>닫기</button>
 </dialog>
 <dialog id="s-blog" class="modal wide" aria-label="병원 블로그 샘플">
  <button class="x" type="button" aria-label="닫기" data-close>×</button>
  <img src="assets/sample-blog.webp" width="1200" height="1349" loading="lazy" alt="병원 블로그 샘플 전체 화면(병원명·인물 비공개 처리)">
+ <button class="closeb" type="button" data-close>닫기</button>
 </dialog>
 </main>
 
@@ -144,7 +146,7 @@
 <script>
 (function(){if(!window.HTMLDialogElement)return;
 document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById(a.getAttribute('data-modal'));if(d&&d.showModal)d.showModal()})});
-document.querySelectorAll('dialog.modal').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()})});
+document.querySelectorAll('dialog.modal').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='IMG'||e.target.hasAttribute('data-close'))d.close()})});
 if(/^#(blog|sample|s-)/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}})();
 </script>
 </body>
