@@ -121,7 +121,8 @@
 function open(e){if(e)e.preventDefault();d.showModal()}
 document.querySelectorAll('[data-modal="blog"]').forEach(function(a){a.addEventListener('click',open)});
 d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()});
-if(location.hash==='#blog')open();})();
+if(location.hash==='#blog'){history.replaceState(null,'',location.pathname+location.search);}
+})();
 </script>
 </body>
 </html>
