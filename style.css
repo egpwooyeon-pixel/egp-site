@@ -133,3 +133,16 @@ form.inq button{border:0;cursor:pointer;background:var(--navy);color:#fff;font:i
 @media(max-width:760px){.worry ul li.ind{margin-left:0}.worry{gap:18px}.worry h2{font-size:24px}}
 form.inq .agree{display:block;line-height:1.6}
 form.inq .agree input{width:auto;display:inline-block;vertical-align:-2px;margin-right:6px}
+
+#blog{scroll-margin-top:60px}#plan{scroll-margin-top:60px}
+.lnk{color:var(--pur-d);text-decoration:underline;text-underline-offset:3px}
+.tr .k small .lnk{font-size:12px;font-weight:600}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:10px;margin-bottom:26px}
+.flow>div{flex:1;background:var(--pur-xl);border-radius:16px;padding:18px 16px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.flow i{font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin:0 auto 4px}
+.flow b{font-size:15px}.flow span{font-size:12px;color:var(--mute)}
+.flow>em{align-self:center;font-style:normal;font-weight:900;color:var(--pur-d)}
+.lc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px;font-size:13px}
+.lc b{background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;margin-right:4px}
+.lc span{background:#fff;border:1px solid #e1dcf2;border-radius:999px;padding:4px 12px}
+@media(max-width:760px){.flow{flex-direction:column}.flow>em{transform:rotate(90deg)}}
