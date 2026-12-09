@@ -100,7 +100,7 @@
   <p class="hp"><label>비워두세요 <input name="bot-field"></label></p>
   <label>업체명 *<input name="company" required></label>
   <label>담당자 *<input name="name" required></label>
-  <label>연락처 *<input name="phone" placeholder="010-0000-0000" required></label>
+  <label>연락처 *<input name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" required pattern="[0-9+()\- ]{7,30}" title="숫자와 하이픈으로 연락처를 입력해 주세요 (예: 010-1234-5678)"></label>
   <label>진료과 *<select name="industry" required><option value="">선택해 주세요</option><option>피부과</option><option>성형외과</option><option>치과</option><option>안과</option><option>한의원</option><option>정형외과</option><option>산부인과</option><option>비뇨의학과</option><option>내과</option><option>이비인후과</option><option>기타 진료과</option></select></label>
   <label class="full">홈페이지 주소 (선택)<input name="url" placeholder="예) egp.kr"></label>
   <label class="full">문의 내용 (선택)<textarea name="message"></textarea></label>
@@ -128,7 +128,7 @@ var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 f.addEventListener('submit',async function(e){e.preventDefault();var d=new FormData(f);if(d.get('bot-field'))return;
 var b=f.querySelector('button');b.disabled=true;
 var r=await sb.from('inquiries').insert({company:d.get('company'),name:d.get('name'),phone:d.get('phone'),industry:d.get('industry'),url:d.get('url')||null,message:d.get('message')||null});
-if(r.error){b.disabled=false;alert('접수에 실패했습니다. 잠시 후 다시 시도하거나 wy.kim@egp.kr 로 연락해 주세요.');return}
+if(r.error){console.error('inquiry insert failed',r.error);b.disabled=false;alert('접수에 실패했습니다. 잠시 후 다시 시도하거나 wy.kim@egp.kr 로 연락해 주세요.');return}
 location.href='thanks.html'})})();
 </script>
 </body></html>
