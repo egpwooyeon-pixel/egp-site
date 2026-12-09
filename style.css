@@ -125,3 +125,11 @@ form.inq button{border:0;cursor:pointer;background:var(--navy);color:#fff;font:i
 .pill{display:block;width:fit-content;margin:0 auto 22px;background:var(--lime);border-radius:999px;font-size:12px;font-weight:800;padding:6px 16px}
 @media(max-width:760px){.chips3,.s3,.g4,form.inq{grid-template-columns:1fr}.demo .q{max-width:100%}}
 .cap{color:var(--navy);font-weight:700;font-size:11px;line-height:1.4}
+
+.band h2,.worry h2{text-align:left;margin:0}
+.worry ul li{background:#fff;border-radius:16px;padding:18px 22px;font-weight:800;font-size:15px;box-shadow:0 5px 0 rgba(28,31,43,.14)}
+.worry ul li.ind{margin-left:30px}
+.worry ul{min-width:0}
+@media(max-width:760px){.worry ul li.ind{margin-left:0}.worry{gap:18px}.worry h2{font-size:24px}}
+form.inq .agree{display:block;line-height:1.6}
+form.inq .agree input{width:auto;display:inline-block;vertical-align:-2px;margin-right:6px}
