@@ -217,3 +217,9 @@ dialog.modal.wide img{cursor:zoom-out}
  .mpanel a:last-child{border-bottom:0}
  .mpanel a:active{color:var(--lime)}
 }
+/* 주력 메뉴 강조 */
+.hd nav a.hl{background:rgba(198,245,91,.12);border:1.5px solid var(--lime);color:var(--lime);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.hd nav a.hl:hover{background:var(--lime);color:var(--navy)}
+.mpanel a.hl{background:var(--pur-d);border:0;border-radius:14px;margin:8px 0;padding:17px 16px}
+.mpanel a.hl::after{color:var(--lime)}
+@media(max-width:760px){.hd nav a.hl{display:none}}
