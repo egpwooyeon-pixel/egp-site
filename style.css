@@ -192,3 +192,7 @@ dialog.modal.wide .closeb{display:block;width:100%;margin-top:12px;border:0;bord
 dialog.modal.wide img{cursor:zoom-out}
 @media(max-width:760px){dialog.modal.wide{padding:0 8px 8px}}
 #sample[hidden],dialog.modal:not([open]){display:none!important}
+.stabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 22px}
+.stabs button{border:1.5px solid var(--pur-d);background:#fff;color:var(--pur-d);font-weight:800;font-size:14px;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;font-family:inherit;transition:.15s}
+.stabs button:hover{background:var(--pur-d);color:#fff}
+@media(max-width:760px){.stabs{flex-direction:column}.stabs button{width:100%}}
