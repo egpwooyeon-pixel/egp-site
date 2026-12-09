@@ -196,3 +196,4 @@ dialog.modal.wide img{cursor:zoom-out}
 .stabs button{border:1.5px solid var(--pur-d);background:#fff;color:var(--pur-d);font-weight:800;font-size:14px;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;font-family:inherit;transition:.15s}
 .stabs button:hover{background:var(--pur-d);color:#fff}
 @media(max-width:760px){.stabs{flex-direction:column}.stabs button{width:100%}}
+.free{display:inline-block;background:var(--lime);color:var(--navy);font-weight:900;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:3px 10px}
