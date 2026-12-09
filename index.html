@@ -119,6 +119,10 @@
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
 <script>
+(function(){var f=document.querySelector('form.inq');if(!f)return;var C0=window.EGP||{};if(C0.SUPABASE_URL&&C0.SUPABASE_ANON_KEY&&window.supabase)return;
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);if(d.get('bot-field'))return;
+var b=f.querySelector('button');b.disabled=true;
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()}).then(function(r){if(!r.ok)throw new Error(r.status);location.href='thanks.html'}).catch(function(){b.disabled=false;alert('접수에 실패했습니다. 잠시 후 다시 시도하거나 wy.kim@egp.kr 로 연락해 주세요.')})})})();
 (function(){var f=document.querySelector('form.inq'),C=window.EGP||{};if(!f||!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase)return;
 var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 f.addEventListener('submit',async function(e){e.preventDefault();var d=new FormData(f);if(d.get('bot-field'))return;
