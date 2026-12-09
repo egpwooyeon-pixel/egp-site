@@ -223,3 +223,10 @@ dialog.modal.wide img{cursor:zoom-out}
 .mpanel a.hl{background:var(--pur-d);border:0;border-radius:14px;margin:8px 0;padding:17px 16px}
 .mpanel a.hl::after{color:var(--lime)}
 @media(max-width:760px){.hd nav a.hl{display:none}}
+.mhl{display:none}
+@media(max-width:760px){
+ .mhl{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px;background:var(--pur-d);color:#fff;font-weight:800;font-size:14px;text-align:center}
+ .mhl span{color:var(--lime);font-size:16px}
+ .mhl:active{background:#5a31b8}
+}
+@media(max-width:760px){.mpanel a.hl{display:none}}
