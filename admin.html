@@ -54,7 +54,7 @@ function draw(){
   var c=el('div','card2'),h=el('div','h');
   h.appendChild(el('span','',new Date(x.created_at).toLocaleString('ko-KR')));h.appendChild(el('span','st '+x.status,ST[x.status]));c.appendChild(h);
   c.appendChild(el('h3','',x.company+' · '+x.name));
-  var meta=el('div','h');meta.appendChild(el('span','','연락처 '+x.phone+' · 업종 '+x.industry));if(x.url)meta.appendChild(el('span','','홈페이지 '+x.url));c.appendChild(meta);
+  var meta=el('div','h');meta.appendChild(el('span','','연락처 '+x.phone+' · 진료과 '+x.industry));if(x.url)meta.appendChild(el('span','','홈페이지 '+x.url));c.appendChild(meta);
   if(x.message)c.appendChild(el('div','msg',x.message));
   var row=el('div','row'),sel=el('select');Object.entries(ST).forEach(function(p){var o=el('option','',p[1]);o.value=p[0];if(p[0]==x.status)o.selected=true;sel.appendChild(o)});
   var memo=el('textarea');memo.rows=2;memo.placeholder='메모';memo.value=x.memo||'';
