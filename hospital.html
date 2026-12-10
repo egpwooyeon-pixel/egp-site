@@ -137,7 +137,13 @@
 </dialog>
 <dialog id="s-home" class="modal wide" aria-label="병원 홈페이지 샘플">
  <button class="x" type="button" aria-label="닫기" data-close>×</button>
- <img src="assets/sample-homepage.webp" width="662" height="2000" loading="lazy" alt="병원 홈페이지 샘플 전체 화면(병원명·인물 비공개 처리)">
+ <div class="bkbar"><button type="button" class="pv" aria-label="이전 페이지">‹</button><span class="pgn" role="status" aria-live="polite"></span><button type="button" class="nx" aria-label="다음 페이지">›</button></div>
+ <div class="book" aria-label="홈페이지 샘플 페이지 넘기기">
+  <div class="pgx" data-t="홈페이지 샘플"><img src="assets/sample-homepage.webp" width="662" height="2000" loading="lazy" alt="병원 홈페이지 샘플 전체 화면(병원명·인물 비공개 처리)"></div>
+  <div class="pgx alt" data-t="디자인 시안 · 홈"><img src="assets/tpl-c-1.webp" width="840" height="4145" loading="lazy" alt="병원 홈페이지 디자인 시안 홈 화면(병원명·인물 비공개 처리)"></div>
+  <div class="pgx alt" data-t="디자인 시안 · 칼럼"><img src="assets/tpl-c-2.webp" width="840" height="2612" loading="lazy" alt="병원 홈페이지 디자인 시안 칼럼 화면(병원명·인물 비공개 처리)"></div>
+ </div>
+ <p class="bkhint">좌우 화살표나 옆으로 밀어서 넘길 수 있습니다.</p>
  <button class="closeb" type="button" data-close>닫기</button>
 </dialog>
 <dialog id="s-blog" class="modal wide" aria-label="병원 블로그 샘플">
@@ -159,7 +165,14 @@
 <script>
 (function(){if(!window.HTMLDialogElement)return;
 document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById(a.getAttribute('data-modal'));if(d&&d.showModal)d.showModal()})});
-document.querySelectorAll('dialog.modal').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='IMG'||e.target.hasAttribute('data-close'))d.close()})});
+document.querySelectorAll('dialog.modal').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||(e.target.tagName==='IMG'&&!e.target.closest('.book'))||e.target.hasAttribute('data-close'))d.close()})});
+(function(){var d=document.getElementById('s-home');if(!d)return;var pages=[].slice.call(d.querySelectorAll('.pgx')),lab=d.querySelector('.pgn'),pv=d.querySelector('.pv'),nx=d.querySelector('.nx'),book=d.querySelector('.book'),i=0,x0=0,y0=0;
+function go(n){if(n<0||n>=pages.length)return;i=n;pages.forEach(function(p,k){p.classList.toggle('past',k<i);p.classList.toggle('cur',k===i);p.style.zIndex=pages.length-k;p.setAttribute('aria-hidden',k===i?'false':'true')});lab.textContent=(i+1)+' / '+pages.length+' · '+pages[i].getAttribute('data-t');pv.disabled=i===0;nx.disabled=i===pages.length-1}
+pv.addEventListener('click',function(){go(i-1)});nx.addEventListener('click',function(){go(i+1)});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1)});
+book.addEventListener('touchstart',function(e){var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+book.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy))go(dx<0?i+1:i-1)},{passive:true});
+d.addEventListener('close',function(){go(0)});go(0)})();
 if(/^#(blog|sample|s-)/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}})();
 </script>
 <script>
