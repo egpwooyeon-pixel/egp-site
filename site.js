@@ -1,0 +1,30 @@
+/* 공개 페이지: 관리자에서 저장한 설정(공지 배너·색상·문구·회사 정보)을 적용하고, 켜져 있을 때만 방문 통계를 기록합니다. */
+(function(){
+var C=window.EGP||{},U=C.SUPABASE_URL,K=C.SUPABASE_ANON_KEY;if(!U||!K)return;
+var host=location.hostname;if(host==='localhost'||host==='127.0.0.1'||location.protocol==='file:')return;
+var CK='egp_site_cache',HEX=/^#[0-9a-fA-F]{6}$/;
+function lines(el,t){if(!el||typeof t!=='string'||!t.trim())return;el.textContent='';t.split('\n').forEach(function(s,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(s))})}
+function safeUrl(u){return typeof u==='string'&&(/^https?:\/\//i.test(u)||/^\/[^\/]/.test(u)||/^#/.test(u))?u:''}
+function banner(b){var old=document.getElementById('egp-banner');if(old)old.remove();
+ if(!b||!b.on||typeof b.text!=='string'||!b.text.trim())return;
+ var d=document.createElement('div');d.id='egp-banner';d.setAttribute('role','status');
+ d.style.cssText='text-align:center;padding:10px 16px;font-size:14px;font-weight:700;line-height:1.5;background:'+(HEX.test(b.bg)?b.bg:'#c6f55b')+';color:'+(HEX.test(b.color)?b.color:'#1c1f2b');
+ var l=safeUrl(b.link);if(l){var a=document.createElement('a');a.href=l;a.textContent=b.text;a.style.cssText='color:inherit;text-decoration:underline';d.appendChild(a)}else d.textContent=b.text;
+ document.body.insertBefore(d,document.body.firstChild)}
+function theme(t){var r=document.documentElement.style;[['lime','--lime'],['pur','--pur-d'],['navy','--navy']].forEach(function(p){if(t&&HEX.test(t[p[0]]))r.setProperty(p[1],t[p[0]]);else r.removeProperty(p[1])})}
+function hero(s){var h=s[/hospital/.test(location.pathname)?'hero_hospital':'hero_index'];if(!h)return;
+ lines(document.querySelector('.hero-card h1'),h.title);lines(document.querySelector('.hero-card > p:not(.pill)'),h.sub)}
+function company(c){if(!c)return;document.querySelectorAll('[data-co]').forEach(function(e){var v=c[e.getAttribute('data-co')];if(typeof v==='string'&&v.trim())e.textContent=v})}
+function apply(s){try{banner(s.banner);theme(s.theme);hero(s);company(s.company)}catch(e){}}
+function track(a){if(!a||a.enabled!==true||navigator.doNotTrack==='1')return;
+ if(/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent))return;
+ try{if(localStorage.getItem('egp_admin'))return}catch(e){}
+ var sid;try{sid=sessionStorage.getItem('egp_sid');if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now());sessionStorage.setItem('egp_sid',sid)}}catch(e){return}
+ var p=location.pathname.replace(/index\.html$/,'');if(p.charAt(0)!=='/')p='/'+p;
+ var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(ref===host)ref='';
+ fetch(U+'/rest/v1/pageviews',{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({path:p.slice(0,200),sid:sid.slice(0,64),ref:ref?ref.slice(0,100):null})}).catch(function(){})}
+var c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+function run(){if(c)apply(c);
+ fetch(U+'/rest/v1/site_settings?select=key,value',{headers:{apikey:K}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){var s={};rows.forEach(function(x){s[x.key]=x.value});try{localStorage.setItem(CK,JSON.stringify(s))}catch(e){}apply(s);track(s.analytics)}).catch(function(){})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();

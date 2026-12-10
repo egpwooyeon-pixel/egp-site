@@ -112,13 +112,13 @@
 </main>
 <footer class="ft"><div class="wrap">
  <div class="cols">
-  <div><span class="logo" style="font-size:24px">EGP</span><br>주식회사 이지피</div>
+  <div><span class="logo" style="font-size:24px">EGP</span><br><span data-co="name">주식회사 이지피</span></div>
   <div><b>서비스</b><a href="#diag">AI 답변 진단</a><br><a href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a></div>
-  <div><b>고객센터</b>070-4518-9401<br>wy.kim@egp.kr</div>
+  <div><b>고객센터</b><span data-co="phone">070-4518-9401</span><br><span data-co="email">wy.kim@egp.kr</span></div>
  </div>
- <div class="info">사업자등록번호 653-87-02666 · 대표 김우형<br>서울특별시 강남구 역삼동 680-1 4층<br><a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a><br>© 2026 EGP. All rights reserved.</div>
+ <div class="info">사업자등록번호 <span data-co="biz_no">653-87-02666</span> · 대표 <span data-co="ceo">김우형</span><br><span data-co="address">서울특별시 강남구 역삼동 680-1 4층</span><br><a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a><br>© 2026 EGP. All rights reserved.</div>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="site.js"></script>
 <script>
 (function(){var f=document.querySelector('form.inq');if(!f)return;var C0=window.EGP||{};if(C0.SUPABASE_URL&&C0.SUPABASE_ANON_KEY&&window.supabase)return;
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);if(d.get('bot-field'))return;
