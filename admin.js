@@ -220,7 +220,7 @@ async function auditPage(path,label){
  add(d.querySelector('script[type="application/ld+json"]')?'ok':'warn','구조화 데이터(JSON-LD)',d.querySelector('script[type="application/ld+json"]')?'있음':'없음');
  var rb=(d.querySelector('meta[name=robots]')||{}).content||'';add(/noindex/i.test(rb)?'bad':'ok','검색 노출 허용(noindex 아님)',rb||'제한 없음');
  return{path:path,label:label,items:it}}
-async function auditAll(){var out=[];for(var p of [['index.html','메인 페이지'],['hospital.html','병원 페이지'],['privacy.html','개인정보처리방침']])out.push(await auditPage(p[0],p[1]));return out}
+async function auditAll(){var out=[];for(var p of [['index.html','메인 페이지'],['hospital.html','병원 페이지'],['pay-ai.html','결제기반 마케팅 페이지'],['privacy.html','개인정보처리방침']])out.push(await auditPage(p[0],p[1]));return out}
 async function vSeo(root){
  root.appendChild(h('div',{class:'notice'},'이 점검은 페이지 코드의 기본 항목을 확인하는 것이며, 검색·AI 답변 노출 순위나 노출 자체를 보장하거나 예측하지 않습니다.'));
  var body=h('div',{text:'점검 중…'});root.appendChild(body);
