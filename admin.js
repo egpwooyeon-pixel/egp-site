@@ -12,7 +12,7 @@ var DEF_CO={name:'주식회사 이지피',ceo:'김우형',biz_no:'653-87-02666',
 var DEF_BANNER={on:false,text:'',link:'',bg:'#c6f55b',color:'#1c1f2b'};
 var DEF_THEME={lime:'#c6f55b',pur:'#6d3fd1',navy:'#1c1f2b'};
 var PRESETS=[['기본',DEF_THEME],['블루',{lime:'#7dd3fc',pur:'#1d4ed8',navy:'#0f172a'}],['그린',{lime:'#86efac',pur:'#047857',navy:'#052e2b'}],['웜',{lime:'#fdba74',pur:'#c2410c',navy:'#1f1a17'}]];
-var INQ=[],S={},ST={},PV=[],pvOk=false,setupNeeded=false,AUD=null,user=null,view='dash',inqFilter='all',inqQ='',dTab='banner';
+var INQ=[],S={},ST={},PV=[],pvOk=false,setupNeeded=false,AUD=null,user=null,view='dash',inqFilter='all',inqQ='',dTab='tpl';
 
 /* ---------- 유틸 ---------- */
 function h(tag,a){var e=document.createElement(tag);a=a||{};
@@ -125,10 +125,30 @@ function vInq(root){
 /* ---------- 디자인 ---------- */
 function previewBanner(b){var d=h('div',{text:b.text||'(공지 문구 미리보기)'});d.style.cssText='text-align:center;padding:10px 16px;font-size:14px;font-weight:700;background:'+(HEX.test(b.bg)?b.bg:DEF_BANNER.bg)+';color:'+(HEX.test(b.color)?b.color:DEF_BANNER.color);return h('div',{class:'pv'},d)}
 function applyNote(){return h('div',{class:'hint',text:'저장하면 방문자가 페이지를 새로고침할 때부터 반영됩니다. 검색엔진·카카오톡 미리보기는 코드 기본 문구를 읽으므로, 소개 문구 변경은 검색 결과에는 반영되지 않을 수 있습니다.',style:'margin-top:10px'})}
+/* ---------- 디자인: 템플릿 (이미지 등록) ---------- */
+var TPLS=[
+ {name:'멜론 템플릿',tag:'첫 번째 템플릿',state:'병원 확인 전 시안',thumb:'assets/sample-homepage-thumb.webp',imgs:[['홈페이지 전체','assets/sample-homepage.webp']]},
+ {name:'오드의원 템플릿',tag:'두 번째 템플릿',state:'참고 자료 등록 · 제작 전',thumb:'assets/tpl-b-thumb.webp',imgs:[['홈','assets/tpl-b-1.webp'],['소개','assets/tpl-b-2.webp'],['시술 안내','assets/tpl-b-3.webp'],['이벤트·가격','assets/tpl-b-4.webp'],['칼럼','assets/tpl-b-5.webp']]}
+];
+function openTpl(t){
+ var dlg=h('dialog',{class:'tplm'}),body=h('div',{class:'tplb'});
+ t.imgs.forEach(function(i){body.appendChild(h('figure',{},h('figcaption',{text:i[0]}),h('img',{src:i[1],alt:t.name+' '+i[0],loading:'lazy'})))});
+ dlg.appendChild(h('div',{class:'tplh'},h('b',{text:t.name}),h('button',{type:'button',class:'btn2',text:'닫기',onclick:function(){dlg.close()}})));
+ dlg.appendChild(body);dlg.addEventListener('close',function(){dlg.remove()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+ document.body.appendChild(dlg);dlg.showModal()}
+function vTemplates(root){
+ root.appendChild(h('div',{class:'hint',text:'지금 참고하고 있는 템플릿 목록입니다. 카드를 누르면 화면을 크게 볼 수 있습니다. 병원명·로고·인물 사진은 가려 두었습니다.',style:'margin-bottom:12px'}));
+ var g=h('div',{class:'tpls'});
+ TPLS.forEach(function(t){
+  g.appendChild(h('button',{type:'button',class:'tpl',onclick:function(){openTpl(t)},'aria-label':t.name+' 크게 보기'},
+   h('span',{class:'tt'},h('img',{src:t.thumb,alt:t.name+' 미리보기',loading:'lazy'})),
+   h('span',{class:'tn',text:t.name}),
+   h('span',{class:'tg'},h('i',{text:t.tag}),h('i',{text:t.state}))))});
+ root.appendChild(g)}
 function vDesign(root){
  if(setupNeeded)root.appendChild(setupNotice());
- var tabs=h('div',{class:'chips'});[['banner','공지 배너'],['theme','색상'],['hero','메인 문구']].forEach(function(p){tabs.appendChild(h('button',{class:dTab===p[0]?'on':'',text:p[1],onclick:function(){dTab=p[0];render()}}))});
- root.appendChild(tabs);var card=h('div',{class:'card'});root.appendChild(card);
+ var tabs=h('div',{class:'chips'});[['tpl','템플릿'],['banner','공지 배너'],['theme','색상'],['hero','메인 문구']].forEach(function(p){tabs.appendChild(h('button',{class:dTab===p[0]?'on':'',text:p[1],onclick:function(){dTab=p[0];render()}}))});
+ root.appendChild(tabs);if(dTab==='tpl'){vTemplates(root);return}var card=h('div',{class:'card'});root.appendChild(card);
  if(dTab==='banner'){
   var b=Object.assign({},DEF_BANNER,S.banner||{}),pv=h('div'),redraw=function(){pv.textContent='';pv.appendChild(previewBanner(b))};
   var on=h('input',{type:'checkbox',checked:b.on,onchange:function(e){b.on=e.target.checked;redraw()}}),

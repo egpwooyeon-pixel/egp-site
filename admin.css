@@ -107,3 +107,15 @@ table.t tr.sum td{font-weight:700;background:#fafbfd}
 .card>h2,.sec>h2,.card h2{text-align:left;font-size:15px;margin:0 0 12px}
 .sec>h2.big{font-size:18px;margin:6px 0 12px;text-align:left}
 table.t td .badge{white-space:nowrap}
+
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.tpl{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;font:inherit;box-shadow:0 2px 10px rgba(28,31,43,.04)}
+.tpl:hover,.tpl:focus-visible{border-color:var(--pur-d)}
+.tpl .tt{display:block;aspect-ratio:4/3;overflow:hidden;background:#f3f1ee}.tpl .tt img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.tpl .tn{display:block;padding:12px 14px 4px;font-weight:800}
+.tpl .tg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}.tpl .tg i{font-style:normal;font-size:12px;border-radius:999px;padding:3px 9px;background:var(--pur-xl,#efeafd);color:var(--pur-d)}
+dialog.tplm{border:0;border-radius:16px;padding:0;width:min(720px,94vw);max-height:92vh;overflow:hidden}
+dialog.tplm::backdrop{background:rgba(28,31,43,.6)}
+.tplh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+.tplb{overflow:auto;max-height:calc(92vh - 60px);padding:12px 16px 20px;background:#f3f1ee}
+.tplb figure{margin:0 0 18px}.tplb figcaption{font-weight:700;font-size:13px;margin-bottom:6px}.tplb img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #ddd}
