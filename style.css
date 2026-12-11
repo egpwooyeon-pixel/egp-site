@@ -223,7 +223,7 @@ dialog.modal.wide img{cursor:zoom-out}
 .mpanel a.hl{background:var(--pur-d);border:0;border-radius:14px;margin:8px 0;padding:17px 16px}
 .mpanel a.hl::after{color:var(--lime)}
 @media(max-width:760px){.hd nav a.hl{display:none}}
-.mhl{display:none}
+.mhl{display:none}.mhl2{display:none}
 @media(max-width:760px){
  .mhl{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px;background:var(--pur-d);color:#fff;font-weight:800;font-size:14px;text-align:center}
  .mhl span{color:var(--lime);font-size:16px}
@@ -453,7 +453,7 @@ form.inq select{background:#fff}
 .dg-b:hover{background:var(--pur-xl)}.dg-b:disabled{opacity:.5;cursor:wait}
 @media(max-width:760px){.dg-b.pc{display:none}}
 @media print{
- .hd,.mhl,.mpanel,.dg-hero,#dgInfo,.ft,.dg-act,.dg-cta,#dgLoad,#dgErr{display:none!important}
+ .hd,.mhl,.mhl2,.mpanel,.dg-hero,#dgInfo,.ft,.dg-act,.dg-cta,#dgLoad,#dgErr{display:none!important}
  body{background:#fff}#dgRes{padding:0;background:#fff}.dg-card,.dg-grp,.dg-fix{box-shadow:none;break-inside:avoid}.dg-row{break-inside:avoid}
  .dg-score .gr,.dg-cnt span,.dg-row,.dg-fix .tags span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .dg-gauges .fl{transition:none}
@@ -512,3 +512,9 @@ form.inq select{background:#fff}
  .sl-nav{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.sl-nav::-webkit-scrollbar{display:none}
  .sl-nav button{flex:0 0 auto;white-space:nowrap;border-bottom:0;border-right:1px solid rgba(255,255,255,.25);padding:0 18px;min-height:46px;font-size:14px;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.sl-s{transition:none}}
+/* 모바일 상단 2칸 띠 */
+@media(max-width:760px){.mhl2{display:grid;grid-template-columns:1fr 1fr;background:var(--pur-d)}
+ .mhl2 a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 6px;color:#fff;font-weight:800;font-size:13px;line-height:1.3;text-align:center}
+ .mhl2 a+a{border-left:1px solid rgba(255,255,255,.3);background:var(--lime);color:var(--navy)}
+ .mhl2 a span{font-size:15px}.mhl2 a:not([aria-current]):active{filter:brightness(.92)}
+ .mhl2 a:focus-visible{outline:3px solid #fff;outline-offset:-3px}}
