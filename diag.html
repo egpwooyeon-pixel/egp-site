@@ -148,13 +148,24 @@ function radar(items){var svg=$('oRadar'),NS='http://www.w3.org/2000/svg',cx=250
  CATS.forEach(function(c,i){var a=(-90+i*72)*Math.PI/180,x=cx+Math.cos(a)*(R+26),y=cy+Math.sin(a)*(R+26),an=Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle';
   var t=el('text',{x:x,y:y-(Math.sin(a)<-.5?44:Math.sin(a)>.5?-6:22),'text-anchor':an,fill:'#4a2fa0','font-size':'21','font-weight':'700'});
   [c.ax[0],c.ax[1],sc[i]+'점'].forEach(function(line,k){var ts=document.createElementNS(NS,'tspan');ts.setAttribute('x',x);ts.setAttribute('dy',k?'22':'0');if(k===2){ts.setAttribute('fill','#6b6f85');ts.setAttribute('font-weight','600')}ts.textContent=line;t.appendChild(ts)})})}
+var RAF=0;
+function countUp(s){
+ var T=[['oTotal',s.total,null],['oSearch',s.search,'oSearchC'],['oAi',s.ai,'oAiC']];
+ function setv(t,v){var e=$(t[0]);e.textContent=t[1]==null?'-':(Math.round(v*10)/10).toFixed(1).replace(/\.0$/,'');if(t[2])gauge($(t[2]),v)}
+ cancelAnimationFrame(RAF);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){T.forEach(function(t){setv(t,t[1]||0)});return}
+ T.forEach(function(t){if(t[2])$(t[2]).style.transition='none';setv(t,0)});
+ var D=1600,t0=null;
+ function step(ts){if(t0===null)t0=ts+350;var k=Math.min(Math.max((ts-t0)/D,0),1),e=1-Math.pow(1-k,3);
+  T.forEach(function(t){setv(t,(t[1]||0)*e)});
+  if(k<1)RAF=requestAnimationFrame(step);else T.forEach(function(t){setv(t,t[1]||0)})}
+ RAF=requestAnimationFrame(step)}
 function render(r){
  LAST=r;
  load.hidden=true;err.hidden=true;out.hidden=false;
  $('oUrl').textContent=r.url;$('oAt').textContent=new Date(r.checkedAt).toLocaleString('ko-KR')+' 점검';
  var s=r.score;$('oGrade').textContent=s.grade;$('oGrade').className='gr g'+s.grade;
- $('oTotal').textContent=s.total==null?'-':s.total;$('oSearch').textContent=s.search==null?'-':s.search;$('oAi').textContent=s.ai==null?'-':s.ai;
- gauge($('oSearchC'),s.search);gauge($('oAiC'),s.ai);
+ countUp(s);
  $('pItems').textContent=r.counts.total+'개';$('pFail').textContent=r.counts.fail+'개';
  var cap=$('oCap');if(s.capped&&s.capNotes&&s.capNotes.length){cap.hidden=false;cap.textContent=s.capNotes.join(' ')}else cap.hidden=true;
  radar(r.items);
