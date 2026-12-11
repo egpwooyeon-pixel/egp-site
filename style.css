@@ -298,3 +298,23 @@ form.inq select{background:#fff}
 .anim-go .grp,.anim-go .mkc:not(.big) .br,.anim-go .two2>div{transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
 .anim-go .br .bt i{transition:width 1s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
 .anim-go .kpi2 b{transition:transform .6s ease .2s}
+
+/* 등장 효과(fx.js): 스크립트가 .rv/.rl 클래스를 붙이고 .fx-go를 켤 때만 적용됩니다 */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.on{opacity:1;transform:none}
+.fx-go .rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.hero-card h1 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero-card h1 .ln>span{display:inline-block}
+.rl>span{transform:translateY(115%)}
+.rl.on>span{transform:none}
+.fx-go .rl>span{transition:transform .9s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+/* 메인 ChatGPT 카드 반복 연출 */
+.cc-go .chat-a p,.cc-go .chat-a h4{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.cc-go .chat-a p.shown,.cc-go .chat-a h4.shown{opacity:1;transform:none}
+.cc-go .chat-q:empty:before{content:"\200b"}
+.cc-go .chat-q:after{content:"";display:inline-block;width:2px;height:1em;background:var(--pur-d);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.chat-a b.hl{background:linear-gradient(transparent 62%,rgba(198,245,91,.75) 62%) no-repeat;background-size:0% 100%;transition:background-size .9s ease}
+.chat-a b.hl.on{background-size:100% 100%}
+.cc-out .chat-q,.cc-out .chat-a{opacity:0;transition:opacity .5s ease}
+@keyframes blink{50%{opacity:0}}
+@media print{.rv,.rl>span{opacity:1!important;transform:none!important}}

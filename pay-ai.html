@@ -107,7 +107,7 @@
  </div>
  <div class="info">사업자등록번호 <span data-co="biz_no">653-87-02666</span> · 대표 <span data-co="ceo">김우형</span><br><span data-co="address">서울특별시 강남구 역삼동 680-1 4층</span><br><a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a><br>© 2026 EGP. All rights reserved.</div>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="utm.js"></script><script src="config.js"></script><script src="site.js"></script><script src="fx.js" defer></script>
 <script>
 (function(){var f=document.getElementById('payform'),m=document.getElementById('pmsg'),C=window.EGP||{};if(!f)return;var busy=false;
 function normWeb(v){v=String(v||'').trim();if(!v)return '';if(/^[a-z][a-z0-9+.-]*:/i.test(v)&&!/^https?:\/\//i.test(v))return null;var u=/^https?:\/\//i.test(v)?v:'https://'+v.replace(/^\/\//,'');try{var x=new URL(u);return /^https?:$/.test(x.protocol)&&/^[^.\s]+(\.[^.\s]+)+$/.test(x.hostname)?x.href:null}catch(e){return null}}
@@ -121,7 +121,7 @@ if(!f.agree.checked)return m.textContent='개인정보 수집·이용에 동의�
 if(!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase))return m.textContent='지금은 접수할 수 없습니다. wy.kim@egp.kr 로 연락해 주세요.';
 busy=true;var b=f.querySelector('button[type=submit]');b.disabled=true;m.style.color='#5d6072';m.textContent='접수 중입니다…';
 var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
-var msg=(g('biz')?'업종: '+g('biz')+'\n':'')+g('message');
+var msg=[((g('biz')?'업종: '+g('biz')+'\n':'')+g('message')).trim(),(window.EGPUTM&&EGPUTM.tag())||''].filter(Boolean).join('\n\n').slice(0,3000);
 var r=await sb.from('inquiries').insert({company:g('company'),name:g('name'),phone:g('phone'),industry:'결제기반 AI 마케팅',url:web||null,message:msg||null});
 busy=false;b.disabled=false;m.style.color='#c0392b';
 if(r.error){console.error('inquiry insert failed',r.error);m.textContent='접수에 실패했습니다. 잠시 후 다시 시도하거나 wy.kim@egp.kr 로 연락해 주세요.';return}
