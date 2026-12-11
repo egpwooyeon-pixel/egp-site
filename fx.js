@@ -12,7 +12,7 @@ if(h1&&!h1.querySelector('.ln')){var parts=h1.innerHTML.split(/<br\s*\/?>/i);
 
 /* ① 등장 대상 */
 var single='section:not(#market) .wrap>.eyebrow,section:not(#market) .wrap>h2,section:not(#market) .wrap>.sub,section:not(#market) .wrap>.note,section:not(#market) .wrap>.pnote,section:not(#market) .wrap>.pbn,section:not(#market) .wrap>.stabs,section:not(#market) .wrap>.tbl,section:not(#market) .wrap>form.inq,section:not(#market) .wrap>.demo,section:not(#market) .wrap>.pill,.cta .wrap>*';
-var kids='.chips3>*,.cards>*,.s3>*,.g4>*,.pf>li:not(.arr),.worry ul>li,.how>li,.flow3>li,.rep,.vs>div,section:not(#market) .wrap>details,.samples>*';
+var kids='.chips3>*,.cards>*,.s3>*,.g4>*,.pf>li:not(.arr),.worry ul>li,.how>li,.pa-vs>div,.pa-sb>div,.pa-g>div,.ps>li,.pa-pane:not([hidden]),.flow3>li,.rep,.vs>div,section:not(#market) .wrap>details,.samples>*';
 var hero='.hero-card .pill,.hero-card>p,.hero-card .row,.hero-img';
 var els=$(single).concat($(kids));
 var heroEls=$(hero),lines=$('.hero-card h1 .ln');
