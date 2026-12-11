@@ -31,9 +31,9 @@
 <body>
 <header class="hd"><div class="wrap">
  <a class="logo" href="#top">EGP</a>
- <nav><a class="hl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><a class="btn lime" href="#contact">무료 상담</a><a class="dl" data-dl="proposal" href="assets/EGP-GEO-SEO-proposal.pdf" download="EGP_GEO_SEO_패키지_제안서.pdf">제안서 다운받기</a></nav>
+ <nav><a class="hl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><a class="hl" href="diag.html">무료 홈페이지 진단</a><a class="btn lime" href="#contact">무료 상담</a><a class="dl" data-dl="proposal" href="assets/EGP-GEO-SEO-proposal.pdf" download="EGP_GEO_SEO_패키지_제안서.pdf">제안서 다운받기</a></nav>
 <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
-</div><a class="mhl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅 <span>→</span></a><div class="mpanel" id="mnav" hidden><a class="hl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><a class="dl m" data-dl="proposal" href="assets/EGP-GEO-SEO-proposal.pdf" download="EGP_GEO_SEO_패키지_제안서.pdf">제안서 다운받기</a></div></header>
+</div><a class="mhl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅 <span>→</span></a><div class="mpanel" id="mnav" hidden><a class="hl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><a class="hl" href="diag.html">무료 홈페이지 진단</a><a class="dl m" data-dl="proposal" href="assets/EGP-GEO-SEO-proposal.pdf" download="EGP_GEO_SEO_패키지_제안서.pdf">제안서 다운받기</a></div></header>
 <main id="top">
 <div class="hero">
  <i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i>
@@ -157,7 +157,7 @@
 <footer class="ft"><div class="wrap">
  <div class="cols">
   <div><span class="logo" style="font-size:24px">EGP</span><br><span data-co="name">주식회사 이지피</span></div>
-  <div><b>서비스</b><a href="#diag">AI 답변 진단</a><br><a href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><br><a href="pay-ai.html">AI 신용카드 결제기반 마케팅</a></div>
+  <div><b>서비스</b><a href="diag.html">무료 홈페이지 진단</a><br><a href="#diag">AI 답변 진단</a><br><a href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><br><a href="pay-ai.html">AI 신용카드 결제기반 마케팅</a></div>
   <div><b>고객센터</b><span data-co="phone">070-4518-9401</span><br><span data-co="email">wy.kim@egp.kr</span></div>
  </div>
  <div class="info">사업자등록번호 <span data-co="biz_no">653-87-02666</span> · 대표 <span data-co="ceo">김우형</span><br><span data-co="address">서울특별시 강남구 역삼동 680-1 4층</span><br><a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a><br>© 2026 EGP. All rights reserved.</div>
@@ -185,6 +185,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('.hd'))set(false)});
 window.addEventListener('resize',function(){if(innerWidth>760)set(false)})})();
 </script>
-<script>(function(){var f=document.getElementById('hurl');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hurlIn').value.trim(),u=document.querySelector('#contact [name=url]'),c=document.getElementById('contact');if(u&&v)u.value=v;if(c){c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(function(){var n=document.querySelector('#contact [name=company]');if(n)n.focus({preventScroll:true})},500)}})})();</script>
+<script>(function(){var qu=new URLSearchParams(location.search).get('url');if(qu){var uf=document.querySelector('#contact [name=url]');if(uf)uf.value=qu.slice(0,300)}var f=document.getElementById('hurl');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hurlIn').value.trim(),u=document.querySelector('#contact [name=url]'),c=document.getElementById('contact');if(u&&v)u.value=v;if(c){c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(function(){var n=document.querySelector('#contact [name=company]');if(n)n.focus({preventScroll:true})},500)}})})();</script>
 <script>(function(){var r=document.querySelector('.rep');if(!r)return;r.addEventListener('click',function(e){var b=e.target.closest('.rt button');if(!b)return;r.querySelectorAll('.rt button').forEach(function(x){x.classList.toggle('on',x===b)});r.querySelectorAll('.rp').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.t)})})})();</script>
 </body></html>

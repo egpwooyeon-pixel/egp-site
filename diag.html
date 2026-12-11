@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무료 홈페이지 진단 · SEO·AI 검색 대응 점검 | EGP</title>
+<link rel="canonical" href="https://medisite.shop/diag.html">
+<meta name="description" content="홈페이지 주소만 입력하면 검색(SEO)과 AI 검색(GEO) 대응 상태를 20개 항목으로 자동 점검해 점수와 개선 항목을 보여드립니다. 참고용 자동 점검이며 노출을 보장하지 않습니다.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="EGP">
+<meta property="og:title" content="무료 홈페이지 진단 · SEO·AI 검색 대응 점검 | EGP">
+<meta property="og:description" content="주소만 입력하면 20개 항목으로 홈페이지의 검색·AI 검색 대응 상태를 점검합니다.">
+<meta property="og:url" content="https://medisite.shop/diag.html">
+<meta property="og:image" content="https://medisite.shop/assets/og-index.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="index.html">EGP</a>
+ <nav><a class="hl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><a class="hl on" href="diag.html" aria-current="page">무료 홈페이지 진단</a><a class="btn lime" href="index.html#contact">무료 상담</a><a class="dl" data-dl="proposal" href="assets/EGP-GEO-SEO-proposal.pdf" download="EGP_GEO_SEO_패키지_제안서.pdf">제안서 다운받기</a></nav>
+<button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+</div><a class="mhl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅 <span>→</span></a><div class="mpanel" id="mnav" hidden><a class="hl" href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><a class="hl" href="diag.html">무료 홈페이지 진단</a><a class="dl m" data-dl="proposal" href="assets/EGP-GEO-SEO-proposal.pdf" download="EGP_GEO_SEO_패키지_제안서.pdf">제안서 다운받기</a></div></header>
+<main id="top">
+<section class="dg-hero"><div class="wrap">
+ <p class="eyebrow">무료 진단 서비스</p>
+ <h1>우리 홈페이지는<br><span class="hk">몇 점일까요?</span></h1>
+ <p class="sub">주소만 입력하면 검색(SEO)과 AI 검색(GEO)에 대비된 정도를 <b>20개 항목</b>으로 자동 점검해 드립니다.</p>
+ <form id="dgForm" class="hurl dgf" novalidate><input id="dgUrl" type="text" inputmode="url" maxlength="300" placeholder="예) egp.kr 또는 https://example.com" aria-label="홈페이지 주소" autocomplete="off"><button class="btn lime" id="dgBtn" type="submit">점검하기</button></form>
+ <small class="hnote">입력한 주소의 첫 화면과 공개된 안내 파일(robots.txt·sitemap.xml·llms.txt)만 읽습니다. 입력한 주소는 저장하지 않습니다.</small>
+</div></section>
+
+<section id="dgRes" hidden><div class="wrap">
+ <div id="dgLoad" class="dg-load" hidden><i></i><span>홈페이지를 읽고 20개 항목을 점검하고 있어요… (최대 20초)</span></div>
+ <div id="dgErr" class="dg-err" role="alert" hidden></div>
+ <div id="dgOut" hidden>
+  <p class="dg-target">점검 주소 <b id="oUrl"></b> · <span id="oAt"></span></p>
+  <div class="dg-top">
+   <div class="dg-card dg-score">
+    <div class="gr" id="oGrade">-</div>
+    <div class="sc"><b id="oTotal">0</b><span>/ 100</span><small>종합 점수</small></div>
+   </div>
+   <div class="dg-card dg-gauges">
+    <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl" id="oSearchC"/></g></svg><b id="oSearch">0</b><small>검색엔진 대응</small></div>
+    <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl ai" id="oAiC"/></g></svg><b id="oAi">0</b><small>AI 검색 대응</small></div>
+   </div>
+   <div class="dg-card dg-cnt"><span class="p"><b id="cPass">0</b>양호</span><span class="w"><b id="cWarn">0</b>일부 미흡</span><span class="f"><b id="cFail">0</b>개선 필요</span></div>
+  </div>
+  <div id="oJs" class="dg-note" hidden>이 사이트는 화면을 자바스크립트로 그리는 방식이라 일부 항목(본문 정보량 등)은 판정에서 제외했습니다. 실제 방문자에게 보이는 상태와 다를 수 있습니다.</div>
+  <div id="oFix" class="dg-fix" hidden><h3>먼저 개선하면 좋은 항목</h3><div class="tags" id="oTags"></div></div>
+  <div id="oGroups"></div>
+  <div class="dg-cta"><h3>어디부터 고쳐야 할지 상담해 드립니다</h3><p>항목별 구체적인 개선 위치와 적용 방법은 상담으로 안내해 드립니다.</p><a class="btn lime" id="oCta" href="index.html#contact">무료 상담 신청</a></div>
+ </div>
+ <p class="dg-fine">※ 이 결과는 입력한 주소의 첫 화면과 공개 파일만 읽어 자동으로 판정한 <b>참고용 점검</b>입니다. 점수는 EGP가 정한 기준(양호 100%·일부 미흡 50%·개선 필요 0%의 평균)이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다. 사이트 구조나 보안 설정에 따라 실제와 다르게 판정될 수 있습니다.</p>
+</div></section>
+
+<section id="dgInfo" style="background:#faf8ff"><div class="wrap">
+ <h2>이런 20개 항목을 점검합니다</h2>
+ <p class="sub">홈페이지 코드와 공개 안내 파일에서 확인할 수 있는 항목만 점검합니다.</p>
+ <div class="dg-list">
+  <div><h3>AI가 읽는 정보 · 접근 (9)</h3><p>구조화 데이터 · 병원·업체 유형 · 주소·전화 · FAQ 구성 · llms.txt · 본문 글자 정보량 · AI 봇 허용(robots.txt) · AI 봇 접속 가능 여부 · 검색 노출 허용</p></div>
+  <div><h3>검색 기본 · 공유 · 기술 (11)</h3><p>페이지 제목 · 검색 결과 설명문 · 대표 제목(H1) · 소제목(H2) · 대표 주소 · 모바일 화면 설정 · 언어 표시 · 이미지 설명 · 공유 미리보기 · HTTPS · 사이트 지도</p></div>
+ </div>
+ <p class="dg-fine" style="margin-top:14px">페이지 속도와 실제 AI 답변 확인은 이 자동 점검에 포함되지 않습니다.</p>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><span class="logo" style="font-size:24px">EGP</span><br><span data-co="name">주식회사 이지피</span></div>
+  <div><b>서비스</b><a href="diag.html">무료 홈페이지 진단</a><br><a href="hospital.html">병원 홈페이지·SEO·GEO 마케팅</a><br><a href="pay-ai.html">AI 신용카드 결제기반 마케팅</a></div>
+  <div><b>고객센터</b><span data-co="phone">070-4518-9401</span><br><span data-co="email">wy.kim@egp.kr</span></div>
+ </div>
+ <div class="info">사업자등록번호 <span data-co="biz_no">653-87-02666</span> · 대표 <span data-co="ceo">김우형</span><br><span data-co="address">서울특별시 강남구 역삼동 680-1 4층</span><br><a href="privacy.html" style="text-decoration:underline">개인정보처리방침</a><br>© 2026 EGP. All rights reserved.</div>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="utm.js"></script><script src="config.js"></script><script src="site.js"></script>
+<script>
+(function(){var b=document.querySelector('.mbtn'),p=document.getElementById('mnav');if(!b||!p)return;
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');b.classList.toggle('on',o)}
+b.addEventListener('click',function(){set(p.hidden)});p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)})})();
+(function(){
+var f=document.getElementById('dgForm'),inp=document.getElementById('dgUrl'),btn=document.getElementById('dgBtn');
+var res=document.getElementById('dgRes'),load=document.getElementById('dgLoad'),err=document.getElementById('dgErr'),out=document.getElementById('dgOut');
+var $=function(i){return document.getElementById(i)};
+var ST={pass:['양호','p'],warn:['일부 미흡','w'],fail:['개선 필요','f'],na:['판정 제외','n']};
+var GN={ai:'AI가 읽는 정보 · 접근',search:'검색 기본 · 공유 · 기술'};
+var q=new URLSearchParams(location.search).get('url');if(q){inp.value=q.slice(0,300)}
+function gauge(el,v){var C=2*Math.PI*40;el.style.strokeDasharray=C;el.style.strokeDashoffset=C*(1-(v||0)/100)}
+function fail(m){load.hidden=true;out.hidden=true;err.hidden=false;err.textContent=m;btn.disabled=false;btn.textContent='점검하기'}
+function render(r){
+ load.hidden=true;err.hidden=true;out.hidden=false;
+ $('oUrl').textContent=r.url;$('oAt').textContent=new Date(r.checkedAt).toLocaleString('ko-KR')+' 점검';
+ var s=r.score;$('oGrade').textContent=s.grade;$('oGrade').className='gr g'+s.grade;
+ $('oTotal').textContent=s.total==null?'-':s.total;$('oSearch').textContent=s.search==null?'-':s.search;$('oAi').textContent=s.ai==null?'-':s.ai;
+ gauge($('oSearchC'),s.search);gauge($('oAiC'),s.ai);
+ $('cPass').textContent=r.counts.pass;$('cWarn').textContent=r.counts.warn;$('cFail').textContent=r.counts.fail;
+ $('oJs').hidden=!r.jsSite;
+ var tags=$('oTags');tags.textContent='';var fx=r.items.filter(function(i){return i.status==='fail'});
+ fx.slice(0,8).forEach(function(i){var t=document.createElement('span');t.textContent=i.name;tags.appendChild(t)});
+ if(fx.length>8){var t=document.createElement('span');t.className='more';t.textContent='외 '+(fx.length-8)+'개';tags.appendChild(t)}
+ $('oFix').hidden=!fx.length;
+ var g=$('oGroups');g.textContent='';
+ ['ai','search'].forEach(function(k){
+  var box=document.createElement('div');box.className='dg-grp';var h=document.createElement('h3');h.textContent=GN[k];box.appendChild(h);
+  r.items.filter(function(i){return i.group===k}).forEach(function(i){
+   var row=document.createElement('div');row.className='dg-row '+ST[i.status][1];
+   var tx=document.createElement('div');tx.className='tx';var n=document.createElement('b');n.textContent=i.name;tx.appendChild(n);
+   if(i.desc){var d=document.createElement('span');d.textContent=i.desc;tx.appendChild(d)}
+   var bd=document.createElement('em');bd.textContent=ST[i.status][0];
+   row.appendChild(tx);row.appendChild(bd);box.appendChild(row)});
+  g.appendChild(box)});
+ $('oCta').href='index.html?url='+encodeURIComponent(r.url)+'#contact';
+ res.hidden=false;out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+f.addEventListener('submit',function(e){
+ e.preventDefault();var v=inp.value.trim();if(!v){inp.focus();return}
+ res.hidden=false;err.hidden=true;out.hidden=true;load.hidden=false;btn.disabled=true;btn.textContent='점검 중…';
+ res.scrollIntoView({behavior:'smooth',block:'start'});
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},25000);
+ fetch('/.netlify/functions/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:v}),signal:ctl.signal})
+ .then(function(r){return r.json().catch(function(){throw new Error('x')})})
+ .then(function(j){clearTimeout(to);btn.disabled=false;btn.textContent='점검하기';if(j&&j.ok)render(j);else fail((j&&j.error)||'점검하지 못했습니다. 잠시 후 다시 시도해 주세요.')})
+ .catch(function(){clearTimeout(to);fail('점검 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.')});
+});
+if(q&&inp.value)f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));
+})();
+</script>
+</body></html>
