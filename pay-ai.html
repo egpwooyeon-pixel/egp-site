@@ -29,6 +29,15 @@ main h2{font-size:32px;line-height:1.3}
 .pa-vs li{font-size:15px}.pa-vs li b{font-size:16px}.pa-g p{font-size:15px}.pa-prod dd{font-size:15px}.pa-pane p{font-size:16px}
 .pa-prod h3{font-size:20px}
 @media(max-width:800px){main h2{font-size:26px}.ps2{grid-template-columns:1fr;gap:30px}.ps2>li:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px;transform:translateX(-50%)}}
+.pf{list-style:none;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;max-width:980px;margin:26px auto 0}
+.pf li:not(.arr){background:#fff;border:1px solid #e6e2f3;border-radius:var(--r);padding:18px 16px;display:grid;gap:6px;align-content:start;box-shadow:0 8px 24px rgba(109,63,209,.07)}
+.pf i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--pur-d);color:#fff;font-size:13px;font-weight:800}
+.pf b{font-size:17px}.pf span{font-size:14px;color:var(--mute,#5d6072);line-height:1.6}
+.pf .arr{align-self:center;color:var(--pur);font-size:24px;font-weight:800}
+.pf .ill{background:linear-gradient(160deg,#efeafd,#faf8ff);border-radius:12px;padding:8px 0;margin-bottom:4px;display:flex;justify-content:center}.pf .ill svg{width:150px;max-width:100%;height:auto;display:block}
+.pbn{max-width:980px;margin:18px auto 0;padding:14px 18px;border-radius:14px;background:var(--pur-xl);text-align:center;font-size:15px}.pbn b{color:var(--pur-d)}
+@media(max-width:800px){.pf{grid-template-columns:1fr}.pf .arr{transform:rotate(90deg);justify-self:center;line-height:1}}
+.pnote{max-width:980px;margin:10px auto 0;text-align:center;font-size:12px;color:#8a8aa0}
 .ph{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .excl{display:inline-flex;align-items:center;gap:6px;margin:0 auto;background:var(--navy);color:var(--lime);font-weight:900;font-size:13px;letter-spacing:.02em;border-radius:999px;padding:7px 16px;box-shadow:0 6px 16px rgba(28,31,43,.25)}.excl i{font-style:normal;color:#fff}
 .exband{background:var(--navy);color:#fff;padding:16px 0}.exband .wrap{display:flex;gap:12px 20px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
@@ -83,9 +92,9 @@ main h2{font-size:32px;line-height:1.3}
 <body>
 <header class="hd"><div class="wrap">
  <a class="logo" href="index.html">EGP</a>
- <nav><a href="index.html">홈</a><a href="#cases">활용 업종</a><a href="#flow">진행 방식</a><a class="btn lime" href="#contact">견적 문의</a></nav>
+ <nav><a href="index.html">홈</a><a href="#how">작동 예시</a><a href="#cases">활용 업종</a><a href="#flow">진행 방식</a><a class="btn lime" href="#contact">견적 문의</a></nav>
 <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
-</div><div class="mpanel" id="mnav" hidden><a href="index.html">홈</a><a href="#cases">활용 업종</a><a href="#flow">진행 방식</a><a href="#contact">견적 문의</a></div></header>
+</div><div class="mpanel" id="mnav" hidden><a href="index.html">홈</a><a href="#how">작동 예시</a><a href="#cases">활용 업종</a><a href="#flow">진행 방식</a><a href="#contact">견적 문의</a></div></header>
 
 <main id="top">
 <div class="hero pa-hero">
@@ -106,7 +115,14 @@ main h2{font-size:32px;line-height:1.3}
  </div></div>
 </div>
 
-<div class="exband"><div class="wrap"><b><i>★</i> EGP 독점 제공</b><span>결제 데이터 기반 타겟 마케팅은 EGP가 독점으로 제공하는 상품입니다.</span><a href="#contact">견적 문의 →</a></div></div>
+<section id="how"><div class="wrap">
+ <div class="eyebrow">Example</div>
+ <h2>예를 들면<br><span class="hk">이런 식이에요</span></h2>
+ <p class="sub">결제 기록으로 생활 반경을 파악해, 근처 매장의 혜택을 카드앱으로 전달합니다. (아래는 이해를 돕기 위한 예시입니다.)</p>
+ <ol class="pf"><li><div class="ill"><svg viewBox="0 0 120 84" role="img" aria-label="카페에서 아침 10시에 커피를 결제하는 모습"><rect x="14" y="14" width="64" height="44" rx="8" fill="#6d3fd1"/><rect x="14" y="24" width="64" height="9" fill="#4a2a9a"/><rect x="22" y="42" width="22" height="5" rx="2.5" fill="#c8b6f5"/><circle cx="68" cy="45" r="5" fill="#fff" opacity=".9"/><circle cx="62" cy="45" r="5" fill="#ffd34d" opacity=".95"/><g transform="translate(62 30)"><path d="M0 14h30l-3 24a6 6 0 0 1-6 5H9a6 6 0 0 1-6-5z" fill="#fff" stroke="#ddd2fb" stroke-width="1.5"/><path d="M2 20h26" stroke="#ddd2fb" stroke-width="1.5"/><path d="M30 20c8 0 8 12 0 12" fill="none" stroke="#fff" stroke-width="3"/><path d="M9 10c-3-3 3-5 0-8M16 10c-3-3 3-5 0-8M23 10c-3-3 3-5 0-8" fill="none" stroke="#c8b6f5" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(8 56)"><rect width="46" height="20" rx="10" fill="#fff" stroke="#ddd2fb"/><circle cx="12" cy="10" r="6" fill="none" stroke="#6d3fd1" stroke-width="1.8"/><path d="M12 6.5v4l3 1.8" fill="none" stroke="#6d3fd1" stroke-width="1.8" stroke-linecap="round"/><text x="22" y="14" font-size="10" font-weight="700" fill="#1c1f2b" font-family="sans-serif">10:00</text></g></svg></div><i>1</i><b>결제 데이터</b><span>매일 아침 10시,<br>선정릉역 근처 카페에서 커피 결제</span></li><li class="arr" aria-hidden="true">→</li><li><div class="ill"><svg viewBox="0 0 120 84" role="img" aria-label="지도에서 선정릉역 주변 생활 반경을 파악하는 모습"><rect x="6" y="6" width="108" height="72" rx="10" fill="#efeafd"/><path d="M6 30h108M6 54h108M36 6v72M72 6v72M96 6v72" stroke="#fff" stroke-width="5"/><path d="M6 66 52 20l24 18 38-26" fill="none" stroke="#ddd2fb" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="42" r="30" fill="#6d3fd1" opacity=".13"/><circle cx="60" cy="42" r="19" fill="#6d3fd1" opacity=".18"/><g class="ws-pin"><path d="M60 22c-8 0-13 6-13 13 0 9 13 22 13 22s13-13 13-22c0-7-5-13-13-13z" fill="#6d3fd1"/><circle cx="60" cy="35" r="5" fill="#fff"/></g><rect x="30" y="58" width="60" height="16" rx="8" fill="#fff" stroke="#ddd2fb"/><text x="60" y="69.5" font-size="9.5" font-weight="700" fill="#1c1f2b" text-anchor="middle" font-family="sans-serif">선정릉역</text><g fill="#c8b6f5"><rect x="14" y="14" width="10" height="14" rx="2"/><rect x="98" y="48" width="10" height="16" rx="2"/><rect x="84" y="12" width="9" height="11" rx="2"/></g></svg></div><i>2</i><b>생활 반경 파악</b><span>선정릉역 주변에서<br>일하는 직장인으로 파악</span></li><li class="arr" aria-hidden="true">→</li><li><div class="ill"><svg viewBox="0 0 120 84" role="img" aria-label="카드앱에 주변 맛집의 쿠폰이 들어오는 휴대폰 화면"><rect x="32" y="4" width="56" height="76" rx="9" fill="#1c1f2b"/><rect x="36" y="12" width="48" height="60" rx="4" fill="#fff"/><rect x="50" y="7" width="20" height="3" rx="1.5" fill="#3a3f55"/><rect x="39" y="15" width="42" height="17" rx="4" fill="#6d3fd1"/><rect x="39" y="20" width="42" height="4" fill="#4a2a9a"/><rect x="43" y="27" width="14" height="2.6" rx="1.3" fill="#c8b6f5"/><g class="ws-cpn"><path d="M39 36h42v13a3 3 0 0 0 0 6v0a3 3 0 0 0 0 0H39a3 3 0 0 0 0-6z" fill="none"/><rect x="39" y="36" width="42" height="15" rx="4" fill="#fff4cf" stroke="#ffb800"/><circle cx="39" cy="43.5" r="2.6" fill="#fff"/><circle cx="81" cy="43.5" r="2.6" fill="#fff"/><path d="M62 38v11" stroke="#ffb800" stroke-width="1" stroke-dasharray="1.6 1.6"/><text x="50.5" y="46.5" font-size="7.6" font-weight="700" fill="#8a5a00" text-anchor="middle" font-family="sans-serif">쿠폰</text><rect x="66" y="40.6" width="11" height="2.6" rx="1.3" fill="#c98b00"/><rect x="66" y="45" width="7" height="2.2" rx="1.1" fill="#e0b24d"/></g><g><rect x="39" y="54" width="42" height="15" rx="4" fill="#eaf8ee" stroke="#4cc17a"/><circle cx="39" cy="61.5" r="2.6" fill="#fff"/><circle cx="81" cy="61.5" r="2.6" fill="#fff"/><path d="M62 56v11" stroke="#4cc17a" stroke-width="1" stroke-dasharray="1.6 1.6"/><text x="50.5" y="64.5" font-size="7.6" font-weight="700" fill="#17743f" text-anchor="middle" font-family="sans-serif">쿠폰</text><rect x="66" y="58.6" width="11" height="2.6" rx="1.3" fill="#2f9d62"/><rect x="66" y="63" width="7" height="2.2" rx="1.1" fill="#7cc99c"/></g><path d="M96 14l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#ffd34d"/><path d="M20 30l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#c8b6f5"/></svg></div><i>3</i><b>맞춤 쿠폰 발급</b><span>광고를 신청한 선정릉역 주변<br>맛집의 쿠폰을 카드앱에 전달</span></li></ol>
+ <p class="pbn"><b>쿠폰이 카드앱에 들어 있으면</b> 그 매장을 떠올리고 방문하게 될 기회가 늘어요.</p>
+ <p class="pnote">광고를 신청한 매장의 쿠폰만 전달돼요. 방문이나 매출을 보장하지는 않으며, 위 상황은 이해를 돕기 위한 예시예요.</p>
+</div></section>
 
 <section id="flow"><div class="wrap">
  <div class="eyebrow">How it works</div>
