@@ -447,3 +447,16 @@ form.inq select{background:#fff}
 @media(max-width:760px){.dg-hero h1{font-size:30px}.dg-top{grid-template-columns:1fr}.dg-list{grid-template-columns:1fr}.dg-score{flex-direction:row}}
 
 .dg-load[hidden],.dg-err[hidden]{display:none}
+
+.dg-act{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.dg-b{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:12px 24px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:44px}
+.dg-b:hover{background:var(--pur-xl)}.dg-b:disabled{opacity:.5;cursor:wait}
+@media(max-width:760px){.dg-b.pc{display:none}}
+@media print{
+ .hd,.mhl,.mpanel,.dg-hero,#dgInfo,.ft,.dg-act,.dg-cta,#dgLoad,#dgErr{display:none!important}
+ body{background:#fff}#dgRes{padding:0;background:#fff}.dg-card,.dg-grp,.dg-fix{box-shadow:none;break-inside:avoid}.dg-row{break-inside:avoid}
+ .dg-score .gr,.dg-cnt span,.dg-row,.dg-fix .tags span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .dg-gauges .fl{transition:none}
+}
+
+.dg-act{justify-content:flex-end}.dg-cta{margin-top:18px}@media(max-width:760px){.dg-act{justify-content:center}}

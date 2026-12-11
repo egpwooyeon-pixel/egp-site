@@ -50,7 +50,8 @@
   <div id="oJs" class="dg-note" hidden>이 사이트는 화면을 자바스크립트로 그리는 방식이라 일부 항목(본문 정보량 등)은 판정에서 제외했습니다. 실제 방문자에게 보이는 상태와 다를 수 있습니다.</div>
   <div id="oFix" class="dg-fix" hidden><h3>먼저 개선하면 좋은 항목</h3><div class="tags" id="oTags"></div></div>
   <div id="oGroups"></div>
-  <div class="dg-cta"><h3>어디부터 고쳐야 할지 상담해 드립니다</h3><p>항목별 구체적인 개선 위치와 적용 방법은 상담으로 안내해 드립니다.</p><a class="btn lime" id="oCta" href="index.html#contact">무료 상담 신청</a></div>
+  <div class="dg-act"><button type="button" id="btnImg" class="dg-b">⬇ 이미지 저장</button><button type="button" id="btnPrint" class="dg-b pc">🖨 출력</button></div>
+  <div class="dg-cta"><h3>전문가와 함께 개선 방법을 찾아보세요</h3><p>항목별 구체적인 개선 위치와 적용 방법은 상담으로 안내해 드립니다.</p><a class="btn lime" id="oCta" href="index.html#contact">우리 홈페이지 개선하기 →</a></div>
  </div>
  <p class="dg-fine">※ 이 결과는 입력한 주소의 첫 화면과 공개 파일만 읽어 자동으로 판정한 <b>참고용 점검</b>입니다. 점수는 EGP가 정한 기준(양호 100%·일부 미흡 50%·개선 필요 0%의 평균)이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다. 사이트 구조나 보안 설정에 따라 실제와 다르게 판정될 수 있습니다.</p>
 </div></section>
@@ -90,8 +91,45 @@ var SB=null;try{var C=window.EGP||{};if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&win
 function log(v,j,m){if(!SB)return;var o={input_url:String(v).slice(0,300),ok:!!(j&&j.ok),src:((window.EGPUTM&&EGPUTM.tag())||'').slice(0,300)||null};
  if(j&&j.ok){o.final_url=String(j.url).slice(0,300);o.total=j.score.total;o.search=j.score.search;o.ai=j.score.ai;o.grade=j.score.grade;o.n_pass=j.counts.pass;o.n_warn=j.counts.warn;o.n_fail=j.counts.fail}else o.error=String(m||'').slice(0,200);
  try{SB.from('diag_logs').insert(o).then(function(){},function(){})}catch(e){}}
+
+var LAST=null;
+function wrap(ctx,t,w){var out=[],ln='';for(var i=0;i<t.length;i++){var c=t[i];if(ctx.measureText(ln+c).width>w&&ln){out.push(ln);ln=c.trim()?c:''}else ln+=c}if(ln)out.push(ln);return out}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function saveImage(r){
+ var W=1080,P=48,IW=W-P*2,F='Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+ var col={pass:['#f1faea','#3d5c0a','양호'],warn:['#fff8e6','#7a5a00','일부 미흡'],fail:['#fdeeee','#a12828','개선 필요'],na:['#f4f3f8','#666','판정 제외']};
+ var gc={A:'#3f8f2f',B:'#6aa626',C:'#d29a12',D:'#d9702a',E:'#c63d3d','-':'#6d3fd1'};
+ var cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+ function layout(draw){var y=P;
+  function T(t,x,yy,font,color,al){if(!draw)return;ctx.font=font;ctx.fillStyle=color;ctx.textAlign=al||'left';ctx.fillText(t,x,yy)}
+  T('EGP · 무료 홈페이지 진단',P,y+24,'800 26px '+F,'#6d3fd1');y+=48;
+  ctx.font='500 22px '+F;var us=wrap(ctx,r.url,IW);us.forEach(function(l){T(l,P,y+22,'500 22px '+F,'#555a70');y+=30});
+  T(new Date(r.checkedAt).toLocaleString('ko-KR')+' 점검',P,y+22,'500 20px '+F,'#888');y+=44;
+  if(draw){rr(ctx,P,y,IW,170,24);ctx.fillStyle='#faf8ff';ctx.fill();ctx.strokeStyle='#e6e0f6';ctx.lineWidth=2;ctx.stroke();
+   rr(ctx,P+24,y+24,122,122,24);ctx.fillStyle=gc[r.score.grade]||'#6d3fd1';ctx.fill();T(r.score.grade,P+85,y+112,'900 72px '+F,'#fff','center');
+   T(String(r.score.total==null?'-':r.score.total),P+176,y+98,'900 64px '+F,'#1c1f2b');T('/ 100  종합 점수',P+176,y+136,'500 22px '+F,'#5d6072');
+   T('검색엔진 대응  '+(r.score.search==null?'-':r.score.search),P+560,y+70,'700 26px '+F,'#1c1f2b');T('AI 검색 대응  '+(r.score.ai==null?'-':r.score.ai),P+560,y+112,'700 26px '+F,'#1c1f2b');
+   T('양호 '+r.counts.pass+'  ·  일부 미흡 '+r.counts.warn+'  ·  개선 필요 '+r.counts.fail,P+560,y+148,'500 20px '+F,'#5d6072')}
+  y+=200;
+  ['ai','search'].forEach(function(g){
+   T(g==='ai'?'AI가 읽는 정보 · 접근':'검색 기본 · 공유 · 기술',P,y+26,'800 28px '+F,'#1c1f2b');y+=48;
+   r.items.filter(function(i){return i.group===g}).forEach(function(i){
+    var c=col[i.status];ctx.font='500 19px '+F;var dl=i.desc?wrap(ctx,i.desc,IW-260):[];var h=Math.max(56,24+30+dl.length*26);
+    if(draw){rr(ctx,P,y,IW,h-8,14);ctx.fillStyle=c[0];ctx.fill();T(i.name,P+20,y+34,'700 22px '+F,'#1c1f2b');T(c[2],P+IW-20,y+34,'800 20px '+F,c[1],'right');
+     dl.forEach(function(l,k){T(l,P+20,y+62+k*26,'500 18px '+F,'#555a70')})}
+    y+=h});y+=18});
+  ctx.font='500 17px '+F;var fn=wrap(ctx,'※ 입력한 주소의 첫 화면과 공개 파일만 읽어 자동 판정한 참고용 점검입니다. 점수는 EGP 기준(양호 100%·일부 미흡 50%·개선 필요 0%의 평균)이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다.',IW);
+  fn.forEach(function(l){T(l,P,y+20,'500 17px '+F,'#888');y+=26});
+  T('medisite.shop/diag.html',P,y+36,'800 20px '+F,'#6d3fd1');y+=P+30;return y}
+ cv.width=W;cv.height=100;var H=layout(false);
+ var S=2;cv.width=W*S;cv.height=H*S;ctx=cv.getContext('2d');ctx.scale(S,S);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);layout(true);
+ cv.toBlob(function(b){if(!b){toastDg('이미지를 만들지 못했습니다.');return}var a=document.createElement('a');a.href=URL.createObjectURL(b);var hn='';try{hn=new URL(r.url).hostname.replace(/[^a-z0-9.-]/gi,'')}catch(e){}a.download='홈페이지진단-'+hn+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/png')}
+function toastDg(m){alert(m)}
+$('btnImg').addEventListener('click',function(){if(!LAST)return;var b=this;b.disabled=true;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){try{saveImage(LAST)}catch(e){toastDg('이미지를 만들지 못했습니다.')}b.disabled=false})});
+$('btnPrint').addEventListener('click',function(){if(LAST)window.print()});
 function fail(m){load.hidden=true;out.hidden=true;err.hidden=false;err.textContent=m;btn.disabled=false;btn.textContent='점검하기'}
 function render(r){
+ LAST=r;
  load.hidden=true;err.hidden=true;out.hidden=false;
  $('oUrl').textContent=r.url;$('oAt').textContent=new Date(r.checkedAt).toLocaleString('ko-KR')+' 점검';
  var s=r.score;$('oGrade').textContent=s.grade;$('oGrade').className='gr g'+s.grade;
