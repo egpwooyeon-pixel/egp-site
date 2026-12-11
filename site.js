@@ -15,7 +15,7 @@ function theme(t){var r=document.documentElement.style;[['lime','--lime'],['pur'
 function hero(s){var h=s[/hospital/.test(location.pathname)?'hero_hospital':'hero_index'];if(!h)return;
  lines(document.querySelector('.hero-card h1'),h.title);lines(document.querySelector('.hero-card > p:not(.pill)'),h.sub)}
 function company(c){if(!c)return;document.querySelectorAll('[data-co]').forEach(function(e){var v=c[e.getAttribute('data-co')];if(typeof v==='string'&&v.trim())e.textContent=v})}
-var SLT=null,DEFSL={on:true,sec:5,items:[{title:'무료 홈페이지 진단',link:'/diag.html',img:'assets/slides/s1.jpg'},{title:'병원 다국어 홈페이지',link:'/hospital.html',img:'assets/slides/s2.jpg'}]};
+var SLT=null,DEFSL={on:true,sec:5,items:[{title:'무료 홈페이지 진단',link:'/diag.html',img:'assets/slides/s1.jpg'},{title:'병원 다국어 홈페이지',link:'/hospital.html',img:'assets/slides/s2.jpg'},{title:'AI 카드결제 타겟 마케팅',link:'/pay-ai.html',img:'assets/slides/s3.jpg'}]};
 function slides(v){var box=document.getElementById('egpSlides');if(!box)return;
  if(SLT){clearInterval(SLT);SLT=null}box.textContent='';box.hidden=true;
  if(!v||v.on!==true||!Array.isArray(v.items))return;
