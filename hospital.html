@@ -210,5 +210,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('.hd'))set(false)});
 window.addEventListener('resize',function(){if(innerWidth>760)set(false)})})();
 </script>
+<script>
+/* 시장 변화 섹션: 화면에 들어오면 막대가 차오르고 숫자가 올라갑니다. 모션 줄이기 설정·스크립트 미지원 환경에서는 완성된 모습을 그대로 보여줍니다. */
+(function(){var sec=document.getElementById('market');if(!sec||!('IntersectionObserver' in window))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var cards=[].slice.call(sec.querySelectorAll('.mkc,.mk2'));if(!cards.length)return;
+function parse(t){var m=/^([^0-9\-]*)(-?[0-9]+(?:\.[0-9]+)?)(.*)$/.exec(t);return m?{pre:m[1],n:parseFloat(m[2]),dec:(m[2].split('.')[1]||'').length,suf:m[3]}:null}
+function count(el,delay){var t=el.textContent,p=parse(t);if(!p)return;el.textContent=p.pre+(0).toFixed(p.dec)+p.suf;
+ setTimeout(function(){var t0=null,D=1000;function f(ts){if(t0===null)t0=ts;var k=Math.min((ts-t0)/D,1),e=1-Math.pow(1-k,3);el.textContent=k<1?p.pre+(p.n*e).toFixed(p.dec)+p.suf:t;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)},delay)}
+sec.classList.add('anim-ready');void sec.offsetWidth;sec.classList.add('anim-go');
+cards.forEach(function(c){[].forEach.call(c.querySelectorAll('.br,.two2>div,.grp'),function(e,i){e.style.setProperty('--d',(i*90+150)+'ms')})});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var c=en.target;c.classList.add('in');
+ [].forEach.call(c.querySelectorAll('.kpi2 b'),function(b){count(b,200)});
+ [].forEach.call(c.querySelectorAll('.br b'),function(b,i){count(b,300+i*90)})})},{threshold:.25});
+cards.forEach(function(c){io.observe(c)})})();
+</script>
 </body>
 </html>
