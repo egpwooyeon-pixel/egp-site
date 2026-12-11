@@ -121,3 +121,4 @@ dialog.tplm::backdrop{background:rgba(28,31,43,.6)}
 .tplb figure{margin:0 0 18px}.tplb figcaption{font-weight:700;font-size:13px;margin-bottom:6px}.tplb img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #ddd}
 @media(max-width:760px){.kpis .kpi:last-child:nth-child(odd){grid-column:1/-1}}
 .two>*{min-width:0}
+.slx input[type=text],.slx input[type=url]{font:inherit;border:1px solid #d6d9e6;border-radius:10px;padding:10px 12px;width:100%;background:#fff}.f input[type=number]{font:inherit;border:1px solid #d6d9e6;border-radius:10px;padding:10px 12px;width:110px;background:#fff}

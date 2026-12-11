@@ -7,7 +7,7 @@ if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$('le').textContent=
 var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 var HEX=/^#[0-9a-fA-F]{6}$/;
 var ST_LABEL={new:'신규',doing:'처리중',done:'완료'};
-var TITLES={dash:'대시보드',inq:'상담 신청',diag:'홈페이지 진단 기록',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
+var TITLES={dash:'대시보드',inq:'상담 신청',diag:'홈페이지 진단 기록',slides:'슬라이드 배너',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
 var DEF_CO={name:'주식회사 이지피',ceo:'김우형',biz_no:'653-87-02666',address:'서울특별시 강남구 역삼동 680-1 4층',email:'wy.kim@egp.kr',phone:'070-4518-9401'};
 var DEF_BANNER={on:false,text:'',link:'',bg:'#c6f55b',color:'#1c1f2b'};
 var DEF_THEME={lime:'#c6f55b',pur:'#6d3fd1',navy:'#1c1f2b'};
@@ -296,8 +296,64 @@ function vSecurity(root){
    p1.value=p2.value='';msg.textContent='변경했습니다.';msg.style.color='#14a44d';ST.pw_changed=true;upsert('admin_state','pw_changed',true)}}))));
  root.appendChild(h('div',{class:'card'},h('h2',{text:'2단계 인증'}),h('p',{class:'hint',text:'아직 지원하지 않습니다. 관리자 계정에는 고객 정보가 있으니 긴 비밀번호를 쓰고, 공용 PC에서는 로그인하지 마세요.',style:'margin:0'})))}
 
+/* ---------- 슬라이드 배너 ---------- */
+var SL_BUCKET='banners',SL_MAX=8;
+function resizeImg(file,maxW){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){var w=im.naturalWidth,hh=im.naturalHeight;if(w>maxW){hh=Math.round(hh*maxW/w);w=maxW}
+  var c=document.createElement('canvas');c.width=w;c.height=hh;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,hh);x.drawImage(im,0,0,w,hh);URL.revokeObjectURL(u);
+  c.toBlob(function(b){b?res(b):rej(new Error('이미지를 변환하지 못했습니다'))},'image/jpeg',.85)};
+ im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('이미지를 읽지 못했습니다'))};im.src=u})}
+function slName(url){var i=String(url||'').indexOf('/'+SL_BUCKET+'/');return i<0?null:url.slice(i+SL_BUCKET.length+2)}
+async function vSlides(root){
+ if(setupNeeded)root.appendChild(setupNotice());
+ var cur=S.slides||{},d={on:cur.on===true,sec:Math.min(Math.max(parseInt(cur.sec,10)||5,3),15),items:(Array.isArray(cur.items)?cur.items:[]).map(function(i){return{title:i.title||'',link:i.link||'',img:i.img||''}})},
+  orig=d.items.map(function(i){return i.img}),card=h('div',{class:'card'}),list=h('div');
+ var on=h('input',{type:'checkbox',checked:d.on,onchange:function(e){d.on=e.target.checked}}),
+  sec=h('input',{type:'number',min:3,max:15,value:d.sec,oninput:function(e){d.sec=Math.min(Math.max(parseInt(e.target.value,10)||5,3),15)}});
+ card.appendChild(h('h2',{text:'슬라이드 배너'}));
+ card.appendChild(h('p',{class:'hint',style:'margin:0 0 10px',text:'메인 홈 맨 위에 이미지 슬라이드를 보여줍니다. 오른쪽(모바일은 아래) 목록의 제목을 누르면 해당 이미지로 넘어갑니다. 이미지는 가로 1200px 이내 JPG로 자동 변환·저장됩니다. 의료·광고 표현은 관련 규정을 확인한 뒤 사용하세요.'}));
+ card.appendChild(h('div',{class:'f'},field('표시',h('label',{class:'sw'},on,'슬라이드 배너 켜기')),field('넘김 간격(초)',sec,'3~15초. 마우스를 올리거나 터치 중에는 멈춥니다.')));
+ function draw(){list.textContent='';
+  d.items.forEach(function(it,i){
+   var thumb=h('div',{style:'width:96px;height:96px;border-radius:10px;background:#eee9fa center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777'},it.img?null:'이미지 없음');
+   if(it.img)thumb.style.backgroundImage='url("'+it.img.replace(/["\\\s]/g,'')+'")';
+   var file=h('input',{type:'file',accept:'image/jpeg,image/png,image/webp',style:'display:none',onchange:async function(e){var f=e.target.files[0];if(!f)return;
+     if(f.size>12*1024*1024){toast('12MB 이하 이미지만 올릴 수 있습니다',true);return}
+     btn.disabled=true;btn.textContent='올리는 중…';
+     try{var blob=await resizeImg(f,1200),name=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';
+      var r=await sb.storage.from(SL_BUCKET).upload(name,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
+      if(r.error){toast(/not found|bucket/i.test(r.error.message)?'이미지 저장소 설정(SQL)이 필요합니다':'업로드 실패: '+r.error.message,true)}
+      else{it.img=sb.storage.from(SL_BUCKET).getPublicUrl(name).data.publicUrl;draw()}}
+     catch(err){toast(err.message,true)}
+     btn.disabled=false;btn.textContent=it.img?'이미지 바꾸기':'이미지 올리기'}}),
+    btn=h('button',{type:'button',class:'btn2 s',text:it.img?'이미지 바꾸기':'이미지 올리기',onclick:function(){file.click()}});
+   var ti=h('input',{type:'text',maxlength:30,value:it.title,placeholder:'목록에 보일 제목 (예: 12월 휴진 안내)',oninput:function(e){it.title=e.target.value}}),
+    lk=h('input',{type:'url',value:it.link,placeholder:'클릭 시 이동할 주소 (선택) https://… 또는 /hospital.html',oninput:function(e){it.link=e.target.value.trim()}});
+   list.appendChild(h('div',{style:'display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;border:1px solid #e6e8f0;border-radius:14px;padding:12px;margin-bottom:10px'},thumb,
+    h('div',{class:'slx',style:'flex:1;min-width:220px;display:grid;gap:8px'},h('b',{text:(i+1)+'번째 슬라이드'}),ti,lk,
+     h('div',{class:'actions'},btn,file,
+      h('button',{type:'button',class:'btn2 s',text:'↑',disabled:i===0,'aria-label':'위로',onclick:function(){d.items.splice(i-1,0,d.items.splice(i,1)[0]);draw()}}),
+      h('button',{type:'button',class:'btn2 s',text:'↓',disabled:i===d.items.length-1,'aria-label':'아래로',onclick:function(){d.items.splice(i+1,0,d.items.splice(i,1)[0]);draw()}}),
+      h('button',{type:'button',class:'btn2 d s',text:'삭제',onclick:function(){if(confirm('이 슬라이드를 삭제할까요? (저장을 눌러야 반영됩니다)')){d.items.splice(i,1);draw()}}})))))});
+  add.disabled=d.items.length>=SL_MAX;add.textContent=d.items.length>=SL_MAX?'최대 '+SL_MAX+'개':'+ 슬라이드 추가'}
+ var add=h('button',{type:'button',class:'btn2 s',text:'+ 슬라이드 추가',onclick:function(){d.items.push({title:'',link:'',img:''});draw()}});
+ card.appendChild(list);
+ card.appendChild(h('div',{class:'actions'},add,h('button',{class:'btn2',text:'저장',onclick:async function(){
+  for(var i=0;i<d.items.length;i++){var it=d.items[i];
+   if(!it.img){toast((i+1)+'번째 슬라이드에 이미지를 올려 주세요',true);return}
+   if(!it.title.trim()){toast((i+1)+'번째 슬라이드의 제목을 입력해 주세요',true);return}
+   if(it.link&&!/^(https?:\/\/|\/[^\/]|#)/i.test(it.link)){toast((i+1)+'번째 링크는 https://, / 또는 # 로 시작해야 합니다',true);return}}
+  if(d.on&&!d.items.length){toast('슬라이드를 1개 이상 추가해 주세요',true);return}
+  var v={on:d.on,sec:d.sec,items:d.items.map(function(i){return{title:i.title.trim(),link:i.link,img:i.img}})};
+  var e=await upsert('site_settings','slides',v);if(e){toast('저장 실패: '+e.message,true);return}
+  S.slides=v;toast('저장했습니다');
+  var keep=v.items.map(function(i){return i.img}),gone=orig.filter(function(u){return u&&keep.indexOf(u)<0}).map(slName).filter(Boolean);
+  if(gone.length)sb.storage.from(SL_BUCKET).remove(gone).catch(function(){});orig=keep.slice()}})));
+ card.appendChild(applyNote());
+ root.appendChild(card);draw()}
+
 /* ---------- 라우터·로그인 ---------- */
-var VIEWS={dash:vDash,inq:vInq,diag:vDiag,design:vDesign,general:vGeneral,seo:vSeo,domain:vDomain,terms:vTerms,security:vSecurity};
+var VIEWS={dash:vDash,inq:vInq,diag:vDiag,slides:vSlides,design:vDesign,general:vGeneral,seo:vSeo,domain:vDomain,terms:vTerms,security:vSecurity};
 async function render(){var root=$('view');root.textContent='';root.appendChild(h('div',{class:'empty',text:'불러오는 중…'}));var tmp=h('div');
  try{await VIEWS[view](tmp)}catch(e){tmp.textContent='화면을 불러오지 못했습니다: '+e.message}
  root.textContent='';while(tmp.firstChild)root.appendChild(tmp.firstChild);$('ttl').textContent=TITLES[view];
