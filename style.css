@@ -518,3 +518,6 @@ form.inq select{background:#fff}
  .mhl2 a+a{border-left:1px solid rgba(255,255,255,.3);background:var(--lime);color:var(--navy)}
  .mhl2 a span{font-size:15px}.mhl2 a:not([aria-current]):active{filter:brightness(.92)}
  .mhl2 a:focus-visible{outline:3px solid #fff;outline-offset:-3px}}
+
+.hlk{color:var(--pur-d);font-weight:800;text-decoration:underline}
+.hhow{display:inline-block;margin-top:2px;font-size:13px;font-weight:700;color:var(--pur-d);text-decoration:none}.hhow:hover{text-decoration:underline}
