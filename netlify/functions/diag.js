@@ -158,10 +158,10 @@ function build(ctx) {
   /* AI가 읽는 정보 */
   add(1, 'ai', '구조화 데이터(JSON-LD)', ld.valid ? (ld.broken ? 'warn' : 'pass') : 'fail',
     ld.valid ? (ld.broken ? '구조화 데이터 일부에 오류가 있어 읽히지 않을 수 있습니다.' : '') : '병원 정보를 AI·검색엔진이 정확히 읽을 수 있는 구조화 데이터가 없습니다.');
-  const medT = ld.types.find(t => /^(Hospital|MedicalClinic|MedicalBusiness|Physician|Dentist|MedicalOrganization|LocalBusiness|HealthAndBeautyBusiness)$/i.test(t));
+  const medT = ld.types.find(t => /^(Hospital|MedicalClinic|MedicalBusiness|Physician|Dentist|MedicalOrganization|LocalBusiness|HealthAndBeautyBusiness|ProfessionalService)$/i.test(t));
   const orgT = ld.types.find(t => /^(Organization|WebSite|Corporation)$/i.test(t));
   add(2, 'ai', '병원·업체 유형 정보', medT ? 'pass' : (orgT ? 'warn' : 'fail'),
-    medT ? '' : (orgT ? '일반 조직 정보만 있고 병원·의원 같은 구체적인 유형이 없습니다.' : '어떤 종류의 업체인지 알려주는 유형 정보가 없습니다.'));
+    medT ? '' : (orgT ? '일반 조직 정보만 있고 병원·의원·전문 서비스업 같은 구체적인 유형이 없습니다.' : '어떤 종류의 업체인지 알려주는 유형 정보가 없습니다.'));
   const telRe = /(0\d{1,2}[-.\s)]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4})/;
   const hasTelTxt = telRe.test(text) || /href=["']tel:/i.test(html);
   const hasAddrTxt = /(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충[북남]|전[북남]|경[북남]|제주)[^.]{0,30}(로|길|동|읍|면)\s?\d/.test(text);
@@ -230,8 +230,15 @@ function score(items) {
   const w = { pass: 1, warn: 0.5, fail: 0 };
   const calc = arr => { const a = arr.filter(i => i.status !== 'na'); return a.length ? Math.round(a.reduce((s, i) => s + w[i.status], 0) / a.length * 1000) / 10 : null; };
   const total = calc(items), ai = calc(items.filter(i => i.group === 'ai')), search = calc(items.filter(i => i.group === 'search'));
-  const grade = total === null ? '-' : total >= 85 ? 'A' : total >= 70 ? 'B' : total >= 55 ? 'C' : total >= 40 ? 'D' : 'E';
-  return { total, ai, search, grade };
+  let grade = total === null ? '-' : total >= 85 ? 'A' : total >= 70 ? 'B' : total >= 55 ? 'C' : total >= 40 ? 'D' : 'E';
+  /* 핵심 기본 설정이 없으면 최고 등급을 제한한다(점수 자체는 그대로) */
+  const st = id => (items.find(i => i.id === id) || {}).status;
+  const capNotes = [];
+  if (st(15) === 'fail') capNotes.push('모바일 화면 설정이 없어 최고 등급이 제한되었습니다.');
+  if (st(1) === 'fail') capNotes.push('구조화 데이터가 없어 최고 등급이 제한되었습니다.');
+  const capped = capNotes.length > 0 && (grade === 'A' || grade === 'B');
+  if (capped) grade = 'C';
+  return { total, ai, search, grade, capped, capNotes: capped ? capNotes : [] };
 }
 
 async function analyze(target) {

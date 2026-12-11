@@ -1,0 +1,14 @@
+# 주식회사 이지피 (EGP)
+
+> 병·의원 등 업체를 위한 다국어 홈페이지 제작, 검색(SEO)·AI 검색(GEO) 대비 마케팅, 결제 데이터 기반 타겟 마케팅, 무료 홈페이지 점검 서비스를 안내하는 사이트입니다.
+
+## 주요 페이지
+- [홈](https://medisite.shop/): 서비스 전체 소개와 상담 신청
+- [병·의원 다국어 홈페이지](https://medisite.shop/hospital.html): 패키지 구성과 요금 안내
+- [결제 데이터 기반 타겟 마케팅](https://medisite.shop/pay-ai.html): 상품 소개와 진행 방식
+- [무료 홈페이지 점검](https://medisite.shop/diag.html): 주소를 입력하면 검색·AI 대응 항목을 자동 점검
+- [개인정보 처리방침](https://medisite.shop/privacy.html)
+
+## 문의
+- 전화: 010-8225-4495
+- 이메일: ceo@egp.kr
