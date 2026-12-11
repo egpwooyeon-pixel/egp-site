@@ -488,14 +488,14 @@ form.inq select{background:#fff}
 .dg-total .gr{background:var(--pur-d)}.dg-total .gr.gA{background:#3f8f2f}.dg-total .gr.gB{background:#6aa626}.dg-total .gr.gC{background:#d29a12}.dg-total .gr.gD{background:#d9702a}.dg-total .gr.gE{background:#c63d3d}
 
 /* 팝업 배너 */
-.pop{position:fixed;inset:0;z-index:300;background:rgba(20,18,30,.6);display:flex;align-items:center;justify-content:center;padding:56px 14px 14px;overflow:auto}
-.pop-open{overflow:hidden}
-.pop-box{position:relative;width:min(880px,100%);background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);margin:auto}
-.pop-x{position:absolute;right:0;top:-46px;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0}
-.pop-x:focus-visible,.pop-ft button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.pop-ft{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-top:1px solid #e6e8f0}
-.pop-ft button{border:0;background:none;font:inherit;font-size:14px;color:#1c1f2b;cursor:pointer;min-height:40px;padding:0 10px}
-.pop-ft button:hover{text-decoration:underline}
+.egp-pop{position:fixed;inset:0;z-index:300;background:rgba(20,18,30,.6);display:flex;align-items:center;justify-content:center;padding:56px 14px 14px;overflow:auto}
+.egp-pop-open{overflow:hidden}
+.egp-pop-box{position:relative;width:min(880px,100%);background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);margin:auto}
+.egp-pop-x{position:absolute;right:0;top:-46px;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0}
+.egp-pop-x:focus-visible,.egp-pop-ft button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.egp-pop-ft{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-top:1px solid #e6e8f0}
+.egp-pop-ft button{border:0;background:none;font:inherit;font-size:14px;color:#1c1f2b;cursor:pointer;min-height:40px;padding:0 10px}
+.egp-pop-ft button:hover{text-decoration:underline}
 .sl-in{display:grid;grid-template-columns:minmax(0,1fr) 210px;border-radius:16px 16px 0 0;overflow:hidden;background:var(--pur-d)}
 .sl-in.one{grid-template-columns:1fr}
 .sl-stage{position:relative;aspect-ratio:597/590;background:#eee9fa;min-width:0}
@@ -508,7 +508,7 @@ form.inq select{background:#fff}
 .sl-nav button:hover{background:rgba(255,255,255,.12)}
 .sl-nav button.on{background:var(--lime);color:var(--navy)}
 .sl-nav button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-@media(max-width:760px){.sl-in{grid-template-columns:1fr}.pop-box{width:min(440px,100%)}
+@media(max-width:760px){.sl-in{grid-template-columns:1fr}.egp-pop-box{width:min(440px,100%)}
  .sl-nav{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.sl-nav::-webkit-scrollbar{display:none}
  .sl-nav button{flex:0 0 auto;white-space:nowrap;border-bottom:0;border-right:1px solid rgba(255,255,255,.25);padding:0 18px;min-height:46px;font-size:14px;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.sl-s{transition:none}}

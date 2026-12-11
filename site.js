@@ -46,20 +46,20 @@ function slides(v){var old=document.getElementById('egpPop');if(old)old.remove()
  var x0=null;stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
  stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));restart()}},{passive:true});
  wrap.appendChild(stage);if(items.length>1)wrap.appendChild(nav);else wrap.classList.add('one');
- var pop=document.createElement('div');pop.id='egpPop';pop.className='pop';
- var box=document.createElement('div');box.className='pop-box';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','안내 팝업');
- var x=document.createElement('button');x.type='button';x.className='pop-x';x.setAttribute('aria-label','팝업 닫기');x.textContent='×';
- var ft=document.createElement('div');ft.className='pop-ft';
+ var pop=document.createElement('div');pop.id='egpPop';pop.className='egp-pop';
+ var box=document.createElement('div');box.className='egp-pop-box';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','안내 팝업');
+ var x=document.createElement('button');x.type='button';x.className='egp-pop-x';x.setAttribute('aria-label','팝업 닫기');x.textContent='×';
+ var ft=document.createElement('div');ft.className='egp-pop-ft';
  var td=document.createElement('button');td.type='button';td.textContent='오늘은 그만 볼게요';
  var cl=document.createElement('button');cl.type='button';cl.textContent='닫기';ft.appendChild(td);ft.appendChild(cl);
  var prev=document.activeElement;
- function close(){if(SLT){clearInterval(SLT);SLT=null}document.removeEventListener('keydown',key);pop.remove();document.documentElement.classList.remove('pop-open');try{prev&&prev.focus&&prev.focus()}catch(e){}}
+ function close(){if(SLT){clearInterval(SLT);SLT=null}document.removeEventListener('keydown',key);pop.remove();document.documentElement.classList.remove('egp-pop-open');try{prev&&prev.focus&&prev.focus()}catch(e){}}
  function key(e){if(e.key==='Escape')close();else if(e.key==='Tab'){var f=box.querySelectorAll('button,a[href]'),fl=[].filter.call(f,function(n){return n.tabIndex>=0&&!n.closest('[aria-hidden="true"]')});if(!fl.length)return;var a=fl[0],z=fl[fl.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
  x.addEventListener('click',close);cl.addEventListener('click',close);
  td.addEventListener('click',function(){try{localStorage.setItem('egp_pop_hide',today)}catch(e){}close()});
  pop.addEventListener('click',function(e){if(e.target===pop)close()});
  box.appendChild(wrap);box.appendChild(ft);box.appendChild(x);pop.appendChild(box);
- setTimeout(function(){if(document.getElementById('egpPop'))return;document.body.appendChild(pop);document.documentElement.classList.add('pop-open');document.addEventListener('keydown',key);go(0);restart();x.focus()},500)}
+ setTimeout(function(){if(document.getElementById('egpPop'))return;document.body.appendChild(pop);document.documentElement.classList.add('egp-pop-open');document.addEventListener('keydown',key);go(0);restart();x.focus()},500)}
 function apply(s){try{banner(s.banner);theme(s.theme);hero(s);company(s.company);slides(s.slides||DEFSL)}catch(e){}}
 var AN=null;
 function ok(a){if(!a||a.enabled!==true||navigator.doNotTrack==='1')return false;
