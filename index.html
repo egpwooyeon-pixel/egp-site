@@ -41,7 +41,8 @@
   <div class="hero-card">
    <h1>고객이 AI에게 묻는 순간,<br>우리 브랜드도 <span class="hk">발견되도록.</span></h1>
    <p>고객이 실제로 묻는 질문으로 AI 답변을 확인하고,<br>업체 정보가 어떻게 소개되는지 점검합니다.</p>
-   <div class="row"><a class="btn lime" href="#contact">무료 진단 상담</a><a class="btn line" href="#diag">내 업체 진단하기</a></div>
+   <form class="hurl" id="hurl" autocomplete="off"><input id="hurlIn" type="text" inputmode="url" maxlength="300" placeholder="홈페이지 주소 (없으면 비워 두세요)" aria-label="홈페이지 주소"><button class="btn lime" type="submit">무료 진단 신청</button></form>
+   <small class="hnote">주소만 남기면 아래 신청서로 이동해요. 사이트가 없어도 괜찮습니다.</small>
   </div>
   <div class="hero-img shot chatcard">
    <div class="chat-top"><i></i><i></i><i></i><b>ChatGPT 답변의 일부</b></div>
@@ -151,4 +152,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('.hd'))set(false)});
 window.addEventListener('resize',function(){if(innerWidth>760)set(false)})})();
 </script>
+<script>(function(){var f=document.getElementById('hurl');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hurlIn').value.trim(),u=document.querySelector('#contact [name=url]'),c=document.getElementById('contact');if(u&&v)u.value=v;if(c){c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(function(){var n=document.querySelector('#contact [name=company]');if(n)n.focus({preventScroll:true})},500)}})})();</script>
 </body></html>
