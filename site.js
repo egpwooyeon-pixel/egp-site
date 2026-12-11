@@ -15,12 +15,12 @@ function theme(t){var r=document.documentElement.style;[['lime','--lime'],['pur'
 function hero(s){var h=s[/hospital/.test(location.pathname)?'hero_hospital':'hero_index'];if(!h)return;
  lines(document.querySelector('.hero-card h1'),h.title);lines(document.querySelector('.hero-card > p:not(.pill)'),h.sub)}
 function company(c){if(!c)return;document.querySelectorAll('[data-co]').forEach(function(e){var v=c[e.getAttribute('data-co')];if(typeof v==='string'&&v.trim())e.textContent=v})}
-var SLT=null;
+var SLT=null,DEFSL={on:true,sec:5,items:[{title:'무료 홈페이지 진단',link:'/diag.html',img:'assets/slides/s1.jpg'},{title:'병원 다국어 홈페이지',link:'/hospital.html',img:'assets/slides/s2.jpg'}]};
 function slides(v){var box=document.getElementById('egpSlides');if(!box)return;
  if(SLT){clearInterval(SLT);SLT=null}box.textContent='';box.hidden=true;
  if(!v||v.on!==true||!Array.isArray(v.items))return;
  var pre=U+'/storage/v1/object/public/banners/';
- var items=v.items.filter(function(i){return i&&typeof i.img==='string'&&i.img.indexOf(pre)===0&&!/[\s"'<>]/.test(i.img)}).slice(0,8);if(!items.length)return;
+ var items=v.items.filter(function(i){return i&&typeof i.img==='string'&&(i.img.indexOf(pre)===0&&!/[\s"'<>]/.test(i.img)||/^assets\/slides\/[\w-]+\.jpg$/.test(i.img))}).slice(0,8);if(!items.length)return;
  var sec=Math.min(Math.max(parseInt(v.sec,10)||5,3),15),cur=0,slidesEl=[],tabs=[];
  var wrap=document.createElement('div');wrap.className='sl-in';
  var stage=document.createElement('div');stage.className='sl-stage';stage.setAttribute('role','group');stage.setAttribute('aria-roledescription','슬라이드');stage.setAttribute('aria-label','안내 슬라이드');
@@ -44,7 +44,7 @@ function slides(v){var box=document.getElementById('egpSlides');if(!box)return;
  stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));restart()}},{passive:true});
  wrap.appendChild(stage);if(items.length>1)wrap.appendChild(nav);else wrap.classList.add('one');
  box.appendChild(wrap);box.hidden=false;go(0);restart()}
-function apply(s){try{banner(s.banner);theme(s.theme);hero(s);company(s.company);slides(s.slides)}catch(e){}}
+function apply(s){try{banner(s.banner);theme(s.theme);hero(s);company(s.company);slides(s.slides||DEFSL)}catch(e){}}
 var AN=null;
 function ok(a){if(!a||a.enabled!==true||navigator.doNotTrack==='1')return false;
  if(/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent))return false;

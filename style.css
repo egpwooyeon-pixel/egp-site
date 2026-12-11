@@ -503,7 +503,7 @@ form.inq select{background:#fff}
 .sl-nav button.on{background:var(--lime);color:var(--navy)}
 .sl-nav button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 @media(max-width:760px){.sl{padding:0}.sl-in{grid-template-columns:1fr;border-radius:0;box-shadow:none}
- .sl-stage{aspect-ratio:4/3.4}
+
  .sl-nav{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}.sl-nav::-webkit-scrollbar{display:none}
  .sl-nav button{flex:0 0 auto;white-space:nowrap;border-bottom:0;border-right:1px solid rgba(255,255,255,.25);padding:0 18px;min-height:46px;font-size:14px;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.sl-s{transition:none}}

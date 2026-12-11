@@ -306,7 +306,7 @@ function resizeImg(file,maxW){return new Promise(function(res,rej){var u=URL.cre
 function slName(url){var i=String(url||'').indexOf('/'+SL_BUCKET+'/');return i<0?null:url.slice(i+SL_BUCKET.length+2)}
 async function vSlides(root){
  if(setupNeeded)root.appendChild(setupNotice());
- var cur=S.slides||{},d={on:cur.on===true,sec:Math.min(Math.max(parseInt(cur.sec,10)||5,3),15),items:(Array.isArray(cur.items)?cur.items:[]).map(function(i){return{title:i.title||'',link:i.link||'',img:i.img||''}})},
+ var cur=S.slides||{on:true,sec:5,items:[{title:'무료 홈페이지 진단',link:'/diag.html',img:'assets/slides/s1.jpg'},{title:'병원 다국어 홈페이지',link:'/hospital.html',img:'assets/slides/s2.jpg'}]},d={on:cur.on===true,sec:Math.min(Math.max(parseInt(cur.sec,10)||5,3),15),items:(Array.isArray(cur.items)?cur.items:[]).map(function(i){return{title:i.title||'',link:i.link||'',img:i.img||''}})},
   orig=d.items.map(function(i){return i.img}),card=h('div',{class:'card'}),list=h('div');
  var on=h('input',{type:'checkbox',checked:d.on,onchange:function(e){d.on=e.target.checked}}),
   sec=h('input',{type:'number',min:3,max:15,value:d.sec,oninput:function(e){d.sec=Math.min(Math.max(parseInt(e.target.value,10)||5,3),15)}});
