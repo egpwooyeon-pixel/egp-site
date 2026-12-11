@@ -28,7 +28,7 @@
  <h1>우리 홈페이지는<br><span class="hk">몇 점일까요?</span></h1>
  <p class="sub">주소만 입력하면 검색(SEO)과 AI 검색(GEO)에 대비된 정도를 <b>20개 항목</b>으로 자동 점검해 드립니다.</p>
  <form id="dgForm" class="hurl dgf" novalidate><input id="dgUrl" type="text" inputmode="url" maxlength="300" placeholder="예) egp.kr 또는 https://example.com" aria-label="홈페이지 주소" autocomplete="off"><button class="btn lime" id="dgBtn" type="submit">점검하기</button></form>
- <small class="hnote">입력한 주소의 첫 화면과 공개된 안내 파일(robots.txt·sitemap.xml·llms.txt)만 읽습니다. 입력한 주소는 저장하지 않습니다.</small>
+ <small class="hnote">입력한 주소의 첫 화면과 공개된 안내 파일(robots.txt·sitemap.xml·llms.txt)만 읽습니다. 입력한 주소와 점검 결과 요약(점수·등급)은 상담 안내와 서비스 개선을 위해 6개월간 저장됩니다. <a href="privacy.html" style="text-decoration:underline">처리방침</a></small>
 </div></section>
 
 <section id="dgRes" hidden><div class="wrap">
@@ -86,6 +86,10 @@ var ST={pass:['양호','p'],warn:['일부 미흡','w'],fail:['개선 필요','f'
 var GN={ai:'AI가 읽는 정보 · 접근',search:'검색 기본 · 공유 · 기술'};
 var q=new URLSearchParams(location.search).get('url');if(q){inp.value=q.slice(0,300)}
 function gauge(el,v){var C=2*Math.PI*40;el.style.strokeDasharray=C;el.style.strokeDashoffset=C*(1-(v||0)/100)}
+var SB=null;try{var C=window.EGP||{};if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase)SB=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY)}catch(e){}
+function log(v,j,m){if(!SB)return;var o={input_url:String(v).slice(0,300),ok:!!(j&&j.ok),src:((window.EGPUTM&&EGPUTM.tag())||'').slice(0,300)||null};
+ if(j&&j.ok){o.final_url=String(j.url).slice(0,300);o.total=j.score.total;o.search=j.score.search;o.ai=j.score.ai;o.grade=j.score.grade;o.n_pass=j.counts.pass;o.n_warn=j.counts.warn;o.n_fail=j.counts.fail}else o.error=String(m||'').slice(0,200);
+ try{SB.from('diag_logs').insert(o).then(function(){},function(){})}catch(e){}}
 function fail(m){load.hidden=true;out.hidden=true;err.hidden=false;err.textContent=m;btn.disabled=false;btn.textContent='점검하기'}
 function render(r){
  load.hidden=true;err.hidden=true;out.hidden=false;
@@ -119,7 +123,7 @@ f.addEventListener('submit',function(e){
  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},25000);
  fetch('/.netlify/functions/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:v}),signal:ctl.signal})
  .then(function(r){return r.json().catch(function(){throw new Error('x')})})
- .then(function(j){clearTimeout(to);btn.disabled=false;btn.textContent='점검하기';if(j&&j.ok)render(j);else fail((j&&j.error)||'점검하지 못했습니다. 잠시 후 다시 시도해 주세요.')})
+ .then(function(j){clearTimeout(to);btn.disabled=false;btn.textContent='점검하기';if(j&&j.ok){render(j);log(v,j)}else{var m=(j&&j.error)||'점검하지 못했습니다. 잠시 후 다시 시도해 주세요.';fail(m);log(v,j,m)}})
  .catch(function(){clearTimeout(to);fail('점검 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.')});
 });
 if(q&&inp.value)f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));

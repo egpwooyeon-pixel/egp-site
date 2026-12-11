@@ -7,12 +7,12 @@ if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$('le').textContent=
 var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 var HEX=/^#[0-9a-fA-F]{6}$/;
 var ST_LABEL={new:'신규',doing:'처리중',done:'완료'};
-var TITLES={dash:'대시보드',inq:'상담 신청',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
+var TITLES={dash:'대시보드',inq:'상담 신청',diag:'홈페이지 진단 기록',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
 var DEF_CO={name:'주식회사 이지피',ceo:'김우형',biz_no:'653-87-02666',address:'서울특별시 강남구 역삼동 680-1 4층',email:'wy.kim@egp.kr',phone:'070-4518-9401'};
 var DEF_BANNER={on:false,text:'',link:'',bg:'#c6f55b',color:'#1c1f2b'};
 var DEF_THEME={lime:'#c6f55b',pur:'#6d3fd1',navy:'#1c1f2b'};
 var PRESETS=[['기본',DEF_THEME],['블루',{lime:'#7dd3fc',pur:'#1d4ed8',navy:'#0f172a'}],['그린',{lime:'#86efac',pur:'#047857',navy:'#052e2b'}],['웜',{lime:'#fdba74',pur:'#c2410c',navy:'#1f1a17'}]];
-var INQ=[],S={},ST={},PV=[],DL=null,pvOk=false,setupNeeded=false,AUD=null,user=null,view='dash',inqFilter='all',inqQ='',dTab='tpl';
+var INQ=[],DG=[],dgOk=false,dgQ='',S={},ST={},PV=[],DL=null,pvOk=false,setupNeeded=false,AUD=null,user=null,view='dash',inqFilter='all',inqQ='',dTab='tpl';
 
 /* ---------- 유틸 ---------- */
 function h(tag,a){var e=document.createElement(tag);a=a||{};
@@ -45,6 +45,7 @@ async function loadAll(){
  var r=await Promise.all([sb.from('inquiries').select('*').order('created_at',{ascending:false}).limit(2000),sb.from('site_settings').select('key,value'),sb.from('admin_state').select('key,value'),sb.rpc('pv_daily',{days:35}),sb.from('pageviews').select('created_at').eq('path','/download/proposal').gte('created_at',new Date(Date.now()-35*864e5).toISOString()).order('created_at',{ascending:false}).limit(5000)]);
  DL=r[4].error?null:r[4].data.map(function(x){return kst(x.created_at)});
  INQ=r[0].error?[]:r[0].data;
+ var dr=await sb.from('diag_logs').select('*').order('created_at',{ascending:false}).limit(2000);dgOk=!dr.error;DG=dr.error?[]:dr.data;
  setupNeeded=false;S={};ST={};PV=[];pvOk=false;
  if(r[1].error){if(isMissing(r[1].error))setupNeeded=true}else r[1].data.forEach(function(x){S[x.key]=x.value});
  if(r[2].error){if(isMissing(r[2].error))setupNeeded=true}else r[2].data.forEach(function(x){ST[x.key]=x.value});
@@ -103,6 +104,31 @@ async function vDash(root){
  if(!INQ.length)rc.appendChild(h('div',{class:'empty',text:'아직 상담 신청이 없습니다.'}));
  INQ.slice(0,5).forEach(function(x){rc.appendChild(h('a',{class:'ck',href:'#inq'},h('span',{text:x.company+' · '+x.name+' · '+x.industry+' · '+kst(x.created_at)}),h('span',{class:'st '+x.status,text:ST_LABEL[x.status]})))});
  root.appendChild(rc)}
+
+/* ---------- 홈페이지 진단 기록 ---------- */
+function hostOf(u){try{return new URL(/^https?:\/\//i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'').toLowerCase()}catch(e){return String(u||'').toLowerCase()}}
+function vDiag(root){
+ if(!dgOk){root.appendChild(h('div',{class:'notice bad'},h('b',{text:'진단 기록 저장소가 없습니다. '}),'Supabase의 SQL Editor에서 ',h('span',{class:'mono',text:'004_diag.sql'}),' 파일을 한 번 실행한 뒤 이 화면을 새로고침해 주세요.'));return}
+ var inqHosts={};INQ.forEach(function(x){if(x.url)inqHosts[hostOf(x.url)]=1});
+ var okN=DG.filter(function(x){return x.ok}).length,sc=DG.filter(function(x){return x.ok&&x.total!=null}),avg=sc.length?Math.round(sc.reduce(function(a,x){return a+Number(x.total)},0)/sc.length*10)/10:null;
+ root.appendChild(h('div',{class:'kpis'},h('div',{class:'kpi'},h('b',{text:String(DG.length)}),h('span',{text:'전체 점검'})),h('div',{class:'kpi'},h('b',{text:String(okN)}),h('span',{text:'결과가 나온 점검'})),h('div',{class:'kpi'},h('b',{text:avg==null?'-':String(avg)}),h('span',{text:'평균 점수'}))));
+ var q=h('input',{type:'search',class:'inp',placeholder:'주소 검색',value:dgQ,oninput:function(e){dgQ=e.target.value;draw()}});
+ var old=DG.filter(function(x){return new Date(x.created_at).getTime()<Date.now()-183*864e5}).length;
+ root.appendChild(h('div',{class:'tools'},q,h('button',{class:'btn2 s',text:'CSV 내보내기',onclick:function(){csvDownload('홈페이지진단-'+kst(new Date())+'.csv',[['점검일시','입력 주소','점검된 주소','결과','종합','검색','AI','등급','양호','일부 미흡','개선 필요','실패 사유','유입']].concat(DG.map(function(x){return[new Date(x.created_at).toLocaleString('ko-KR'),x.input_url,x.final_url,x.ok?'성공':'실패',x.total,x.search,x.ai,x.grade,x.n_pass,x.n_warn,x.n_fail,x.error,x.src]})))}}),
+  h('button',{class:'btn2 s d',text:'6개월 지난 기록 삭제 ('+old+')',disabled:!old,onclick:async function(){if(!confirm(old+'건을 삭제할까요? 되돌릴 수 없습니다.'))return;var r=await sb.from('diag_logs').delete().lt('created_at',new Date(Date.now()-183*864e5).toISOString());if(r.error)toast('삭제 실패: '+r.error.message,true);else{toast('삭제했습니다');await loadAll();render()}}})));
+ var list=h('div');root.appendChild(list);
+ function draw(){list.textContent='';var qq=dgQ.trim().toLowerCase();
+  var v=DG.filter(function(x){return !qq||(x.input_url+' '+(x.final_url||'')).toLowerCase().indexOf(qq)>=0});
+  if(!v.length){list.appendChild(h('div',{class:'empty',text:'진단 기록이 없습니다.'}));return}
+  var tb=h('tbody');v.slice(0,300).forEach(function(x){
+   var host=hostOf(x.final_url||x.input_url),inq=!!inqHosts[host];
+   var u=x.final_url||x.input_url;
+   tb.appendChild(h('tr',{},
+    h('td',{style:'word-break:break-all;min-width:150px'},h('a',{href:/^https?:\/\//i.test(u)?u:'#',target:'_blank',rel:'noopener noreferrer',text:u}),h('div',{class:'hint',style:'margin-top:2px',text:kst(x.created_at)+' '+new Date(x.created_at).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})}),inq?badge('ok','상담 접수'):null),
+    h('td',{style:'min-width:110px'},x.ok?h('b',{text:x.grade+' · '+x.total+'점'}):h('b',{text:'점검 실패'}),h('div',{class:'hint',style:'margin-top:2px;white-space:normal',text:x.ok?('개선 '+x.n_fail+' · 미흡 '+x.n_warn):(x.error||'')}))))});
+  list.appendChild(h('div',{class:'card'},h('div',{class:'tw'},h('table',{class:'t'},h('thead',{},h('tr',{},h('th',{text:'주소 · 점검일시'}),h('th',{text:'결과'}))),tb))));
+  if(v.length>300)list.appendChild(h('div',{class:'hint',text:'최근 300건만 표시합니다. 전체는 CSV로 내보내세요.'}))}
+ draw()}
 
 /* ---------- 상담 신청 ---------- */
 function vInq(root){
@@ -271,7 +297,7 @@ function vSecurity(root){
  root.appendChild(h('div',{class:'card'},h('h2',{text:'2단계 인증'}),h('p',{class:'hint',text:'아직 지원하지 않습니다. 관리자 계정에는 고객 정보가 있으니 긴 비밀번호를 쓰고, 공용 PC에서는 로그인하지 마세요.',style:'margin:0'})))}
 
 /* ---------- 라우터·로그인 ---------- */
-var VIEWS={dash:vDash,inq:vInq,design:vDesign,general:vGeneral,seo:vSeo,domain:vDomain,terms:vTerms,security:vSecurity};
+var VIEWS={dash:vDash,inq:vInq,diag:vDiag,design:vDesign,general:vGeneral,seo:vSeo,domain:vDomain,terms:vTerms,security:vSecurity};
 async function render(){var root=$('view');root.textContent='';root.appendChild(h('div',{class:'empty',text:'불러오는 중…'}));var tmp=h('div');
  try{await VIEWS[view](tmp)}catch(e){tmp.textContent='화면을 불러오지 못했습니다: '+e.message}
  root.textContent='';while(tmp.firstChild)root.appendChild(tmp.firstChild);$('ttl').textContent=TITLES[view];
