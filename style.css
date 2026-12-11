@@ -261,3 +261,26 @@ dialog.modal.wide .book img{cursor:auto;border-radius:0}
 form.inq button{width:100%;justify-content:center}
 form.inq select{background:#fff}
 }
+
+#market{background:#fff}
+.mk{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:26px}
+.mkc{background:#fff;border:1px solid #e6e2f3;border-radius:var(--r);padding:22px;box-shadow:0 8px 24px rgba(109,63,209,.07)}
+.mkc h3{font-size:16px;margin-bottom:12px}
+.kpi2{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kpi2 small{font-size:13px;line-height:1.5;opacity:.9}.kpi2 b{font-size:34px;line-height:1;color:var(--lime);font-weight:900;white-space:nowrap}
+.grp{margin-bottom:12px}.gy{font-size:12px;font-weight:800;color:var(--pur-d);margin-bottom:4px}
+.br{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.br .bt{height:14px;background:#f1eefb;border-radius:7px;overflow:hidden}
+.br .bt i{display:block;height:100%;width:var(--w);background:var(--navy);border-radius:7px}
+.br.ai .bt i{background:var(--pur)}
+.br b{text-align:right;font-size:13px}
+.mkc:not(.big) .br{grid-template-columns:40px 1fr 52px}
+.gen{font-size:13px;color:var(--pur-d);font-weight:700;margin-top:8px}
+.src{font-size:11px;color:#8a8aa0;margin-top:12px;line-height:1.5}
+.mk2{margin-top:18px;background:var(--pur-xl);border-radius:var(--r);padding:22px;text-align:center}
+.mk2>b{display:block;font-size:20px;margin-bottom:4px}.mk2>span{font-size:14px;color:var(--mute,#5d6072)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;text-align:left}
+.two2>div{background:#fff;border-radius:12px;padding:14px 16px;font-weight:800;font-size:15px}
+.two2 i{font-style:normal;color:var(--pur-d);margin-right:8px}
+.two2 small{display:block;font-weight:500;color:var(--mute,#5d6072);font-size:13px;margin-top:4px;line-height:1.6}
+@media(max-width:760px){.mk,.two2{grid-template-columns:1fr}.br{grid-template-columns:92px 1fr 46px;font-size:12px}.mkc:not(.big) .br{grid-template-columns:34px 1fr 46px}.kpi2 b{font-size:28px}.kpi2 small{font-size:12px}.mk2>b{font-size:17px}}
