@@ -318,3 +318,27 @@ form.inq select{background:#fff}
 .cc-out .chat-q,.cc-out .chat-a{opacity:0;transition:opacity .5s ease}
 @keyframes blink{50%{opacity:0}}
 @media print{.rv,.rl>span{opacity:1!important;transform:none!important}}
+
+/* 강조 효과: 핵심 문구 형광펜, 숫자 팝, 버튼 반짝임, 호버 반응 */
+.hk{background:linear-gradient(transparent 60%,rgba(198,245,91,.9) 60%) no-repeat;background-size:100% 100%;border-radius:2px;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hk.hkz{background-size:0% 100%}
+.hk.hkz.on{background-size:100% 100%}
+.fx-go .hk.hkz{transition:background-size .9s cubic-bezier(.3,.7,.2,1) var(--d,0ms)}
+.cta .hk,.pur .hk{background-image:linear-gradient(transparent 88%,var(--lime) 88%);color:#fff}
+.mk2 .hk{background-image:linear-gradient(transparent 60%,rgba(198,245,91,.9) 60%)}
+.kpi2 b.pop{animation:numpop .7s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes numpop{0%{transform:scale(1);text-shadow:0 0 0 rgba(198,245,91,0)}45%{transform:scale(1.14);text-shadow:0 0 22px rgba(198,245,91,.85)}100%{transform:scale(1);text-shadow:0 0 0 rgba(198,245,91,0)}}
+.hero-card .btn.lime,.cta .btn.lime{position:relative;overflow:hidden}
+.hero-card .btn.lime:after,.cta .btn.lime:after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 5s 2.5s infinite}
+@keyframes shine{0%,55%{left:-70%}100%{left:140%}}
+.tbl.on .tr.h small{display:inline-block;animation:pp .7s cubic-bezier(.3,1.6,.5,1) .55s both}
+@keyframes pp{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(hover:hover){
+ .fx-go .rv.on:hover{transition-delay:0ms}
+ .cards>.card:hover,.chips3>*:hover,.g4>*:hover,.s3>*:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(109,63,209,.16);border-color:var(--pur)}
+ .fx-go .rv.on.done{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .2s}
+ .tr:not(.h):not(.sec):hover{background:#faf8ff}
+ .btn.lime:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(139,196,20,.35)}
+}
+.btn:active,.cards>.card:active,form.inq button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.hero-card .btn.lime:after,.cta .btn.lime:after{display:none}.kpi2 b.pop,.tbl.on .tr.h small{animation:none}}

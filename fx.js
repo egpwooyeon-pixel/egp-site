@@ -21,13 +21,14 @@ lines.forEach(function(e,i){e.style.setProperty('--d',(i*140)+'ms')});
 els.forEach(function(e){e.classList.add('rv')});heroEls.forEach(function(e){e.classList.add('rv')});lines.forEach(function(e){e.classList.add('rl')});
 void root.offsetWidth;root.classList.add('fx-go');   /* 준비가 끝난 뒤에만 전환 효과를 켭니다(첫 화면 깜빡임 방지) */
 
+var hks=$('.hk');hks.forEach(function(e){e.classList.add('hkz');e.style.setProperty('--d',(e.closest('.hero-card')?1000:350)+'ms')});
 var io=new IntersectionObserver(function(es){
  var vis=es.filter(function(x){return x.isIntersecting}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left});
  vis.forEach(function(x,i){var e=x.target;io.unobserve(e);
   if(!e.style.getPropertyValue('--d'))e.style.setProperty('--d',Math.min(i,5)*80+'ms');
-  e.classList.add('on')})
+  e.classList.add('on');setTimeout(function(){e.classList.add('done')},1600)})
 },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-els.concat(heroEls,lines).forEach(function(e){io.observe(e)});
+els.concat(heroEls,lines,hks).forEach(function(e){io.observe(e)});
 
 /* ③ 메인 ChatGPT 답변 카드: 질문 입력 → 답변 등장 → 핵심 문구 강조 → 잠시 후 반복(화면에 보일 때만) */
 var card=document.querySelector('.chatcard'),q=card&&card.querySelector('.chat-q'),a=card&&card.querySelector('.chat-a');
