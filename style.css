@@ -288,13 +288,13 @@ form.inq select{background:#fff}
 /* 시장 변화 섹션 등장 효과(스크립트가 .anim-ready를 붙일 때만 적용, 전환 효과는 .anim-go 이후에만) */
 .anim-ready .mkc,.anim-ready .mk2{opacity:0;transform:translateY(22px)}
 .anim-ready .mkc.in,.anim-ready .mk2.in{opacity:1;transform:none}
-.anim-ready .grp,.anim-ready .mkc .br:not(.grp .br),.anim-ready .two2>div{opacity:0;transform:translateX(-14px)}
-.anim-ready .in .grp,.anim-ready .in .br,.anim-ready .in .two2>div{opacity:1;transform:none}
+.anim-ready .grp,.anim-ready .mkc:not(.big) .br,.anim-ready .two2>div{opacity:0;transform:translateX(-14px)}
+.anim-ready .in .grp,.anim-ready .mkc.in:not(.big) .br,.anim-ready .in .two2>div{opacity:1;transform:none}
 .anim-ready .br .bt i{width:0}
 .anim-ready .in .br .bt i{width:var(--w)}
 .anim-ready .kpi2 b{display:inline-block;transform:scale(.8);transform-origin:right center}
 .anim-ready .in .kpi2 b{transform:none}
 .anim-go .mkc,.anim-go .mk2{transition:opacity .6s ease,transform .6s ease}
-.anim-go .grp,.anim-go .mkc .br:not(.grp .br),.anim-go .two2>div{transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+.anim-go .grp,.anim-go .mkc:not(.big) .br,.anim-go .two2>div{transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
 .anim-go .br .bt i{transition:width 1s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
 .anim-go .kpi2 b{transition:transform .6s ease .2s}
