@@ -36,20 +36,31 @@
  <div id="dgErr" class="dg-err" role="alert" hidden></div>
  <div id="dgOut" hidden>
   <p class="dg-target">점검 주소 <b id="oUrl"></b> · <span id="oAt"></span></p>
-  <div class="dg-top">
-   <div class="dg-card dg-score">
-    <div class="gr" id="oGrade">-</div>
-    <div class="sc"><b id="oTotal">0</b><span>/ 100</span><small>종합 점수</small></div>
+  <div class="dg-grid">
+   <div class="dg-left">
+    <h2 class="dg-h">종합 평가</h2>
+    <article class="dg-card">
+     <p class="dg-desc">검색엔진 최적화(SEO)와 AI 검색 대응(GEO)을<br><b>첫 화면 기준 20개 항목으로 평가한 종합 점수</b>입니다.</p>
+     <div class="dg-pills"><span>점검 페이지 <b>1개</b></span><span>점검 항목 <b id="pItems">0개</b></span><span>개선 필요 <b id="pFail">0개</b></span></div>
+     <div class="dg-total">
+      <div class="gw"><div class="gr" id="oGrade">-</div><small>평가 등급</small></div>
+      <div class="sw"><div class="sc"><b id="oTotal">0</b><em>점</em><span>/ 100</span></div><small>종합 평가 점수</small></div>
+     </div>
+     <div id="oCap" class="dg-cap" hidden></div>
+     <div class="dg-gauges">
+      <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl" id="oSearchC"/></g></svg><b id="oSearch">0</b><small>검색엔진 대응 수준</small></div>
+      <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl ai" id="oAiC"/></g></svg><b id="oAi">0</b><small>AI 검색 대응</small></div>
+     </div>
+     <div class="dg-radar"><svg id="oRadar" viewBox="0 0 500 420" role="img" aria-label="5개 영역별 대응 정도 차트"></svg><span>SEO·GEO 대응 진단 차트</span></div>
+    </article>
+    <div id="oFix" hidden><h2 class="dg-h">개선 제안</h2><article class="dg-card"><p class="dg-desc">아래 항목을 개선하면 <b>검색과 AI 노출 준비</b>에 도움이 됩니다.</p><div class="tags" id="oTags"></div></article></div>
    </div>
-   <div class="dg-card dg-gauges">
-    <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl" id="oSearchC"/></g></svg><b id="oSearch">0</b><small>검색엔진 대응</small></div>
-    <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl ai" id="oAiC"/></g></svg><b id="oAi">0</b><small>AI 검색 대응</small></div>
+   <div class="dg-right">
+    <h2 class="dg-h">상세 분석</h2>
+    <article class="dg-card dg-detail"><p class="dg-desc">개선이 필요한 항목은 왼쪽 <b>개선 제안</b>에서 확인할 수 있습니다.</p><div id="oGroups"></div></article>
    </div>
-   <div class="dg-card dg-cnt"><span class="p"><b id="cPass">0</b>양호</span><span class="w"><b id="cWarn">0</b>일부 미흡</span><span class="f"><b id="cFail">0</b>개선 필요</span></div>
   </div>
   <div id="oJs" class="dg-note" hidden>이 사이트는 화면을 자바스크립트로 그리는 방식이라 일부 항목(본문 정보량 등)은 판정에서 제외했습니다. 실제 방문자에게 보이는 상태와 다를 수 있습니다.</div>
-  <div id="oFix" class="dg-fix" hidden><h3>먼저 개선하면 좋은 항목</h3><div class="tags" id="oTags"></div></div>
-  <div id="oGroups"></div>
   <div class="dg-act"><button type="button" id="btnImg" class="dg-b">⬇ 이미지 저장</button><button type="button" id="btnPrint" class="dg-b pc">🖨 출력</button></div>
   <div class="dg-cta"><h3>전문가와 함께 개선 방법을 찾아보세요</h3><p>항목별 구체적인 개선 위치와 적용 방법은 상담으로 안내해 드립니다.</p><a class="btn lime" id="oCta" href="index.html#contact">우리 홈페이지 개선하기 →</a></div>
  </div>
@@ -102,9 +113,9 @@ function saveImage(r){
    T('검색엔진 대응  '+(r.score.search==null?'-':r.score.search),P+560,y+70,'700 26px '+F,'#1c1f2b');T('AI 검색 대응  '+(r.score.ai==null?'-':r.score.ai),P+560,y+112,'700 26px '+F,'#1c1f2b');
    T('양호 '+r.counts.pass+'  ·  일부 미흡 '+r.counts.warn+'  ·  개선 필요 '+r.counts.fail,P+560,y+148,'500 20px '+F,'#5d6072')}
   y+=200;
-  ['ai','search'].forEach(function(g){
-   T(g==='ai'?'AI가 읽는 정보 · 접근':'검색 기본 · 공유 · 기술',P,y+26,'800 28px '+F,'#1c1f2b');y+=48;
-   r.items.filter(function(i){return i.group===g}).forEach(function(i){
+  CATS.forEach(function(g){
+   T(g.k,P,y+26,'800 28px '+F,'#1c1f2b');y+=48;
+   r.items.filter(function(i){return g.ids.indexOf(i.id)>=0}).forEach(function(i){
     var c=col[i.status];ctx.font='500 19px '+F;var dl=i.desc?wrap(ctx,i.desc,IW-260):[];var h=Math.max(56,24+30+dl.length*26);
     if(draw){rr(ctx,P,y,IW,h-8,14);ctx.fillStyle=c[0];ctx.fill();T(i.name,P+20,y+34,'700 22px '+F,'#1c1f2b');T(c[2],P+IW-20,y+34,'800 20px '+F,c[1],'right');
      dl.forEach(function(l,k){T(l,P+20,y+62+k*26,'500 18px '+F,'#555a70')})}
@@ -119,6 +130,24 @@ function toastDg(m){alert(m)}
 $('btnImg').addEventListener('click',function(){if(!LAST)return;var b=this;b.disabled=true;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){try{saveImage(LAST)}catch(e){toastDg('이미지를 만들지 못했습니다.')}b.disabled=false})});
 $('btnPrint').addEventListener('click',function(){if(LAST)window.print()});
 function fail(m){load.hidden=true;out.hidden=true;err.hidden=false;err.textContent=m;btn.disabled=false;btn.textContent='점검하기'}
+var CATS=[
+ {k:'구조화 정보',ax:['구조화','정보'],ids:[1,2,3],d:'AI와 검색엔진이 업체 정보를 정확히 읽는 데 쓰는 기본 정보입니다.'},
+ {k:'AI 접근',ax:['AI','접근'],ids:[5,7,8,9],d:'AI와 검색엔진이 사이트를 읽을 수 있게 열려 있는지 확인합니다.'},
+ {k:'콘텐츠 구성',ax:['콘텐츠','구성'],ids:[4,6,12,13],d:'질문에 답하기 좋은 글 구성인지 확인합니다.'},
+ {k:'검색 기본 설정',ax:['검색','기본'],ids:[10,11,14,16,17],d:'검색 결과에 보이는 제목·설명 등 기본 설정입니다.'},
+ {k:'공유·기술',ax:['공유·','기술'],ids:[15,18,19,20],d:'모바일 설정, 공유 미리보기, 보안 연결, 사이트 지도입니다.'}];
+function catScore(items,c){var W={pass:1,warn:.5,fail:0},a=items.filter(function(i){return c.ids.indexOf(i.id)>=0&&i.status!=='na'});return a.length?Math.round(a.reduce(function(s,i){return s+W[i.status]},0)/a.length*100):0}
+function radar(items){var svg=$('oRadar'),NS='http://www.w3.org/2000/svg',cx=250,cy=215,R=125;svg.textContent='';
+ function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e}
+ function pt(i,f){var a=(-90+i*72)*Math.PI/180;return[cx+Math.cos(a)*R*f,cy+Math.sin(a)*R*f]}
+ [.25,.5,.75,1].forEach(function(f){el('polygon',{points:CATS.map(function(c,i){return pt(i,f).join(',')}).join(' '),fill:'none',stroke:f===1?'#c9c1e6':'#e8e3f6','stroke-width':f===1?2:1.5})});
+ CATS.forEach(function(c,i){var p=pt(i,1);el('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:'#e8e3f6','stroke-width':1.5})});
+ var sc=CATS.map(function(c){return catScore(items,c)});
+ el('polygon',{points:sc.map(function(v,i){return pt(i,Math.max(v,4)/100).join(',')}).join(' '),fill:'rgba(109,63,209,.18)',stroke:'#6d3fd1','stroke-width':2.5,'stroke-linejoin':'round'});
+ sc.forEach(function(v,i){var p=pt(i,Math.max(v,4)/100);el('circle',{cx:p[0],cy:p[1],r:5,fill:'#6d3fd1'})});
+ CATS.forEach(function(c,i){var a=(-90+i*72)*Math.PI/180,x=cx+Math.cos(a)*(R+26),y=cy+Math.sin(a)*(R+26),an=Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle';
+  var t=el('text',{x:x,y:y-(Math.sin(a)<-.5?44:Math.sin(a)>.5?-6:22),'text-anchor':an,fill:'#4a2fa0','font-size':'21','font-weight':'700'});
+  [c.ax[0],c.ax[1],sc[i]+'점'].forEach(function(line,k){var ts=document.createElementNS(NS,'tspan');ts.setAttribute('x',x);ts.setAttribute('dy',k?'22':'0');if(k===2){ts.setAttribute('fill','#6b6f85');ts.setAttribute('font-weight','600')}ts.textContent=line;t.appendChild(ts)})})}
 function render(r){
  LAST=r;
  load.hidden=true;err.hidden=true;out.hidden=false;
@@ -126,16 +155,19 @@ function render(r){
  var s=r.score;$('oGrade').textContent=s.grade;$('oGrade').className='gr g'+s.grade;
  $('oTotal').textContent=s.total==null?'-':s.total;$('oSearch').textContent=s.search==null?'-':s.search;$('oAi').textContent=s.ai==null?'-':s.ai;
  gauge($('oSearchC'),s.search);gauge($('oAiC'),s.ai);
- $('cPass').textContent=r.counts.pass;$('cWarn').textContent=r.counts.warn;$('cFail').textContent=r.counts.fail;
+ $('pItems').textContent=r.counts.total+'개';$('pFail').textContent=r.counts.fail+'개';
+ var cap=$('oCap');if(s.capped&&s.capNotes&&s.capNotes.length){cap.hidden=false;cap.textContent=s.capNotes.join(' ')}else cap.hidden=true;
+ radar(r.items);
  $('oJs').hidden=!r.jsSite;
  var tags=$('oTags');tags.textContent='';var fx=r.items.filter(function(i){return i.status==='fail'});
- fx.slice(0,8).forEach(function(i){var t=document.createElement('span');t.textContent=i.name;tags.appendChild(t)});
- if(fx.length>8){var t=document.createElement('span');t.className='more';t.textContent='외 '+(fx.length-8)+'개';tags.appendChild(t)}
+ fx.slice(0,10).forEach(function(i){var t=document.createElement('span');t.textContent=i.name;tags.appendChild(t)});
+ if(fx.length>10){var t=document.createElement('span');t.className='more';t.textContent='외 '+(fx.length-10)+'개';tags.appendChild(t)}
  $('oFix').hidden=!fx.length;
  var g=$('oGroups');g.textContent='';
- ['ai','search'].forEach(function(k){
-  var box=document.createElement('div');box.className='dg-grp';var h=document.createElement('h3');h.textContent=GN[k];box.appendChild(h);
-  r.items.filter(function(i){return i.group===k}).forEach(function(i){
+ CATS.forEach(function(c){
+  var box=document.createElement('div');box.className='dg-grp';var h=document.createElement('h3');h.textContent=c.k;box.appendChild(h);
+  var dd=document.createElement('p');dd.className='gd';dd.textContent=c.d;box.appendChild(dd);
+  r.items.filter(function(i){return c.ids.indexOf(i.id)>=0}).forEach(function(i){
    var row=document.createElement('div');row.className='dg-row '+ST[i.status][1];
    var tx=document.createElement('div');tx.className='tx';var n=document.createElement('b');n.textContent=i.name;tx.appendChild(n);
    if(i.desc){var d=document.createElement('span');d.textContent=i.desc;tx.appendChild(d)}
