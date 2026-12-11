@@ -12,7 +12,7 @@ var DEF_CO={name:'주식회사 이지피',ceo:'김우형',biz_no:'653-87-02666',
 var DEF_BANNER={on:false,text:'',link:'',bg:'#c6f55b',color:'#1c1f2b'};
 var DEF_THEME={lime:'#c6f55b',pur:'#6d3fd1',navy:'#1c1f2b'};
 var PRESETS=[['기본',DEF_THEME],['블루',{lime:'#7dd3fc',pur:'#1d4ed8',navy:'#0f172a'}],['그린',{lime:'#86efac',pur:'#047857',navy:'#052e2b'}],['웜',{lime:'#fdba74',pur:'#c2410c',navy:'#1f1a17'}]];
-var INQ=[],S={},ST={},PV=[],pvOk=false,setupNeeded=false,AUD=null,user=null,view='dash',inqFilter='all',inqQ='',dTab='tpl';
+var INQ=[],S={},ST={},PV=[],DL=null,pvOk=false,setupNeeded=false,AUD=null,user=null,view='dash',inqFilter='all',inqQ='',dTab='tpl';
 
 /* ---------- 유틸 ---------- */
 function h(tag,a){var e=document.createElement(tag);a=a||{};
@@ -42,7 +42,8 @@ function oldInqCount(){var lim=Date.now()-183*864e5;return INQ.filter(function(x
 
 /* ---------- 데이터 로드 ---------- */
 async function loadAll(){
- var r=await Promise.all([sb.from('inquiries').select('*').order('created_at',{ascending:false}).limit(2000),sb.from('site_settings').select('key,value'),sb.from('admin_state').select('key,value'),sb.rpc('pv_daily',{days:35})]);
+ var r=await Promise.all([sb.from('inquiries').select('*').order('created_at',{ascending:false}).limit(2000),sb.from('site_settings').select('key,value'),sb.from('admin_state').select('key,value'),sb.rpc('pv_daily',{days:35}),sb.from('pageviews').select('created_at').eq('path','/download/proposal').gte('created_at',new Date(Date.now()-35*864e5).toISOString()).order('created_at',{ascending:false}).limit(5000)]);
+ DL=r[4].error?null:r[4].data.map(function(x){return kst(x.created_at)});
  INQ=r[0].error?[]:r[0].data;
  setupNeeded=false;S={};ST={};PV=[];pvOk=false;
  if(r[1].error){if(isMissing(r[1].error))setupNeeded=true}else r[1].data.forEach(function(x){S[x.key]=x.value});
@@ -83,8 +84,9 @@ async function vDash(root){
  var newN=INQ.filter(function(x){return x.status==='new'}).length,days=lastDays(7),mk=kst(new Date()).slice(0,7);
  var inqBy={};INQ.forEach(function(x){var d=kst(x.created_at);inqBy[d]=(inqBy[d]||0)+1});
  var pvBy={};PV.forEach(function(p){pvBy[p.day]=p});
+ var dlBy={};(DL||[]).forEach(function(d){dlBy[d]=(dlBy[d]||0)+1});var d7=days.reduce(function(a,d){return a+(dlBy[d]||0)},0);
  var v7=days.reduce(function(a,d){return a+(pvBy[d]?pvBy[d].views:0)},0),u7=days.reduce(function(a,d){return a+(pvBy[d]?pvBy[d].visitors:0)},0),q7=days.reduce(function(a,d){return a+(inqBy[d]||0)},0);
- root.appendChild(h('div',{class:'kpis'},h('div',{class:'kpi'},h('small',{text:'신규 상담 신청'}),h('b',{text:String(newN)})),h('div',{class:'kpi'},h('small',{text:'최근 7일 상담 신청'}),h('b',{text:String(q7)})),h('div',{class:'kpi'},h('small',{text:'최근 7일 페이지뷰'}),h('b',{text:pvOk?String(v7):'-'})),h('div',{class:'kpi'},h('small',{text:'최근 7일 방문자(일별 합)'}),h('b',{text:pvOk?String(u7):'-'}))));
+ root.appendChild(h('div',{class:'kpis'},h('div',{class:'kpi'},h('small',{text:'신규 상담 신청'}),h('b',{text:String(newN)})),h('div',{class:'kpi'},h('small',{text:'최근 7일 상담 신청'}),h('b',{text:String(q7)})),h('div',{class:'kpi'},h('small',{text:'최근 7일 페이지뷰'}),h('b',{text:pvOk?String(v7):'-'})),h('div',{class:'kpi'},h('small',{text:'최근 7일 방문자(일별 합)'}),h('b',{text:pvOk?String(u7):'-'})),h('div',{class:'kpi'},h('small',{text:'최근 7일 제안서 다운로드'}),h('b',{text:DL?String(d7):'-'}))));
  root.appendChild(h('div',{class:'sec'},h('h2',{class:'big',text:'통계'})));
  var series=[];if(pvOk)series.push({name:'페이지뷰',color:'#8ad0fb',data:days.map(function(d){return pvBy[d]?pvBy[d].views:0})},{name:'방문자',color:'#2563eb',data:days.map(function(d){return pvBy[d]?pvBy[d].visitors:0})});
  series.push({name:'상담 신청',color:'#6d3fd1',data:days.map(function(d){return inqBy[d]||0})});
@@ -92,10 +94,10 @@ async function vDash(root){
  var chartCard=h('div',{class:'card'},h('div',{class:'gh'},h('span',{text:'일별 추이'}),h('small',{text:'최근 7일 · 한국 시간'})),legend,h('div',{class:'chartbox'},lineChart(days,series)));
  if(!pvOk)chartCard.appendChild(h('div',{class:'hint',text:'방문 통계는 002_admin.sql 실행 후, 설정 · 일반에서 켜면 표시됩니다.',style:'margin-top:8px'}));
  var rows=days.slice().reverse(),mPV=PV.filter(function(p){return p.day.slice(0,7)===mk}),mq=INQ.filter(function(x){return kst(x.created_at).slice(0,7)===mk}).length;
- var tb=h('tbody');rows.forEach(function(d){var p=pvBy[d];tb.appendChild(h('tr',{},h('td',{text:d}),h('td',{text:pvOk?String(p?p.views:0):'-'}),h('td',{text:pvOk?String(p?p.visitors:0):'-'}),h('td',{text:String(inqBy[d]||0)})))});
+ var tb=h('tbody');rows.forEach(function(d){var p=pvBy[d];tb.appendChild(h('tr',{},h('td',{text:d}),h('td',{text:pvOk?String(p?p.views:0):'-'}),h('td',{text:pvOk?String(p?p.visitors:0):'-'}),h('td',{text:String(inqBy[d]||0)}),h('td',{text:DL?String(dlBy[d]||0):'-'})))});
  tb.appendChild(h('tr',{class:'sum'},h('td',{text:'최근 7일 합계'}),h('td',{text:pvOk?String(v7):'-'}),h('td',{text:pvOk?String(u7):'-'}),h('td',{text:String(q7)})));
- tb.appendChild(h('tr',{class:'sum'},h('td',{text:'이번 달 합계'}),h('td',{text:pvOk?String(mPV.reduce(function(a,p){return a+p.views},0)):'-'}),h('td',{text:pvOk?String(mPV.reduce(function(a,p){return a+p.visitors},0)):'-'}),h('td',{text:String(mq)})));
- var tcard=h('div',{class:'card'},h('div',{class:'gh'},h('span',{text:'기간별 분석'})),h('div',{class:'tw'},h('table',{class:'t'},h('thead',{},h('tr',{},h('th',{text:'일자'}),h('th',{text:'페이지뷰'}),h('th',{text:'방문자'}),h('th',{text:'상담 신청'}))),tb)));
+ tb.appendChild(h('tr',{class:'sum'},h('td',{text:'이번 달 합계'}),h('td',{text:pvOk?String(mPV.reduce(function(a,p){return a+p.views},0)):'-'}),h('td',{text:pvOk?String(mPV.reduce(function(a,p){return a+p.visitors},0)):'-'}),h('td',{text:String(mq)}),h('td',{text:DL?String(Object.keys(dlBy).filter(function(d){return d.slice(0,7)===mk}).reduce(function(a,d){return a+dlBy[d]},0)):'-'})));
+ var tcard=h('div',{class:'card'},h('div',{class:'gh'},h('span',{text:'기간별 분석'})),h('div',{class:'tw'},h('table',{class:'t'},h('thead',{},h('tr',{},h('th',{text:'일자'}),h('th',{text:'페이지뷰'}),h('th',{text:'방문자'}),h('th',{text:'상담 신청'}),h('th',{text:'제안서 다운로드'}))),tb)));
  root.appendChild(h('div',{class:'two'},chartCard,tcard));
  var rc=h('div',{class:'card',style:'margin-top:16px'},h('div',{class:'gh'},h('span',{text:'최근 상담 신청'}),h('a',{href:'#inq',text:'전체 보기',style:'font-size:12px'})));
  if(!INQ.length)rc.appendChild(h('div',{class:'empty',text:'아직 상담 신청이 없습니다.'}));

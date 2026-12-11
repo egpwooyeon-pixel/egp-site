@@ -16,13 +16,19 @@ function hero(s){var h=s[/hospital/.test(location.pathname)?'hero_hospital':'her
  lines(document.querySelector('.hero-card h1'),h.title);lines(document.querySelector('.hero-card > p:not(.pill)'),h.sub)}
 function company(c){if(!c)return;document.querySelectorAll('[data-co]').forEach(function(e){var v=c[e.getAttribute('data-co')];if(typeof v==='string'&&v.trim())e.textContent=v})}
 function apply(s){try{banner(s.banner);theme(s.theme);hero(s);company(s.company)}catch(e){}}
-function track(a){if(!a||a.enabled!==true||navigator.doNotTrack==='1')return;
- if(/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent))return;
- try{if(localStorage.getItem('egp_admin'))return}catch(e){}
- var sid;try{sid=sessionStorage.getItem('egp_sid');if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now());sessionStorage.setItem('egp_sid',sid)}}catch(e){return}
+var AN=null;
+function ok(a){if(!a||a.enabled!==true||navigator.doNotTrack==='1')return false;
+ if(/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent))return false;
+ try{if(localStorage.getItem('egp_admin'))return false}catch(e){}
+ return true}
+function send(p,ref){var sid;try{sid=sessionStorage.getItem('egp_sid');if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+String(Date.now());sessionStorage.setItem('egp_sid',sid)}}catch(e){return}
+ fetch(U+'/rest/v1/pageviews',{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({path:p.slice(0,200),sid:sid.slice(0,64),ref:ref?ref.slice(0,100):null})}).catch(function(){})}
+function track(a){AN=a;if(!ok(a))return;
  var p=location.pathname.replace(/index\.html$/,'');if(p.charAt(0)!=='/')p='/'+p;
  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(ref===host)ref='';
- fetch(U+'/rest/v1/pageviews',{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({path:p.slice(0,200),sid:sid.slice(0,64),ref:ref?ref.slice(0,100):null})}).catch(function(){})}
+ send(p,ref)}
+/* 제안서 다운로드 클릭 집계: 통계가 켜져 있을 때만 '/download/proposal' 경로로 기록 */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-dl]');if(a&&ok(AN))send('/download/'+String(a.getAttribute('data-dl')).replace(/[^a-z0-9-]/gi,'').slice(0,40),'')});
 var c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
 function run(){if(c)apply(c);
  fetch(U+'/rest/v1/site_settings?select=key,value',{headers:{apikey:K}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){var s={};rows.forEach(function(x){s[x.key]=x.value});try{localStorage.setItem(CK,JSON.stringify(s))}catch(e){}apply(s);track(s.analytics)}).catch(function(){})}
