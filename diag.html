@@ -120,7 +120,7 @@ function saveImage(r){
     y+=h});y+=18});
   ctx.font='500 17px '+F;var fn=wrap(ctx,'※ 입력한 주소의 첫 화면과 공개 파일만 읽어 자동 판정한 참고용 점검입니다. 점수는 EGP 기준(양호 100%·일부 미흡 50%·개선 필요 0%의 평균)이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다.',IW);
   fn.forEach(function(l){T(l,P,y+20,'500 17px '+F,'#888');y+=26});
-  T('medisite.shop/diag.html',P,y+36,'800 20px '+F,'#6d3fd1');y+=P+30;return y}
+  T('EGP 상담  ☎ 010-8225-4495  ·  ✉ ceo@egp.kr',P,y+40,'800 22px '+F,'#1c1f2b');T('medisite.shop/diag.html',P,y+74,'700 18px '+F,'#6d3fd1');y+=P+68;return y}
  cv.width=W;cv.height=100;var H=layout(false);
  var S=2;cv.width=W*S;cv.height=H*S;ctx=cv.getContext('2d');ctx.scale(S,S);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);layout(true);
  cv.toBlob(function(b){if(!b){toastDg('이미지를 만들지 못했습니다.');return}var a=document.createElement('a');a.href=URL.createObjectURL(b);var hn='';try{hn=new URL(r.url).hostname.replace(/[^a-z0-9.-]/gi,'')}catch(e){}a.download='홈페이지진단-'+hn+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/png')}
