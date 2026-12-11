@@ -82,7 +82,7 @@ details p{margin-top:10px;color:var(--mute,#5d6072);font-size:14px}
 .ft .info{border-top:1px solid #34384a;padding-top:18px;line-height:1.9}
 @media(max-width:760px){
  .hd nav a:not(.btn){display:none}
- .hero .grid,.worry{grid-template-columns:1fr}
+ .hero .grid,.worry{grid-template-columns:minmax(0,1fr)}
  .hero-card h1,h2{font-size:26px}
  .steps{grid-template-columns:1fr 1fr}
  .tr{grid-template-columns:1fr 1fr 1fr 1fr;font-size:11px}.tr>div{padding:12px 8px}
