@@ -28,7 +28,7 @@
  <h1>우리 홈페이지는<br><span class="hk">몇 점일까요?</span></h1>
  <p class="sub">주소만 입력하면 검색(SEO)과 AI 검색(GEO)에 대비된 정도를 <b>20개 항목</b>으로 자동 점검해 드립니다.</p>
  <form id="dgForm" class="hurl dgf" novalidate><input id="dgUrl" type="text" inputmode="url" maxlength="300" placeholder="예) egp.kr 또는 https://example.com" aria-label="홈페이지 주소" autocomplete="off"><button class="btn lime" id="dgBtn" type="submit">점검하기</button></form>
- <small class="hnote">입력한 주소의 첫 화면과 공개된 안내 파일(robots.txt·sitemap.xml·llms.txt)만 읽습니다. 입력한 주소와 점검 결과 요약(점수·등급)은 상담 안내와 서비스 개선을 위해 6개월간 저장됩니다. <a href="privacy.html" style="text-decoration:underline">처리방침</a></small>
+ <small class="hnote">입력한 주소의 첫 화면과 공개된 정보만 읽습니다. 입력한 주소와 점검 결과 요약(점수·등급)은 상담 안내와 서비스 개선을 위해 6개월간 저장됩니다. <a href="privacy.html" style="text-decoration:underline">처리방침</a></small>
 </div></section>
 
 <section id="dgRes" hidden><div class="wrap">
@@ -64,7 +64,7 @@
   <div class="dg-act"><button type="button" id="btnImg" class="dg-b">⬇ 이미지 저장</button><button type="button" id="btnPrint" class="dg-b pc">🖨 출력</button></div>
   <div class="dg-cta"><h3>전문가와 함께 개선 방법을 찾아보세요</h3><p>항목별 구체적인 개선 위치와 적용 방법은 상담으로 안내해 드립니다.</p><a class="btn lime" id="oCta" href="index.html#contact">우리 홈페이지 개선하기 →</a></div>
  </div>
- <p class="dg-fine">※ 이 결과는 입력한 주소의 첫 화면과 공개 파일만 읽어 자동으로 판정한 <b>참고용 점검</b>입니다. 점수는 EGP가 정한 기준(양호 100%·일부 미흡 50%·개선 필요 0%의 평균)이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다. 사이트 구조나 보안 설정에 따라 실제와 다르게 판정될 수 있습니다.</p>
+ <p class="dg-fine">※ 이 결과는 입력한 주소의 첫 화면과 공개된 정보만 읽어 자동으로 판정한 <b>참고용 점검</b>입니다. 점수는 EGP가 정한 기준이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다. 사이트 구조나 보안 설정에 따라 실제와 다르게 판정될 수 있습니다.</p>
 </div></section>
 
 </main>
@@ -120,7 +120,7 @@ function saveImage(r){
     if(draw){rr(ctx,P,y,IW,h-8,14);ctx.fillStyle=c[0];ctx.fill();T(i.name,P+20,y+34,'700 22px '+F,'#1c1f2b');T(c[2],P+IW-20,y+34,'800 20px '+F,c[1],'right');
      dl.forEach(function(l,k){T(l,P+20,y+62+k*26,'500 18px '+F,'#555a70')})}
     y+=h});y+=18});
-  ctx.font='500 17px '+F;var fn=wrap(ctx,'※ 입력한 주소의 첫 화면과 공개 파일만 읽어 자동 판정한 참고용 점검입니다. 점수는 EGP 기준(양호 100%·일부 미흡 50%·개선 필요 0%의 평균)이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다.',IW);
+  ctx.font='500 17px '+F;var fn=wrap(ctx,'※ 입력한 주소의 첫 화면과 공개된 정보만 읽어 자동 판정한 참고용 점검입니다. 점수는 EGP 기준이며 공인된 표준 점수가 아니고, 검색·AI 답변 노출이나 순위를 보장하지 않습니다.',IW);
   fn.forEach(function(l){T(l,P,y+20,'500 17px '+F,'#888');y+=26});
   T('EGP 상담  ☎ 010-8225-4495  ·  ✉ ceo@egp.kr',P,y+40,'800 22px '+F,'#1c1f2b');y+=P+30;return y}
  cv.width=W;cv.height=100;var H=layout(false);

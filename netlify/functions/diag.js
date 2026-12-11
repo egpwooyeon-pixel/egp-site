@@ -156,12 +156,12 @@ function build(ctx) {
   const jsSite = text.length < 200 && /<div[^>]+id=["'](root|app|__next|__nuxt)["']/i.test(html);
 
   /* AI가 읽는 정보 */
-  add(1, 'ai', '구조화 데이터(JSON-LD)', ld.valid ? (ld.broken ? 'warn' : 'pass') : 'fail',
-    ld.valid ? (ld.broken ? '구조화 데이터 일부에 오류가 있어 읽히지 않을 수 있습니다.' : '') : '병원 정보를 AI·검색엔진이 정확히 읽을 수 있는 구조화 데이터가 없습니다.');
+  add(1, 'ai', '업체 정보 정리', ld.valid ? (ld.broken ? 'warn' : 'pass') : 'fail',
+    ld.valid ? (ld.broken ? '정리된 정보 일부에 오류가 있습니다.' : '') : '업체 정보가 AI·검색엔진이 읽기 쉽게 정리되어 있지 않습니다.');
   const medT = ld.types.find(t => /^(Hospital|MedicalClinic|MedicalBusiness|Physician|Dentist|MedicalOrganization|LocalBusiness|HealthAndBeautyBusiness|ProfessionalService)$/i.test(t));
   const orgT = ld.types.find(t => /^(Organization|WebSite|Corporation)$/i.test(t));
   add(2, 'ai', '병원·업체 유형 정보', medT ? 'pass' : (orgT ? 'warn' : 'fail'),
-    medT ? '' : (orgT ? '일반 조직 정보만 있고 병원·의원·전문 서비스업 같은 구체적인 유형이 없습니다.' : '어떤 종류의 업체인지 알려주는 유형 정보가 없습니다.'));
+    medT ? '' : (orgT ? '업체 종류가 구체적으로 표시되어 있지 않습니다.' : '업체 종류를 알 수 있는 표시가 없습니다.'));
   const telRe = /(0\d{1,2}[-.\s)]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4})/;
   const hasTelTxt = telRe.test(text) || /href=["']tel:/i.test(html);
   const hasAddrTxt = /(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충[북남]|전[북남]|경[북남]|제주)[^.]{0,30}(로|길|동|읍|면)\s?\d/.test(text);
@@ -170,59 +170,59 @@ function build(ctx) {
     contact === 2 ? '' : contact === 1 ? '주소 또는 전화번호 중 하나만 확인됩니다.' : '첫 화면에서 주소와 전화번호를 확인하기 어렵습니다.');
   const faqTxt = /<details\b/i.test(html) || /(자주\s?묻는|FAQ|Q\.\s|질문과 답변)/i.test(text);
   add(4, 'ai', '질문·답변(FAQ) 구성', ld.faq ? 'pass' : (faqTxt ? 'warn' : 'fail'),
-    ld.faq ? '' : (faqTxt ? '질문·답변 내용은 있으나 AI가 읽는 구조화 표기가 없습니다.' : '고객이 자주 묻는 질문과 답변이 없어 AI의 질문형 답변에 활용되기 어렵습니다.'));
-  add(5, 'ai', 'AI 안내 파일(llms.txt)', llmsOk ? 'pass' : 'fail', llmsOk ? '' : 'AI에게 사이트의 핵심 정보를 안내하는 llms.txt 파일이 없습니다. (효과가 검증된 표준은 아니며 참고 항목입니다.)');
-  if (jsSite) add(6, 'ai', '본문 글자 정보량', 'na', '화면을 자바스크립트로 그리는 사이트라 이 방식으로는 본문을 읽지 못했습니다. 판정에서 제외합니다.');
+    ld.faq ? '' : (faqTxt ? '질문·답변은 있으나 AI가 읽기 쉽게 정리되어 있지 않습니다.' : '자주 묻는 질문과 답변이 없습니다.'));
+  add(5, 'ai', 'AI 안내 정보', llmsOk ? 'pass' : 'fail', llmsOk ? '' : 'AI에게 사이트를 안내하는 정보가 없습니다. (참고 항목입니다.)');
+  if (jsSite) add(6, 'ai', '본문 글자 정보량', 'na', '이 방식으로는 본문을 읽지 못해 판정에서 제외합니다.');
   else add(6, 'ai', '본문 글자 정보량', text.length >= 1000 ? 'pass' : text.length >= 300 ? 'warn' : 'fail',
-    text.length >= 1000 ? '' : '첫 화면의 글자 정보가 적어(이미지 위주일 수 있음) AI와 검색엔진이 읽을 내용이 부족합니다.');
+    text.length >= 1000 ? '' : '첫 화면의 글자 정보가 적습니다.');
 
   /* AI 접근 */
-  if (robotsStatus !== 200) add(7, 'ai', 'AI 봇 접근 허용(robots.txt)', 'warn', 'robots.txt를 읽지 못했습니다. 없으면 기본적으로 허용되지만, 안내 파일을 두는 것이 좋습니다.');
+  if (robotsStatus !== 200) add(7, 'ai', 'AI 접근 허용', 'warn', '접근 설정을 확인하지 못했습니다.');
   else {
     const rb = parseRobots(robotsTxt); const blocked = AI_BOTS.filter(b => botBlocked(rb, b));
-    add(7, 'ai', 'AI 봇 접근 허용(robots.txt)', blocked.length === 0 ? 'pass' : blocked.length === AI_BOTS.length ? 'fail' : 'warn',
-      blocked.length === 0 ? '' : 'robots.txt에서 일부 AI 봇(' + blocked.join(', ') + ')의 접근을 막고 있습니다.');
+    add(7, 'ai', 'AI 접근 허용', blocked.length === 0 ? 'pass' : blocked.length === AI_BOTS.length ? 'fail' : 'warn',
+      blocked.length === 0 ? '' : 'AI의 접근을 일부 막고 있습니다.');
   }
   const aiBad = [401, 403, 429, 503].includes(aiBotStatus) && normalStatus === 200;
-  add(8, 'ai', 'AI 봇 이름으로 접속 가능 여부', aiBotStatus === 0 ? 'na' : aiBad ? 'fail' : 'pass',
-    aiBotStatus === 0 ? '확인하지 못했습니다.' : aiBad ? '일반 접속은 되지만 AI 봇 이름으로 접속하면 차단됩니다(방화벽·보안 설정 가능성).' : '');
+  add(8, 'ai', 'AI 접속 가능 여부', aiBotStatus === 0 ? 'na' : aiBad ? 'fail' : 'pass',
+    aiBotStatus === 0 ? '확인하지 못했습니다.' : aiBad ? '일반 접속은 되지만 AI 접속은 차단될 수 있습니다.' : '');
   const robotsMeta = (metaVal(ms, 'robots') + ',' + metaVal(ms, 'googlebot')).toLowerCase();
   const xr = String(headers['x-robots-tag'] || '').toLowerCase();
   const noindex = /noindex/.test(robotsMeta) || /noindex/.test(xr);
-  add(9, 'ai', '검색 노출 허용(noindex 아님)', noindex ? 'fail' : 'pass', noindex ? '검색 결과에서 제외하라는 noindex 설정이 있습니다.' : '');
+  add(9, 'ai', '검색 노출 허용', noindex ? 'fail' : 'pass', noindex ? '검색 결과에서 제외되도록 설정되어 있습니다.' : '');
 
   /* 검색 기본 */
   const title = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
   add(10, 'search', '페이지 제목', !title ? 'fail' : (title.length < 10 || title.length > 70 ? 'warn' : 'pass'),
-    !title ? '검색 결과에 보이는 제목이 없습니다.' : (title.length < 10 || title.length > 70 ? '제목 길이가 너무 짧거나 길어(권장 약 10~60자) 검색 결과에서 잘리거나 의미가 부족할 수 있습니다.' : ''));
+    !title ? '검색 결과에 보이는 제목이 없습니다.' : (title.length < 10 || title.length > 70 ? '제목 길이가 너무 짧거나 길어 검색 결과에서 잘리거나 의미가 부족할 수 있습니다.' : ''));
   const desc = metaVal(ms, 'description');
   add(11, 'search', '검색 결과 설명문', !desc ? 'fail' : (desc.length < 50 || desc.length > 170 ? 'warn' : 'pass'),
-    !desc ? '검색 결과 아래에 보이는 소개 문구가 없습니다.' : (desc.length < 50 || desc.length > 170 ? '설명문이 너무 짧거나 길어(권장 약 70~150자) 검색 결과에서 효과가 떨어질 수 있습니다.' : ''));
+    !desc ? '검색 결과 아래에 보이는 소개 문구가 없습니다.' : (desc.length < 50 || desc.length > 170 ? '설명문이 너무 짧거나 길어 검색 결과에서 효과가 떨어질 수 있습니다.' : ''));
   const h1n = (html.match(/<h1\b/gi) || []).length;
-  add(12, 'search', '대표 제목(H1)', h1n === 1 ? 'pass' : h1n === 0 ? 'fail' : 'warn',
-    h1n === 1 ? '' : h1n === 0 ? '페이지의 핵심 주제를 알려주는 대표 제목(H1)이 없습니다.' : '대표 제목이 ' + h1n + '개라 주제 파악이 어려울 수 있습니다(권장 1개).');
+  add(12, 'search', '대표 제목', h1n === 1 ? 'pass' : h1n === 0 ? 'fail' : 'warn',
+    h1n === 1 ? '' : h1n === 0 ? '페이지의 대표 제목이 없습니다.' : '대표 제목이 여러 개라 주제 파악이 어려울 수 있습니다.');
   const h2n = (html.match(/<h2\b/gi) || []).length;
-  add(13, 'search', '소제목(H2) 구조', h2n >= 3 ? 'pass' : h2n >= 1 ? 'warn' : 'fail',
-    h2n >= 3 ? '' : h2n >= 1 ? '소제목이 적어 내용 구분이 약합니다.' : '내용이 소제목으로 나뉘어 있지 않아 AI가 질문에 맞는 부분을 찾기 어렵습니다.');
+  add(13, 'search', '소제목 구성', h2n >= 3 ? 'pass' : h2n >= 1 ? 'warn' : 'fail',
+    h2n >= 3 ? '' : h2n >= 1 ? '소제목이 적어 내용 구분이 약합니다.' : '내용이 소제목으로 나뉘어 있지 않습니다.');
   const can = (html.match(/<link\b[^>]*rel=["']?canonical["']?[^>]*>/i) || [])[0];
-  add(14, 'search', '대표 주소(canonical)', can && attr(can, 'href') ? 'pass' : 'fail', can && attr(can, 'href') ? '' : '대표 주소 지정이 없어 비슷한 주소로 검색 평가가 나뉠 수 있습니다.');
+  add(14, 'search', '대표 주소 지정', can && attr(can, 'href') ? 'pass' : 'fail', can && attr(can, 'href') ? '' : '대표 주소 지정이 없어 비슷한 주소로 검색 평가가 나뉠 수 있습니다.');
   const vp = metaVal(ms, 'viewport');
-  add(15, 'search', '모바일 화면 설정', /width\s*=\s*device-width/i.test(vp) ? 'pass' : 'fail', /width\s*=\s*device-width/i.test(vp) ? '' : '모바일 화면 설정(viewport)이 없어 휴대폰에서 작게 보이거나 깨질 수 있습니다.');
+  add(15, 'search', '모바일 화면 설정', /width\s*=\s*device-width/i.test(vp) ? 'pass' : 'fail', /width\s*=\s*device-width/i.test(vp) ? '' : '모바일 화면 설정이 없어 휴대폰에서 작게 보이거나 깨질 수 있습니다.');
   const lang = (html.match(/<html\b[^>]*\blang\s*=\s*["']?([\w-]+)/i) || [])[1];
   add(16, 'search', '사이트 언어 표시', lang ? 'pass' : 'fail', lang ? '' : '사이트 언어 정보가 없어 검색엔진이 언어를 판단하기 어렵습니다.');
   const imgs = html.match(/<img\b[^>]*>/gi) || [];
   const withAlt = imgs.filter(t => (attr(t, 'alt') || '').trim()).length;
   const ratio = imgs.length ? withAlt / imgs.length : 1;
-  add(17, 'search', '이미지 설명(alt)', !imgs.length ? 'na' : ratio >= 0.8 ? 'pass' : ratio >= 0.4 ? 'warn' : 'fail',
+  add(17, 'search', '이미지 설명', !imgs.length ? 'na' : ratio >= 0.8 ? 'pass' : ratio >= 0.4 ? 'warn' : 'fail',
     !imgs.length ? '이미지가 없어 판정에서 제외합니다.' : ratio >= 0.8 ? '' : '이미지 ' + imgs.length + '개 중 ' + withAlt + '개만 설명이 있어 검색엔진과 AI가 이미지를 이해하기 어렵습니다.');
 
   /* 공유·기술 */
   const og = ['og:title', 'og:description', 'og:image'].filter(k => metaVal(ms, k)).length;
-  add(18, 'search', '공유 미리보기(OG)', og === 3 ? 'pass' : og >= 1 ? 'warn' : 'fail',
+  add(18, 'search', '공유 미리보기', og === 3 ? 'pass' : og >= 1 ? 'warn' : 'fail',
     og === 3 ? '' : og >= 1 ? '카카오톡·SNS 공유 정보(제목·설명·이미지) 중 일부가 없습니다.' : '카카오톡·SNS로 공유할 때 제목·설명·이미지가 제대로 나오지 않을 수 있습니다.');
   add(19, 'search', '보안 연결(HTTPS)', /^https:/i.test(finalUrl) ? 'pass' : (httpsOk ? 'warn' : 'fail'),
-    /^https:/i.test(finalUrl) ? '' : (httpsOk ? 'https로 접속은 되지만 기본 주소가 https로 연결되지 않습니다.' : '보안 연결(HTTPS)이 적용되어 있지 않습니다.'));
-  add(20, 'search', '사이트 지도(sitemap)', sitemapOk ? 'pass' : 'fail', sitemapOk ? '' : '검색엔진용 사이트 지도(sitemap.xml)를 찾지 못했습니다.');
+    /^https:/i.test(finalUrl) ? '' : (httpsOk ? '보안 연결로 접속은 되지만 기본 주소가 연결되지 않습니다.' : '보안 연결(HTTPS)이 적용되어 있지 않습니다.'));
+  add(20, 'search', '사이트 지도', sitemapOk ? 'pass' : 'fail', sitemapOk ? '' : '검색엔진용 사이트 지도를 찾지 못했습니다.');
   return items;
 }
 
@@ -251,7 +251,7 @@ async function analyze(target) {
     const m = code === 'ENOTFOUND' || code === 'EAI_AGAIN' ? '주소를 찾을 수 없습니다. 주소를 다시 확인해 주세요.' : code === 'ETIMEOUT' ? '사이트 응답이 너무 늦어 점검하지 못했습니다.' : '사이트에 접속하지 못했습니다.';
     throw bad(m);
   }
-  if ([401, 403, 429, 503].includes(home.status)) { const e = bad('이 사이트는 자동 접속을 막고 있어 점검할 수 없습니다. (보안 설정·방화벽 때문일 수 있으며, 이 경우 AI 봇도 접근하지 못할 가능성이 있습니다.)'); e.blocked = true; throw e; }
+  if ([401, 403, 429, 503].includes(home.status)) { const e = bad('이 사이트는 자동 접속을 막고 있어 점검할 수 없습니다. (보안 설정 때문일 수 있습니다.)'); e.blocked = true; throw e; }
   if (home.status >= 400) throw bad('사이트가 오류(' + home.status + ')를 반환해 점검하지 못했습니다.');
   const origin = new URL(home.finalUrl).origin;
   const side = async (path, ua) => { try { return await get(origin + path, ua); } catch (e) { return { status: 0, body: '', headers: {} }; } };
