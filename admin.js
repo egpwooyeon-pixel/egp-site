@@ -7,7 +7,7 @@ if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$('le').textContent=
 var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 var HEX=/^#[0-9a-fA-F]{6}$/;
 var ST_LABEL={new:'신규',doing:'처리중',done:'완료'};
-var TITLES={dash:'대시보드',inq:'상담 신청',diag:'홈페이지 진단 기록',slides:'슬라이드 배너',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
+var TITLES={dash:'대시보드',inq:'상담 신청',diag:'홈페이지 진단 기록',slides:'팝업 배너',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
 var DEF_CO={name:'주식회사 이지피',ceo:'김우형',biz_no:'653-87-02666',address:'서울특별시 강남구 역삼동 680-1 4층',email:'wy.kim@egp.kr',phone:'070-4518-9401'};
 var DEF_BANNER={on:false,text:'',link:'',bg:'#c6f55b',color:'#1c1f2b'};
 var DEF_THEME={lime:'#c6f55b',pur:'#6d3fd1',navy:'#1c1f2b'};
@@ -310,9 +310,9 @@ async function vSlides(root){
   orig=d.items.map(function(i){return i.img}),card=h('div',{class:'card'}),list=h('div');
  var on=h('input',{type:'checkbox',checked:d.on,onchange:function(e){d.on=e.target.checked}}),
   sec=h('input',{type:'number',min:3,max:15,value:d.sec,oninput:function(e){d.sec=Math.min(Math.max(parseInt(e.target.value,10)||5,3),15)}});
- card.appendChild(h('h2',{text:'슬라이드 배너'}));
- card.appendChild(h('p',{class:'hint',style:'margin:0 0 10px',text:'메인 홈 맨 위에 이미지 슬라이드를 보여줍니다. 오른쪽(모바일은 아래) 목록의 제목을 누르면 해당 이미지로 넘어갑니다. 이미지는 가로 1200px 이내 JPG로 자동 변환·저장됩니다. 의료·광고 표현은 관련 규정을 확인한 뒤 사용하세요.'}));
- card.appendChild(h('div',{class:'f'},field('표시',h('label',{class:'sw'},on,'슬라이드 배너 켜기')),field('넘김 간격(초)',sec,'3~15초. 마우스를 올리거나 터치 중에는 멈춥니다.')));
+ card.appendChild(h('h2',{text:'팝업 배너'}));
+ card.appendChild(h('p',{class:'hint',style:'margin:0 0 10px',text:'메인 홈에 처음 들어온 방문자에게 팝업으로 보여줍니다. 오른쪽(모바일은 아래) 목록의 제목을 누르면 해당 이미지로 넘어가고, 방문자가 "오늘은 그만 볼게요"를 누르면 그날은 다시 뜨지 않습니다. 이미지는 가로 1200px 이내 JPG로 자동 변환·저장됩니다. 의료·광고 표현은 관련 규정을 확인한 뒤 사용하세요.'}));
+ card.appendChild(h('div',{class:'f'},field('표시',h('label',{class:'sw'},on,'팝업 배너 켜기')),field('넘김 간격(초)',sec,'3~15초. 마우스를 올리거나 터치 중에는 멈춥니다.')));
  function draw(){list.textContent='';
   d.items.forEach(function(it,i){
    var thumb=h('div',{style:'width:96px;height:96px;border-radius:10px;background:#eee9fa center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777'},it.img?null:'이미지 없음');

@@ -16,8 +16,11 @@ function hero(s){var h=s[/hospital/.test(location.pathname)?'hero_hospital':'her
  lines(document.querySelector('.hero-card h1'),h.title);lines(document.querySelector('.hero-card > p:not(.pill)'),h.sub)}
 function company(c){if(!c)return;document.querySelectorAll('[data-co]').forEach(function(e){var v=c[e.getAttribute('data-co')];if(typeof v==='string'&&v.trim())e.textContent=v})}
 var SLT=null,DEFSL={on:true,sec:5,items:[{title:'무료 홈페이지 진단',link:'/diag.html',img:'assets/slides/s1.jpg'},{title:'병원 다국어 홈페이지',link:'/hospital.html',img:'assets/slides/s2.jpg'},{title:'AI 카드결제 타겟 마케팅',link:'/pay-ai.html',img:'assets/slides/s3.jpg'}]};
-function slides(v){var box=document.getElementById('egpSlides');if(!box)return;
- if(SLT){clearInterval(SLT);SLT=null}box.textContent='';box.hidden=true;
+function slides(v){var old=document.getElementById('egpPop');if(old)old.remove();
+ if(SLT){clearInterval(SLT);SLT=null}
+ if(!document.body.hasAttribute('data-pop'))return;
+ var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+ try{if(localStorage.getItem('egp_pop_hide')===today)return}catch(e){}
  if(!v||v.on!==true||!Array.isArray(v.items))return;
  var pre=U+'/storage/v1/object/public/banners/';
  var items=v.items.filter(function(i){return i&&typeof i.img==='string'&&(i.img.indexOf(pre)===0&&!/[\s"'<>]/.test(i.img)||/^assets\/slides\/[\w-]+\.jpg$/.test(i.img))}).slice(0,8);if(!items.length)return;
@@ -43,7 +46,20 @@ function slides(v){var box=document.getElementById('egpSlides');if(!box)return;
  var x0=null;stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
  stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));restart()}},{passive:true});
  wrap.appendChild(stage);if(items.length>1)wrap.appendChild(nav);else wrap.classList.add('one');
- box.appendChild(wrap);box.hidden=false;go(0);restart()}
+ var pop=document.createElement('div');pop.id='egpPop';pop.className='pop';
+ var box=document.createElement('div');box.className='pop-box';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','안내 팝업');
+ var x=document.createElement('button');x.type='button';x.className='pop-x';x.setAttribute('aria-label','팝업 닫기');x.textContent='×';
+ var ft=document.createElement('div');ft.className='pop-ft';
+ var td=document.createElement('button');td.type='button';td.textContent='오늘은 그만 볼게요';
+ var cl=document.createElement('button');cl.type='button';cl.textContent='닫기';ft.appendChild(td);ft.appendChild(cl);
+ var prev=document.activeElement;
+ function close(){if(SLT){clearInterval(SLT);SLT=null}document.removeEventListener('keydown',key);pop.remove();document.documentElement.classList.remove('pop-open');try{prev&&prev.focus&&prev.focus()}catch(e){}}
+ function key(e){if(e.key==='Escape')close();else if(e.key==='Tab'){var f=box.querySelectorAll('button,a[href]'),fl=[].filter.call(f,function(n){return n.tabIndex>=0&&!n.closest('[aria-hidden="true"]')});if(!fl.length)return;var a=fl[0],z=fl[fl.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+ x.addEventListener('click',close);cl.addEventListener('click',close);
+ td.addEventListener('click',function(){try{localStorage.setItem('egp_pop_hide',today)}catch(e){}close()});
+ pop.addEventListener('click',function(e){if(e.target===pop)close()});
+ box.appendChild(wrap);box.appendChild(ft);box.appendChild(x);pop.appendChild(box);
+ setTimeout(function(){if(document.getElementById('egpPop'))return;document.body.appendChild(pop);document.documentElement.classList.add('pop-open');document.addEventListener('keydown',key);go(0);restart();x.focus()},500)}
 function apply(s){try{banner(s.banner);theme(s.theme);hero(s);company(s.company);slides(s.slides||DEFSL)}catch(e){}}
 var AN=null;
 function ok(a){if(!a||a.enabled!==true||navigator.doNotTrack==='1')return false;
