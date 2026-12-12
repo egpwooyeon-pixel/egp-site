@@ -178,4 +178,4 @@ window.addEventListener('resize',function(){if(innerWidth>760)set(false)})})();
 </script>
 <script>(function(){var qu=new URLSearchParams(location.search).get('url');if(qu){var uf=document.querySelector('#contact [name=url]');if(uf)uf.value=qu.slice(0,300)}var f=document.getElementById('hurl');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hurlIn').value.trim();location.href='diag.html'+(v?'?url='+encodeURIComponent(v.slice(0,300)):'')})})();</script>
 <script>(function(){var r=document.querySelector('.rep');if(!r)return;r.addEventListener('click',function(e){var b=e.target.closest('.rt button');if(!b)return;r.querySelectorAll('.rt button').forEach(function(x){x.classList.toggle('on',x===b)});r.querySelectorAll('.rp').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.t)})})})();</script>
-</body></html>
+<script src="chat-widget.js" defer></script></body></html>

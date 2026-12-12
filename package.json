@@ -1,0 +1,8 @@
+{
+  "name": "egp-site",
+  "private": true,
+  "description": "EGP 사이트 (정적 페이지 + Netlify Functions)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
