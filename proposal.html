@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캠페인 제안서 접수 | EGP</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="hd"><div class="wrap"><a class="logo" href="/">EGP</a><nav><a class="btn lime" href="/#contact">무료 상담</a></nav></div></header>
+<main id="top"><section class="pp-sec"><div class="wrap pp-wrap">
+<p class="pp-eyebrow">대행사 전용</p>
+<h1>캠페인 제안서 접수</h1>
+<p class="pp-lead">광고주에게 제안하려는 캠페인과 타겟(모수) 조건을 적어 주세요. 검토 후 가능 여부와 견적을 이메일이나 전화로 회신해 드립니다.</p>
+
+<form id="ppF" class="pp-f" novalidate>
+ <p class="pp-hp" aria-hidden="true"><label>비워두세요 <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+ <fieldset><legend>1. 대행사 정보</legend>
+  <label>회사명 *<input name="agency_company" maxlength="100" required></label>
+  <label>사업자등록번호<input name="agency_biz_no" maxlength="20" inputmode="numeric" placeholder="000-00-00000"></label>
+  <label>담당자 *<input name="agency_name" maxlength="50" required></label>
+  <label>연락처 *<input name="agency_phone" type="tel" inputmode="tel" maxlength="30" placeholder="010-0000-0000" required></label>
+  <label>이메일 *<input name="agency_email" type="email" maxlength="120" required></label>
+  <label>초대 코드 (있는 경우)<input name="invite_code" maxlength="40" autocomplete="off"></label>
+ </fieldset>
+
+ <fieldset><legend>2. 광고주와 캠페인</legend>
+  <label>광고주 업종 *<input name="adv_industry" maxlength="60" list="ppInd" placeholder="예) 식당, 병원, 웨딩홀, 컨벤션" required></label>
+  <datalist id="ppInd"><option value="식당"><option value="병원"><option value="컨벤션"><option value="웨딩홀"><option value="호텔·숙박"><option value="뷰티·미용"><option value="학원·교육"></datalist>
+  <label>광고주명<input name="adv_name" maxlength="100"></label>
+  <label class="pp-chk"><input type="checkbox" name="adv_hidden"> 광고주명은 비공개로 해 주세요</label>
+  <label>지역<input name="region" maxlength="200" placeholder="예) 서울 강남구 일대"></label>
+  <label>캠페인 목적<select name="goal"><option value="">선택해 주세요</option><option>방문 유도</option><option>예약·문의</option><option>행사 참가</option><option>신규 오픈 알림</option><option>재방문 유도</option><option>브랜드 인지</option><option>기타</option></select></label>
+ </fieldset>
+
+ <fieldset><legend>3. 타겟(모수) 정의</legend>
+  <label class="pp-full">타겟 한 줄 요약 *<input name="summary" maxlength="300" placeholder="예) 강남권 직장인 중 일식을 자주 이용하는 고객" required></label>
+  <div class="pp-full"><b class="pp-sub">조건 (필요한 만큼 추가)</b>
+   <div id="ppC"></div>
+   <button type="button" class="pp-add" id="ppAdd">+ 조건 추가</button>
+   <small class="pp-note">조건 종류는 자유롭게 입력할 수 있습니다. 가능 여부는 검토 후 회신합니다.</small>
+  </div>
+  <label class="pp-full">설명·아이디어 (선택)<textarea name="detail" maxlength="3000" rows="4"></textarea></label>
+ </fieldset>
+
+ <fieldset><legend>4. 규모·기간·소재</legend>
+  <label>희망 발송량<input name="volume" maxlength="100" placeholder="예) 50,000건"></label>
+  <label>예산<input name="budget" maxlength="100" placeholder="예) 500만원 / 미정"></label>
+  <label>시작 희망일<input name="start_date" type="date"></label>
+  <label>종료 희망일<input name="end_date" type="date"></label>
+  <label class="pp-full">메시지 문구·소재 (선택)<textarea name="creative" maxlength="2000" rows="3"></textarea></label>
+  <label class="pp-full">광고 심의 여부 (병원 등 심의가 필요한 업종)<input name="review_note" maxlength="300" placeholder="예) 심의 완료 / 진행 예정 / 해당 없음"></label>
+ </fieldset>
+
+ <label class="pp-chk pp-full"><input type="checkbox" name="consent" required><span>개인정보 수집·이용에 동의합니다. 제출한 제안 내용은 검토와 회신 목적으로만 사용하며 다른 대행사에 공개하지 않습니다. <a href="/privacy.html" target="_blank" style="text-decoration:underline">처리방침 보기</a> *</span></label>
+ <div id="ppErr" class="pp-err" role="alert" hidden></div>
+ <button class="btn lime pp-submit" type="submit" id="ppGo">제안서 제출</button>
+ <p class="pp-note">제출은 검토 요청이며 집행이나 결과를 보장하지 않습니다. 법령과 광고 규정에 맞지 않는 조건은 수정 요청 또는 진행 불가로 회신될 수 있습니다.</p>
+</form>
+
+<div id="ppOk" class="pp-ok" hidden>
+ <h2>제안서가 접수되었습니다</h2>
+ <p>접수번호 <b id="ppRef"></b></p>
+ <p>입력하신 이메일이나 연락처로 검토 결과를 회신해 드립니다. 문의 시 접수번호를 알려 주세요.</p>
+ <a class="btn lime" href="/">홈으로</a>
+</div>
+</div></section></main>
+<footer class="ft"><div class="wrap"><div class="info">주식회사 이지피 · <span data-co="email">wy.kim@egp.kr</span><br>© 2026 EGP. All rights reserved.</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script>
+<script>
+(function(){
+var C=window.EGP||{},sb=(C.SUPABASE_URL&&window.supabase)?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+var f=document.getElementById('ppF'),box=document.getElementById('ppC'),err=document.getElementById('ppErr');
+var KINDS=['연령대','거주 지역','결제 업종 이력','결제 금액대','결제 시기'];
+function row(){var d=document.createElement('div');d.className='pp-row';
+ d.innerHTML='<select aria-label="포함 또는 제외"><option value="in">포함</option><option value="out">제외</option></select><input class="pp-k" maxlength="40" list="ppK" placeholder="조건 종류" aria-label="조건 종류"><input class="pp-t" maxlength="200" placeholder="내용 (예: 일식당 이용, 최근 3개월)" aria-label="조건 내용"><button type="button" class="pp-x" aria-label="조건 삭제">✕</button>';
+ d.querySelector('.pp-x').onclick=function(){d.remove()};box.appendChild(d)}
+var dl=document.createElement('datalist');dl.id='ppK';dl.innerHTML=KINDS.map(function(k){return'<option value="'+k+'">'}).join('');document.body.appendChild(dl);
+document.getElementById('ppAdd').onclick=function(){if(box.children.length<12)row()};row();
+function show(m){err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})}
+f.addEventListener('submit',async function(e){e.preventDefault();err.hidden=true;
+ var d=new FormData(f);if(d.get('website')){document.getElementById('ppF').hidden=true;document.getElementById('ppOk').hidden=false;return}
+ if(!f.checkValidity()){f.reportValidity();return}
+ if(!sb){show('지금은 접수할 수 없습니다. wy.kim@egp.kr 로 보내 주세요.');return}
+ var conds=[].slice.call(box.children).map(function(r){return{m:r.querySelector('select').value,k:r.querySelector('.pp-k').value.trim().slice(0,40),t:r.querySelector('.pp-t').value.trim().slice(0,200)}}).filter(function(c){return c.k||c.t});
+ var ref='P-'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).toUpperCase().slice(2,5).replace(/[^A-Z0-9]/g,'X').padEnd(3,'X');
+ var v=function(n){var x=(d.get(n)||'').toString().trim();return x||null};
+ var row0={ref:ref,agency_company:v('agency_company'),agency_biz_no:v('agency_biz_no'),agency_name:v('agency_name'),agency_phone:v('agency_phone'),agency_email:v('agency_email'),invite_code:v('invite_code'),
+  adv_industry:v('adv_industry'),adv_name:v('adv_name'),adv_hidden:!!d.get('adv_hidden'),region:v('region'),goal:v('goal'),summary:v('summary'),conditions:conds,detail:v('detail'),
+  volume:v('volume'),budget:v('budget'),start_date:v('start_date'),end_date:v('end_date'),creative:v('creative'),review_note:v('review_note'),consent:true};
+ var b=document.getElementById('ppGo');b.disabled=true;
+ var r=await sb.from('proposals').insert(row0);
+ if(r.error){console.error(r.error);b.disabled=false;show('접수에 실패했습니다. 잠시 후 다시 시도하거나 wy.kim@egp.kr 로 연락해 주세요.');return}
+ document.getElementById('ppRef').textContent=ref;f.hidden=true;document.getElementById('ppOk').hidden=false;window.scrollTo(0,0)});
+})();
+</script>
+</body></html>

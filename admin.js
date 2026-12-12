@@ -7,7 +7,7 @@ if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$('le').textContent=
 var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 var HEX=/^#[0-9a-fA-F]{6}$/;
 var ST_LABEL={new:'신규',doing:'처리중',done:'완료'};
-var TITLES={dash:'대시보드',inq:'상담 신청',diag:'홈페이지 진단 기록',slides:'팝업 배너',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
+var TITLES={dash:'대시보드',inq:'상담 신청',prop:'캠페인 제안서',diag:'홈페이지 진단 기록',slides:'팝업 배너',design:'디자인',general:'설정 · 일반',seo:'설정 · SEO',domain:'설정 · 도메인·SSL',terms:'설정 · 약관·데이터',security:'설정 · 보안'};
 var DEF_CO={name:'주식회사 이지피',ceo:'김우형',biz_no:'653-87-02666',address:'서울특별시 강남구 역삼동 680-1 4층',email:'wy.kim@egp.kr',phone:'070-4518-9401'};
 var DEF_BANNER={on:false,text:'',link:'',bg:'#c6f55b',color:'#1c1f2b'};
 var DEF_THEME={lime:'#c6f55b',pur:'#6d3fd1',navy:'#1c1f2b'};
@@ -353,7 +353,47 @@ async function vSlides(root){
  root.appendChild(card);draw()}
 
 /* ---------- 라우터·로그인 ---------- */
-var VIEWS={dash:vDash,inq:vInq,diag:vDiag,slides:vSlides,design:vDesign,general:vGeneral,seo:vSeo,domain:vDomain,terms:vTerms,security:vSecurity};
+/* ---------- 캠페인 제안서 ---------- */
+var PST={new:'신규',review:'검토 중',fix:'수정 요청',ok:'가능 확정',no:'진행 불가',ordered:'발주 완료',done:'완료'};
+var propF='all',propQ='';
+async function vProp(root){
+ var r=await sb.from('proposals').select('*').order('created_at',{ascending:false}).limit(1000);
+ if(r.error){root.appendChild(h('div',{class:'empty',text:'제안서를 불러오지 못했습니다. SQL(006_proposals)을 실행했는지 확인해 주세요. ('+r.error.message+')'}));return}
+ var P=r.data;
+ var chips=h('div',{class:'chips'});
+ [['all','전체'],['flag','검토 필요(민감)']].concat(Object.keys(PST).map(function(k){return[k,PST[k]]})).forEach(function(p){
+  var n=p[0]==='all'?P.length:p[0]==='flag'?P.filter(function(x){return x.sensitive}).length:P.filter(function(x){return x.status===p[0]}).length;
+  chips.appendChild(h('button',{class:propF===p[0]?'on':'',text:p[1]+' '+n,onclick:function(){propF=p[0];render()}}))});
+ root.appendChild(chips);
+ var q=h('input',{type:'search',class:'inp',placeholder:'접수번호·대행사·광고주 검색',value:propQ,oninput:function(e){propQ=e.target.value;draw()}});
+ root.appendChild(h('div',{class:'tools'},q));
+ var list=h('div');root.appendChild(list);
+ function line(k,v){return v?h('div',{style:'font-size:14px;line-height:1.7;margin-top:2px'},h('b',{text:k+' '}),document.createTextNode(v)):null}
+ function draw(){list.textContent='';var qq=propQ.trim().toLowerCase();
+  var v=P.filter(function(x){return(propF==='all'||(propF==='flag'?x.sensitive:x.status===propF))&&(!qq||[x.ref,x.agency_company,x.agency_name,x.adv_name,x.adv_industry,x.summary].join(' ').toLowerCase().indexOf(qq)>=0)});
+  if(!v.length){list.appendChild(h('div',{class:'empty',text:'제안서가 없습니다.'}));return}
+  v.forEach(function(x){
+   var sel=h('select',{},Object.keys(PST).map(function(k){return h('option',{value:k,text:PST[k],selected:k===x.status})}));
+   var quote=h('input',{type:'text',class:'inp',placeholder:'견적·회신 요약 (예: 건당 00원, 최소 0건)',value:x.quote||'',maxlength:500});
+   var memo=h('textarea',{rows:2,placeholder:'내부 메모(대행사에게 보이지 않음)',value:x.admin_memo||''});
+   var sv=h('button',{class:'btn2',text:'저장',onclick:async function(){var u=await sb.from('proposals').update({status:sel.value,quote:quote.value||null,admin_memo:memo.value||null}).eq('id',x.id);if(u.error)toast('저장 실패: '+u.error.message,true);else{toast('저장했습니다');render()}}});
+   var dl=h('button',{class:'btn2 d',text:'삭제',style:'margin-top:6px',onclick:async function(){if(!confirm('삭제할까요? 되돌릴 수 없습니다.'))return;var d=await sb.from('proposals').delete().eq('id',x.id);if(d.error)toast('삭제 실패: '+d.error.message,true);else render()}});
+   var conds=(x.conditions||[]).map(function(c){return h('li',{text:(c.m==='out'?'[제외] ':'[포함] ')+(c.k||'')+(c.k&&c.t?': ':'')+(c.t||'')})});
+   var card=h('div',{class:'ic'},
+    h('div',{class:'h'},h('span',{text:x.ref+' · '+new Date(x.created_at).toLocaleString('ko-KR')}),h('span',{class:'st '+(x.status==='new'?'new':x.status==='done'?'done':'doing'),text:PST[x.status]})),
+    x.sensitive?h('div',{style:'background:#fff4e5;color:#9a5b00;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:700;font-size:13px',text:'⚠ 민감할 수 있는 조건이 포함되어 있습니다. 진행 전에 법적·제휴사 기준을 확인하세요.'}):null,
+    h('h3',{text:x.agency_company+' · '+x.agency_name}),
+    line('연락처',x.agency_phone+' · '+x.agency_email+(x.agency_biz_no?' · 사업자 '+x.agency_biz_no:'')+(x.invite_code?' · 초대코드 '+x.invite_code:'')),
+    line('광고주',x.adv_industry+(x.adv_name?' · '+x.adv_name:'')+(x.adv_hidden?' (비공개 요청)':'')+(x.region?' · '+x.region:'')),
+    line('목적',x.goal),line('타겟 요약',x.summary),
+    conds.length?h('ul',{style:'margin:6px 0 0 18px;font-size:14px;line-height:1.7'},conds):null,
+    line('설명',x.detail),line('규모·예산',[x.volume,x.budget].filter(Boolean).join(' / ')),
+    line('기간',[x.start_date,x.end_date].filter(Boolean).join(' ~ ')),line('소재',x.creative),line('심의',x.review_note),
+    h('div',{style:'margin-top:10px;display:grid;gap:6px'},sel,quote,memo,h('div',{class:'actions'},sv,dl)));
+   list.appendChild(card)})}
+ draw()}
+
+var VIEWS={dash:vDash,inq:vInq,prop:vProp,diag:vDiag,slides:vSlides,design:vDesign,general:vGeneral,seo:vSeo,domain:vDomain,terms:vTerms,security:vSecurity};
 async function render(){var root=$('view');root.textContent='';root.appendChild(h('div',{class:'empty',text:'불러오는 중…'}));var tmp=h('div');
  try{await VIEWS[view](tmp)}catch(e){tmp.textContent='화면을 불러오지 못했습니다: '+e.message}
  root.textContent='';while(tmp.firstChild)root.appendChild(tmp.firstChild);$('ttl').textContent=TITLES[view];
