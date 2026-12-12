@@ -12,8 +12,10 @@
 
 
 
+
 ## 마케팅 가이드
 - [가이드 목록](https://medisite.shop/guide/): 병원 홈페이지 SEO·AI 검색(GEO)·다국어 홈페이지 설명
+- [병원 홈페이지 SEO 기본 점검 10가지](https://medisite.shop/guide/hospital-seo-basic-checklist.html): SEO는 검색엔진이 페이지를 찾고 내용을 이해하도록 돕는 정리 활동입니다. 병원 홈페이지 담당자가 기본 개념과 확인 항목을 이해하고, 실제 공개 정보와 안내 경로를 점검할 때 참고할 기준을 정리합니다.
 - [GEO란 무엇인가: 병원 AI 검색 기초](https://medisite.shop/guide/hospital-geo-search-basics.html): GEO는 생성형 AI의 답변에서 웹 정보가 이해되고 활용될 수 있도록 정리하는 활동을 뜻합니다. 병원 홈페이지 담당자가 확인할 핵심 개념과 점검 기준을 쉽게 정리합니다.
 - [AI 답변에 "인용"된다는 것은 무슨 뜻인가요?](https://medisite.shop/guide/ai-citation-meaning.html): AI 검색에서 인용이란 AI가 답을 만들 때 참고한 홈페이지를 출처로 언급하거나 링크로 보여주는 것입니다. 병원 홈페이지가 준비할 점을 쉽게 정리했습니다.
 
