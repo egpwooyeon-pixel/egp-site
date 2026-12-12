@@ -563,3 +563,5 @@ form.inq select{background:#fff}
 @media(max-width:760px){.gdx-rel>div,.gdx-grid,.gdx-pn{grid-template-columns:minmax(0,1fr)}.gdx-art,.gdx-list{padding:32px 0 56px}.gdx-s h2{font-size:20px}.gdx-s p,.gdx-s li{font-size:16px}}
 .gdx-art,.gdx-list{text-align:left}
 .gdx-art h1,.gdx-art h2,.gdx-art h3,.gdx-list h1,.gdx-list h2,.gdx-card h2{text-align:left}
+.gdx-fig{margin:0 0 22px}.gdx-fig .gdx-img{margin:0}
+.gdx-fig figcaption{font-size:12px;color:#6b7080;margin-top:6px;text-align:left}
