@@ -158,6 +158,8 @@ var TPLS=[
  {name:'멜론 템플릿',tag:'첫 번째 템플릿',state:'병원 확인 전 시안',thumb:'assets/sample-homepage-thumb.webp',imgs:[['홈페이지 전체','assets/sample-homepage.webp']]},
  {name:'오드의원 템플릿',tag:'두 번째 템플릿',state:'참고 자료 등록 · 제작 전',thumb:'assets/tpl-b-thumb.webp',imgs:[['홈','assets/tpl-b-1.webp'],['소개','assets/tpl-b-2.webp'],['시술 안내','assets/tpl-b-3.webp'],['이벤트·가격','assets/tpl-b-4.webp'],['칼럼','assets/tpl-b-5.webp']]},
  {name:'오드의원 디자인 + 멜론 정보',tag:'한국어 시안',state:'내부 확인용 · 인물 비공개 처리',thumb:'assets/tpl-c-thumb.webp',imgs:[['홈','assets/tpl-c-1.webp'],['칼럼','assets/tpl-c-2.webp']]}
+,
+ {name:'밀리 템플릿',tag:'세 번째 템플릿',state:'병원 허락 · 10개 국어 제작 중 · 병원명 가림',thumb:'assets/tpl-d-thumb.webp',imgs:[['홈 (일부)','assets/tpl-d-1.webp']]}
 ];
 function openTpl(t){
  var dlg=h('dialog',{class:'tplm'}),body=h('div',{class:'tplb'});
