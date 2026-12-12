@@ -9,6 +9,12 @@
 - [무료 홈페이지 점검](https://medisite.shop/diag.html): 주소를 입력하면 검색·AI 대응 항목을 자동 점검
 - [개인정보 처리방침](https://medisite.shop/privacy.html)
 
+
+
+## 마케팅 가이드
+- [가이드 목록](https://medisite.shop/guide/): 병원 홈페이지 SEO·AI 검색(GEO)·다국어 홈페이지 설명
+- [AI 답변에 "인용"된다는 것은 무슨 뜻인가요?](https://medisite.shop/guide/ai-citation-meaning.html): AI 검색에서 인용이란 AI가 답을 만들 때 참고한 홈페이지를 출처로 언급하거나 링크로 보여주는 것입니다. 병원 홈페이지가 준비할 점을 쉽게 정리했습니다.
+
 ## 문의
 - 전화: 010-8225-4495
 - 이메일: ceo@egp.kr
