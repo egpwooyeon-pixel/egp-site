@@ -175,7 +175,27 @@ function vTemplates(root){
    h('span',{class:'tt'},h('img',{src:t.thumb,alt:t.name+' 미리보기',loading:'lazy'})),
    h('span',{class:'tn',text:t.name}),
    h('span',{class:'tg'},h('i',{text:t.tag}),h('i',{text:t.state}))))});
- root.appendChild(g)}
+ root.appendChild(g);
+ var PROMPT=['[요청] 세 번째 템플릿(다국어 시안) 디자인으로, 아래에 붙여넣은 "현재 병원 홈페이지"의 내용을 옮겨 새 홈페이지를 만들어 주세요.','',
+  '1. 비공개 저장소 중 다국어 템플릿 빌더 구조(틀 파일 + 언어별 내용 파일)를 가진 저장소를 찾아 그 디자인·구성을 뼈대로 씁니다. 병원 자료는 공개 저장소에 올리지 않습니다.',
+  '2. 아래 HTML/CSS에서 병원명, 진료·시술 항목, 의료진, 위치·연락처, 진료시간, 글, 이미지를 추출합니다. 외부 주소로만 걸린 이미지는 파일이 필요하니 목록으로 알려 주세요.',
+  '3. 템플릿에서 이 병원에 필요 없는 섹션은 삭제합니다. 작업 전에 "남길 섹션 / 뺄 섹션" 목록을 먼저 보여 주세요.',
+  '4. 글과 사진만 교체하고 디자인(색, 폰트, 레이아웃)은 템플릿 그대로 둡니다.',
+  '5. 병원 원본의 효과·후기·전후사진·1위·최고 같은 표현은 그대로 옮기지 말고 목록으로 따로 표시해 주세요(의료광고 확인용).',
+  '6. 의료진 사진은 사용 동의가 확인된 것만 씁니다. 모르면 가림 처리하거나 제외합니다.',
+  '7. 한국어 먼저 만들고, 영어 등 다른 언어는 별도로 요청하겠습니다.',
+  '8. 병원 정보에 없는 내용은 지어내지 말고 빈칸으로 표시합니다.',
+  '9. 작업 후 모바일(390·360·320px)과 PC(1280px) 점검 결과를 보고하고, 비공개 저장소에 올려 검토용 주소를 알려 주세요.','',
+  '--- 아래에 현재 병원 홈페이지의 HTML/CSS 코드를 붙여넣기 ---',''].join('\n');
+ var ta=h('textarea',{rows:16,readonly:true,style:'width:100%;font:inherit;font-size:13px;line-height:1.55;box-sizing:border-box'});ta.value=PROMPT;
+ var cp=h('button',{type:'button',class:'btn2',text:'프롬프트 복사',onclick:function(){
+  var ok=function(){toast('복사했습니다. 이 글 아래에 병원 홈페이지 코드를 붙여 넣어 보내세요')};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PROMPT).then(ok,function(){ta.select();toast('복사하지 못했습니다. 글을 선택해 직접 복사해 주세요',true)})}
+  else{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('복사하지 못했습니다. 글을 선택해 직접 복사해 주세요',true)}}}});
+ var pc=h('div',{class:'card',style:'margin-top:18px;max-width:760px'});
+ pc.appendChild(h('h2',{text:'세 번째 템플릿으로 만들기 프롬프트'}));
+ pc.appendChild(h('p',{class:'hint',text:'아래 글을 복사한 뒤, 그 밑에 현재 병원 홈페이지의 HTML/CSS 코드를 붙여 넣어 보내면 세 번째 템플릿 디자인으로 옮겨 만듭니다. 권리 확인이 끝난 자료만 사용하세요.',style:'margin:0 0 10px'}));
+ pc.appendChild(ta);pc.appendChild(h('div',{class:'actions'},cp));root.appendChild(pc)}
 function vDesign(root){
  if(setupNeeded)root.appendChild(setupNotice());
  var tabs=h('div',{class:'chips'});[['tpl','템플릿'],['banner','공지 배너'],['theme','색상'],['hero','메인 문구']].forEach(function(p){tabs.appendChild(h('button',{class:dTab===p[0]?'on':'',text:p[1],onclick:function(){dTab=p[0];render()}}))});
