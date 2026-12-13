@@ -160,6 +160,8 @@ var TPLS=[
  {name:'오드의원 디자인 + 멜론 정보',tag:'한국어 시안',state:'내부 확인용 · 인물 비공개 처리',thumb:'assets/tpl-c-thumb.webp',imgs:[['홈','assets/tpl-c-1.webp'],['칼럼','assets/tpl-c-2.webp']]}
 ,
  {name:'세 번째 템플릿',tag:'다국어 시안',state:'10개 국어 제작 중 · 병원명 가림',thumb:'assets/tpl-d-thumb.webp',imgs:[['홈 (일부)','assets/tpl-d-1.webp']]}
+,
+ {name:'네 번째 템플릿',tag:'치과 시안',state:'원본 확인 · 병원명·인물 가림',thumb:'assets/tpl-e-thumb.webp',imgs:[['홈 (일부)','assets/tpl-e-1.webp']]}
 ];
 function openTpl(t){
  var dlg=h('dialog',{class:'tplm'}),body=h('div',{class:'tplb'});
