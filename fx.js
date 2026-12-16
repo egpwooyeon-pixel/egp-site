@@ -32,7 +32,7 @@ els.concat(heroEls,lines,hks).forEach(function(e){io.observe(e)});
 
 /* ③ 메인 ChatGPT 답변 카드: 질문 입력 → 답변 등장 → 핵심 문구 강조 → 잠시 후 반복(화면에 보일 때만) */
 var card=document.querySelector('.chatcard'),q=card&&card.querySelector('.chat-q'),a=card&&card.querySelector('.chat-a');
-if(q&&a){var full=q.textContent,ps=$('p,h4',a),bs=$('b',a),timers=[],run=0,playing=false;
+if(q&&a){var full=q.textContent,ps=$('p',a),bs=$('b',a),timers=[],run=0,playing=false;
  bs.forEach(function(b){b.classList.add('hl')});
  function T(fn,ms){timers.push(setTimeout(fn,ms))}
  function clear(){timers.forEach(clearTimeout);timers=[]}

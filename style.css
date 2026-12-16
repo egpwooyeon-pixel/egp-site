@@ -590,3 +590,11 @@ form.inq select{background:#fff}
 .pp-ok{border:1px solid #e3e5ec;border-radius:14px;padding:28px 22px;text-align:center}
 .pp-ok h2{margin:0 0 12px;font-size:22px}.pp-ok p{line-height:1.8;margin:0 0 10px}.pp-ok b{color:#6d3fd1;font-size:20px;letter-spacing:.04em}
 @media(max-width:760px){.pp-f fieldset{grid-template-columns:minmax(0,1fr);padding:16px 14px}.pp-row{grid-template-columns:76px minmax(0,1fr) 40px}.pp-row .pp-t{grid-column:1/-1;grid-row:2}.pp-row .pp-x{grid-column:3;grid-row:1}.pp-sec{padding:32px 0 56px}}
+.chat-a p.ah{font-size:15px;font-weight:700;margin-top:6px}
+.rp p.rh{font-size:14px;font-weight:700;margin:6px 0 8px}
+.egpg-box{margin:0 0 18px;font-size:13px;line-height:1.6}
+.egpg-box b{display:block;margin-bottom:6px}
+.egpg-box ul{list-style:none;margin:0;padding:0}
+.egpg-box li{margin:3px 0;overflow-wrap:anywhere}
+.egpg-box a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.egpg-box time{opacity:.6;margin-left:6px;white-space:nowrap}
