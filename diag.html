@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>무료 홈페이지 SEO 점검·AI 검색 진단 | 홈페이지 점수 확인 | EGP</title>
 <link rel="canonical" href="https://medisite.shop/diag.html">
-<meta name="description" content="홈페이지 주소만 입력하면 검색(SEO)과 AI 검색(GEO) 대응 상태를 20개 항목으로 무료 점검해 점수와 개선 항목을 보여드립니다. 병원·업체 홈페이지 진단용 참고 점검이며 노출을 보장하지 않습니다.">
+<meta name="description" content="홈페이지 주소만 입력하면 검색(SEO)과 AI 검색(GEO) 대응 상태를 60개 이상 항목으로 무료 점검해 점수와 개선 항목을 보여드립니다. 병원·업체 홈페이지 진단용 참고 점검이며 노출을 보장하지 않습니다.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="EGP">
 <meta property="og:title" content="무료 홈페이지 SEO 점검·AI 검색 진단 | 홈페이지 점수 확인 | EGP">
-<meta property="og:description" content="주소만 입력하면 20개 항목으로 홈페이지의 SEO·AI 검색 대응 상태를 무료로 점검합니다.">
+<meta property="og:description" content="주소만 입력하면 60개 이상 항목으로 홈페이지의 SEO·AI 검색 대응 상태를 무료로 점검합니다.">
 <meta property="og:url" content="https://medisite.shop/diag.html">
 <meta property="og:image" content="https://medisite.shop/assets/og-index.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -29,13 +29,13 @@
 <section class="dg-hero"><div class="wrap">
  <p class="eyebrow">무료 진단 서비스</p>
  <h1>우리 홈페이지는<br><span class="hk">몇 점일까요?</span></h1>
- <p class="sub">주소만 입력하면 검색(SEO)과 AI 검색(GEO)에 대비된 정도를 <b>20개 항목</b>으로 자동 점검해 드립니다.</p>
+ <p class="sub">주소만 입력하면 검색(SEO)과 AI 검색(GEO)에 대비된 정도를 <b>60개 이상 항목</b>으로 자동 점검해 드립니다.</p>
  <form id="dgForm" class="hurl dgf" novalidate><input id="dgUrl" type="text" inputmode="url" maxlength="300" placeholder="예) egp.kr 또는 https://example.com" aria-label="홈페이지 주소" autocomplete="off"><button class="btn lime" id="dgBtn" type="submit">점검하기</button></form>
  <small class="hnote">입력한 주소의 첫 화면과 공개된 정보만 읽습니다. 입력한 주소와 점검 결과 요약(점수·등급)은 상담 안내와 서비스 개선을 위해 6개월간 저장됩니다. <a href="privacy.html" style="text-decoration:underline">처리방침</a></small>
 </div></section>
 
 <section id="dgRes" hidden><div class="wrap">
- <div id="dgLoad" class="dg-load" hidden><i></i><span>홈페이지를 읽고 20개 항목을 점검하고 있어요… (최대 20초)</span></div>
+ <div id="dgLoad" class="dg-load" hidden><i></i><span>홈페이지를 읽고 60개 이상 항목을 점검하고 있어요… (최대 20초)</span></div>
  <div id="dgErr" class="dg-err" role="alert" hidden></div>
  <div id="dgOut" hidden>
   <p class="dg-target">점검 주소 <b id="oUrl"></b> · <span id="oAt"></span></p>
@@ -43,7 +43,7 @@
    <div class="dg-left">
     <h2 class="dg-h">종합 평가</h2>
     <article class="dg-card">
-     <p class="dg-desc">검색엔진 최적화(SEO)와 AI 검색 대응(GEO)을<br><b>첫 화면 기준 20개 항목으로 평가한 종합 점수</b>입니다.</p>
+     <p class="dg-desc">검색엔진 최적화(SEO)와 AI 검색 대응(GEO)을<br><b>첫 화면 기준 60개 이상 항목으로 평가한 종합 점수</b>입니다.</p>
      <div class="dg-pills"><span>점검 페이지 <b>1개</b></span><span>점검 항목 <b id="pItems">0개</b></span><span>개선 필요 <b id="pFail">0개</b></span></div>
      <div class="dg-total">
       <div class="gw"><div class="gr" id="oGrade">-</div><small>평가 등급</small></div>
@@ -54,7 +54,7 @@
       <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl" id="oSearchC"/></g></svg><b id="oSearch">0</b><small>검색엔진 대응 수준</small></div>
       <div class="g"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="40" class="tr"/><circle cx="50" cy="50" r="40" class="fl ai" id="oAiC"/></g></svg><b id="oAi">0</b><small>AI 검색 대응</small></div>
      </div>
-     <div class="dg-radar"><svg id="oRadar" viewBox="0 0 500 420" role="img" aria-label="5개 영역별 대응 정도 차트"></svg><span>SEO·GEO 대응 진단 차트</span></div>
+     <div class="dg-radar"><svg id="oRadar" viewBox="0 0 500 420" role="img" aria-label="영역별 대응 정도 차트"></svg><span>SEO·GEO 대응 진단 차트</span></div>
     </article>
     <div id="oFix" hidden><h2 class="dg-h">개선 제안</h2><article class="dg-card"><p class="dg-desc">아래 항목을 개선하면 <b>검색과 AI 노출 준비</b>에 도움이 됩니다.</p><div class="tags" id="oTags"></div></article></div>
    </div>
@@ -134,21 +134,23 @@ $('btnImg').addEventListener('click',function(){if(!LAST)return;var b=this;b.dis
 $('btnPrint').addEventListener('click',function(){if(LAST)window.print()});
 function fail(m){load.hidden=true;out.hidden=true;err.hidden=false;err.textContent=m;btn.disabled=false;btn.textContent='점검하기'}
 var CATS=[
- {k:'구조화 정보',ax:['구조화','정보'],ids:[1,2,3],d:'AI와 검색엔진이 업체 정보를 정확히 읽는 데 쓰는 기본 정보입니다.'},
- {k:'AI 접근',ax:['AI','접근'],ids:[5,7,8,9],d:'AI와 검색엔진이 사이트를 읽을 수 있게 열려 있는지 확인합니다.'},
- {k:'콘텐츠 구성',ax:['콘텐츠','구성'],ids:[4,6,12,13],d:'질문에 답하기 좋은 글 구성인지 확인합니다.'},
- {k:'검색 기본 설정',ax:['검색','기본'],ids:[10,11,14,16,17],d:'검색 결과에 보이는 제목·설명 등 기본 설정입니다.'},
- {k:'공유·기술',ax:['공유·','기술'],ids:[15,18,19,20],d:'모바일 설정, 공유 미리보기, 보안 연결, 사이트 지도입니다.'}];
-function catScore(items,c){var W={pass:1,warn:.5,fail:0},a=items.filter(function(i){return c.ids.indexOf(i.id)>=0&&i.status!=='na'});return a.length?Math.round(a.reduce(function(s,i){return s+W[i.status]},0)/a.length*100):0}
+ {k:'구조화 정보',ax:['구조화','정보'],ids:[1,2,3,21,22,23,24,25,26],d:'AI와 검색엔진이 업체 정보를 정확히 읽는 데 쓰는 기본 정보입니다.'},
+ {k:'AI 접근',ax:['AI','접근'],ids:[5,7,8,9,27,28,29],d:'AI와 검색엔진이 사이트를 읽을 수 있게 열려 있는지 확인합니다.'},
+ {k:'콘텐츠 구성',ax:['콘텐츠','구성'],ids:[4,6,12,13,30,31,32],d:'질문에 답하기 좋은 글 구성인지 확인합니다.'},
+ {k:'AI 답변 대응',ax:['AI 답변','대응'],ids:[33,34,35,36,37,38,39,40],d:'AI가 신뢰하고 인용하기 좋은 정보와 최신성을 확인합니다.'},
+ {k:'검색 기본 설정',ax:['검색','기본'],ids:[10,11,14,16,17,41,42,43,44,45],d:'검색 결과에 보이는 제목·설명, 제목 구조, 링크, 이미지 설명 등 기본 설정입니다.'},
+ {k:'공유·보안',ax:['공유·','보안'],ids:[15,18,19,20,46,47,48,49,50,51,52,53],d:'모바일 설정, 공유 미리보기, 보안 연결, 오류 페이지, 사이트 지도 등입니다.'},
+ {k:'페이지 속도',ax:['페이지','속도'],ids:[54,55,56,57,58,59,60,61,62],d:'서버 응답, 로딩, 압축, 이미지·파일 구성 등 속도 관련 항목입니다.'}];
+function catScore(items,c){var W={pass:1,warn:.4,fail:0},a=items.filter(function(i){return c.ids.indexOf(i.id)>=0&&i.status!=='na'});return a.length?Math.round(a.reduce(function(s,i){return s+W[i.status]},0)/a.length*100):0}
 function radar(items){var svg=$('oRadar'),NS='http://www.w3.org/2000/svg',cx=250,cy=215,R=125;svg.textContent='';
  function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e}
- function pt(i,f){var a=(-90+i*72)*Math.PI/180;return[cx+Math.cos(a)*R*f,cy+Math.sin(a)*R*f]}
+ function pt(i,f){var a=(-90+i*360/CATS.length)*Math.PI/180;return[cx+Math.cos(a)*R*f,cy+Math.sin(a)*R*f]}
  [.25,.5,.75,1].forEach(function(f){el('polygon',{points:CATS.map(function(c,i){return pt(i,f).join(',')}).join(' '),fill:'none',stroke:f===1?'#c9c1e6':'#e8e3f6','stroke-width':f===1?2:1.5})});
  CATS.forEach(function(c,i){var p=pt(i,1);el('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:'#e8e3f6','stroke-width':1.5})});
  var sc=CATS.map(function(c){return catScore(items,c)});
  el('polygon',{points:sc.map(function(v,i){return pt(i,Math.max(v,4)/100).join(',')}).join(' '),fill:'rgba(109,63,209,.18)',stroke:'#6d3fd1','stroke-width':2.5,'stroke-linejoin':'round'});
  sc.forEach(function(v,i){var p=pt(i,Math.max(v,4)/100);el('circle',{cx:p[0],cy:p[1],r:5,fill:'#6d3fd1'})});
- CATS.forEach(function(c,i){var a=(-90+i*72)*Math.PI/180,x=cx+Math.cos(a)*(R+26),y=cy+Math.sin(a)*(R+26),an=Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle';
+ CATS.forEach(function(c,i){var a=(-90+i*360/CATS.length)*Math.PI/180,x=cx+Math.cos(a)*(R+26),y=cy+Math.sin(a)*(R+26),an=Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle';
   var t=el('text',{x:x,y:y-(Math.sin(a)<-.5?44:Math.sin(a)>.5?-6:22),'text-anchor':an,fill:'#4a2fa0','font-size':'21','font-weight':'700'});
   [c.ax[0],c.ax[1],sc[i]+'점'].forEach(function(line,k){var ts=document.createElementNS(NS,'tspan');ts.setAttribute('x',x);ts.setAttribute('dy',k?'22':'0');if(k===2){ts.setAttribute('fill','#6b6f85');ts.setAttribute('font-weight','600')}ts.textContent=line;t.appendChild(ts)})})}
 var RAF=0;
