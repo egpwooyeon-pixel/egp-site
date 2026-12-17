@@ -49,9 +49,10 @@ async function adVolume(kw) {
   const r = await fetch('https://api.searchad.naver.com' + uri + '?showDetail=1&hintKeywords=' + encodeURIComponent(kw), { headers: { 'X-Timestamp': ts, 'X-API-KEY': key, 'X-Customer': cus, 'X-Signature': sig } });
   if (!r.ok) { let m = ''; try { m = (await r.text()).slice(0, 80); } catch (x) {} throw new Error('ad ' + r.status + ' ' + m); }
   const j = await r.json(); const list = (j.keywordList || []);
-  const row = list.find(x => String(x.relKeyword).replace(/\s/g, '') === kw) || null;
+  const norm = x => String(x.relKeyword).replace(/\s/g, '').toLowerCase();
+  const row = list.find(x => norm(x) === kw) || null;
   const toV = x => num(x.monthlyPcQryCnt) + num(x.monthlyMobileQryCnt);
-  return { V: row ? toV(row) : 0, found: !!row, related: list.filter(x => x !== row).sort((a, b) => toV(b) - toV(a)).slice(0, 5).map(x => ({ k: x.relKeyword, v: toV(x) })) };
+  return { V: row ? toV(row) : 0, found: !!row, n: list.length, first: list.slice(0, 3).map(x => x.relKeyword + ':' + x.monthlyPcQryCnt + '/' + x.monthlyMobileQryCnt).join(', '), related: list.filter(x => x !== row).sort((a, b) => toV(b) - toV(a)).slice(0, 5).map(x => ({ k: x.relKeyword, v: toV(x) })) };
 }
 async function dlTrend(kw) {
   const end = new Date(), start = new Date(Date.UTC(end.getUTCFullYear() - 1, end.getUTCMonth() - 1, 1));
@@ -107,7 +108,7 @@ exports.handler = async function (event) {
       cache.set(ck, c); if (cache.size > 500) cache.clear();
     }
     const p = params();
-    if (!c.ad.found || c.ad.V <= 0) return json(200, { ok: false, nodata: true, keyword: kw, left: free - used, free, error: `‘${kw}’의 검색량 데이터를 찾지 못했습니다. 더 일반적인 표현으로 다시 입력해 보세요.` });
+    if (!c.ad.found || c.ad.V <= 0) return json(200, { ok: false, nodata: true, keyword: kw, detail: `응답 ${c.ad.n}건, 일치=${c.ad.found}, 앞부분: ${String(c.ad.first).slice(0, 90)}`, left: free - used, free, error: `‘${kw}’의 검색량 데이터를 찾지 못했습니다. 더 일반적인 표현으로 다시 입력해 보세요.` });
     const V = c.ad.V, est = estimate(V, p);
     const n = used + 1;
     return json(200, { ok: true, keyword: kw, naverMonthly: V, est, series: series(V, c.data, p), related: c.ad.related, ratio: p.ratio, share: p.share, left: Math.max(0, free - n), free, mock: mockOn && !hasKeys, asOf: new Date().toISOString().slice(0, 10) }, { 'Set-Cookie': setCookie(n) });
