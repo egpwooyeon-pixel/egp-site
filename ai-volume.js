@@ -38,7 +38,7 @@ f.addEventListener('submit',function(e){
  call({q:v}).then(function(j){btn.disabled=false;btn.textContent='조회하기';
   if(j.ok)return render(j);
   if(typeof j.left==='number')left(j.left,j.free);
-  if(j.limit){say(j.error+' 더 많은 조회가 필요하시면 상담을 신청해 주세요.','warn')}else say(j.error||'조회하지 못했습니다.','warn');setC(null);det.hidden=true;
+  if(j.limit){say(j.error+' 더 많은 조회가 필요하시면 상담을 신청해 주세요.','warn')}else say((j.error||'조회하지 못했습니다.')+(j.detail?' (오류: '+j.detail+')':''),'warn');setC(null);det.hidden=true;
  }).catch(function(){btn.disabled=false;btn.textContent='조회하기';say('서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.','warn')});
 });
 call({q:'확인',peek:true}).then(function(j){if(j&&j.peek)left(j.left,j.free)}).catch(function(){});

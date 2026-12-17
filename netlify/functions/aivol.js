@@ -47,7 +47,7 @@ async function adVolume(kw) {
   const ts = String(Date.now()), uri = '/keywordstool', key = process.env.NAVER_AD_API_KEY, sec = process.env.NAVER_AD_SECRET, cus = process.env.NAVER_AD_CUSTOMER;
   const sig = crypto.createHmac('sha256', sec).update(ts + '.GET.' + uri).digest('base64');
   const r = await fetch('https://api.searchad.naver.com' + uri + '?showDetail=1&hintKeywords=' + encodeURIComponent(kw), { headers: { 'X-Timestamp': ts, 'X-API-KEY': key, 'X-Customer': cus, 'X-Signature': sig } });
-  if (!r.ok) throw new Error('ad ' + r.status);
+  if (!r.ok) { let m = ''; try { m = (await r.text()).slice(0, 80); } catch (x) {} throw new Error('ad ' + r.status + ' ' + m); }
   const j = await r.json(); const list = (j.keywordList || []);
   const row = list.find(x => String(x.relKeyword).replace(/\s/g, '') === kw) || null;
   const toV = x => num(x.monthlyPcQryCnt) + num(x.monthlyMobileQryCnt);
@@ -112,7 +112,8 @@ exports.handler = async function (event) {
     const n = used + 1;
     return json(200, { ok: true, keyword: kw, naverMonthly: V, est, series: series(V, c.data, p), related: c.ad.related, ratio: p.ratio, share: p.share, left: Math.max(0, free - n), free, mock: mockOn && !hasKeys, asOf: new Date().toISOString().slice(0, 10) }, { 'Set-Cookie': setCookie(n) });
   } catch (e) {
-    return json(200, { ok: false, error: '데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.' });
+    const code = String(e && e.message || 'error').replace(/[^\w .:-]/g, '').slice(0, 60);   // 비밀 값 없는 오류 종류만 알려줌(원인 파악용)
+    return json(200, { ok: false, detail: code, error: '데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.' });
   }
 };
 exports._t = { extractKeyword, estimate, series, params, readCount, sign };
