@@ -615,3 +615,4 @@ form.inq select{background:#fff}
 a.rf-box{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}a.rf-box:hover{transform:translateY(-4px)}
 .rf-more{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:var(--pur-d);border-bottom:2px solid var(--pur-xl)}
 dialog.modal.rf-d{max-width:520px}
+dialog.modal.rf-pg{max-width:760px}dialog.modal.rf-pg img{margin:0 0 10px;border:1px solid #e6e2f3}
