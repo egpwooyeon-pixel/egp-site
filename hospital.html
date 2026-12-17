@@ -110,15 +110,15 @@
  <h2>개선 전후 <em>진단 점수</em> 비교</h2>
  <p class="sub">한 병원의 공식 홈페이지(병원명 비공개)를 EGP 무료 진단으로 측정한 값과, 같은 내용을 새 구조로 다시 만든 시안의 측정값입니다.</p>
  <div class="rf-grid">
-  <div class="rf-box rf-bf"><span class="rf-tag">개선 전</span><b class="rf-n">53.3</b><small>/ 100 종합 점수</small>
+  <a class="rf-box rf-bf" href="#reference" data-modal="rf-bf" aria-label="개선 전 진단 결과 원본 보기"><span class="rf-tag">개선 전</span><b class="rf-n">53.3</b><small>/ 100 종합 점수</small>
    <div class="rf-bar"><i style="width:60%"></i><span>검색엔진 대응 <b>60</b></span></div>
    <div class="rf-bar"><i style="width:45.2%"></i><span>AI 검색 대응 <b>45.2</b></span></div>
-   <p class="rf-c">양호 28 · 일부 미흡 10 · 개선 필요 23</p></div>
+   <p class="rf-c">양호 28 · 일부 미흡 10 · 개선 필요 23</p><span class="rf-more">진단 결과 원본 보기 ↗</span></a>
   <div class="rf-arr" aria-hidden="true">→</div>
-  <div class="rf-box rf-af"><span class="rf-tag">개선 후 시안</span><b class="rf-n">94</b><small>/ 100 종합 점수</small>
+  <a class="rf-box rf-af" href="#reference" data-modal="rf-af" aria-label="개선 후 시안 진단 결과 원본 보기"><span class="rf-tag">개선 후 시안</span><b class="rf-n">94</b><small>/ 100 종합 점수</small>
    <div class="rf-bar"><i style="width:100%"></i><span>검색엔진 대응 <b>100</b></span></div>
    <div class="rf-bar"><i style="width:86.9%"></i><span>AI 검색 대응 <b>86.9</b></span></div>
-   <p class="rf-c">양호 58 · 일부 미흡 2 · 개선 필요 2</p></div>
+   <p class="rf-c">양호 58 · 일부 미흡 2 · 개선 필요 2</p><span class="rf-more">진단 결과 원본 보기 ↗</span></a>
  </div>
  <div class="cards rf-ch">
   <div class="card"><h3>정보 구조 정리</h3><p>병원·의료진·진료시간·위치 정보를 검색엔진과 AI가 읽기 쉬운 형태로 정리했습니다.</p></div>
@@ -174,6 +174,14 @@
  <p>현재 홈페이지 주소만 알려주셔도 범위와 견적을 안내드립니다.</p>
  <a class="btn lime" href="index.html#contact">상담 신청</a>
 </div></div>
+<dialog id="rf-bf" class="modal wide rf-d" aria-label="개선 전 진단 결과">
+ <button class="x" type="button" aria-label="닫기" data-close>×</button>
+ <img src="assets/ref-before.webp" width="407" height="2000" alt="개선 전 EGP 무료 홈페이지 진단 결과 화면(주소 비공개)" loading="lazy">
+</dialog>
+<dialog id="rf-af" class="modal wide rf-d" aria-label="개선 후 시안 진단 결과">
+ <button class="x" type="button" aria-label="닫기" data-close>×</button>
+ <img src="assets/ref-after.webp" width="477" height="2000" alt="개선 후 시안 EGP 무료 홈페이지 진단 결과 화면(주소 비공개)" loading="lazy">
+</dialog>
 <dialog id="blog" class="modal" aria-labelledby="blog-t">
  <button class="x" type="button" aria-label="닫기" data-close>×</button>
  <div class="eyebrow">BLOG</div>
