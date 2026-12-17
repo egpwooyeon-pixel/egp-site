@@ -7,6 +7,7 @@
 - [병·의원 다국어 홈페이지](https://medisite.shop/hospital.html): 패키지 구성과 요금 안내
 - [결제 데이터 기반 타겟 마케팅](https://medisite.shop/pay-ai.html): 상품 소개와 진행 방식
 - [무료 홈페이지 점검](https://medisite.shop/diag.html): 주소를 입력하면 검색·AI 대응 항목을 자동 점검
+- [AI 질문량 추정 조회](https://medisite.shop/ai-volume.html): 네이버 검색 데이터로 ChatGPT·Gemini·Perplexity 월간 질문량을 추정(추정치)
 - [개인정보 처리방침](https://medisite.shop/privacy.html)
 
 
