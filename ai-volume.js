@@ -6,7 +6,7 @@ function say(t,kind){msg.textContent=t;msg.className='av-msg '+(kind||'');msg.hi
 function setC(est){document.querySelectorAll('#avCards [data-k]').forEach(function(b){var v=est?est[b.dataset.k]:null;b.textContent=v==null?'—':fmt(v);b.nextElementSibling.hidden=v!=null&&v<10})}
 function chart(){
  if(!cur)return;var s=cur.series.slice(-N),box=$('avSvg');box.textContent='';
- if(s.length<2){box.textContent='월별 추이 데이터를 불러오지 못했습니다.';return}
+ if(s.length<2){document.querySelector('.av-chart').hidden=true;return}document.querySelector('.av-chart').hidden=false;
  var W=640,H=240,pl=44,pr=14,pt=16,pb=30,mx=Math.max.apply(null,s.map(function(x){return x.v}))||1,top=Math.ceil(mx*1.15/10)*10;
  var X=function(i){return pl+(W-pl-pr)*i/(s.length-1)},Y=function(v){return pt+(H-pt-pb)*(1-v/top)};
  var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('role','img');

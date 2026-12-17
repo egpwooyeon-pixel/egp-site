@@ -1,6 +1,6 @@
 /* AI 질문량 추정 (netlify function)
  * 네이버 검색광고 API(월간 검색량) + 네이버 데이터랩(월별 추이)로 계산한 "추정치"입니다.
- * 키는 Netlify 환경변수에만 둡니다: NAVER_AD_API_KEY, NAVER_AD_SECRET, NAVER_AD_CUSTOMER, NAVER_DL_ID, NAVER_DL_SECRET
+ * 키는 Netlify 환경변수에만 둡니다: NAVER_AD_API_KEY, NAVER_AD_SECRET, NAVER_AD_CUSTOMER (필수), NAVER_DL_ID, NAVER_DL_SECRET (선택: 월별 그래프)
  * 선택: AIVOL_SECRET(쿠키 서명), AIVOL_RATIO, AIVOL_SPLIT("60,33,7"), AIVOL_FREE(기본 5), AIVOL_MOCK=1(로컬 시험 전용) */
 const crypto = require('crypto');
 const CFG = require('./aivol-config.json');
@@ -97,12 +97,13 @@ exports.handler = async function (event) {
   const kw = extractKeyword(q);
   if (kw.length < 2) return json(200, { ok: false, error: '핵심 키워드를 찾지 못했습니다. 예) 강남 성형외과 추천' });
   const mockOn = process.env.AIVOL_MOCK === '1';
-  const hasKeys = process.env.NAVER_AD_API_KEY && process.env.NAVER_AD_SECRET && process.env.NAVER_AD_CUSTOMER && process.env.NAVER_DL_ID && process.env.NAVER_DL_SECRET;
+  const hasKeys = process.env.NAVER_AD_API_KEY && process.env.NAVER_AD_SECRET && process.env.NAVER_AD_CUSTOMER;   // 데이터랩 키는 선택(없으면 월별 그래프만 빠짐)
+  const hasDl = process.env.NAVER_DL_ID && process.env.NAVER_DL_SECRET;
   if (!hasKeys && !mockOn) return json(200, { ok: false, pending: true, left: free - used, free, error: '데이터 연결을 준비하고 있습니다. 곧 이용하실 수 있습니다.' });
   try {
     const ck = kw + '|' + new Date().toISOString().slice(0, 10); let c = cache.get(ck);
     if (!c) {
-      if (mockOn) c = mock(kw); else { const [ad, data] = await Promise.all([adVolume(kw), dlTrend(kw).catch(() => [])]); c = { ad, data }; }
+      if (mockOn) { c = mock(kw); if (process.env.AIVOL_MOCK_NODL === '1') c.data = []; } else { const [ad, data] = await Promise.all([adVolume(kw), hasDl ? dlTrend(kw).catch(() => []) : Promise.resolve([])]); c = { ad, data }; }
       cache.set(ck, c); if (cache.size > 500) cache.clear();
     }
     const p = params();
