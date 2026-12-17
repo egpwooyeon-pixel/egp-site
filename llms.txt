@@ -14,8 +14,14 @@
 
 
 
+
 ## 마케팅 가이드
 - [가이드 목록](https://medisite.shop/guide/): 병원 홈페이지 SEO·AI 검색(GEO)·다국어 홈페이지 설명
+- [병원 홈페이지 제목과 설명문 쓰는 법](https://medisite.shop/guide/hospital-page-title-description.html): 페이지 제목은 어떤 내용을 다루는지 알려주고 설명문은 내용을 간단히 요약합니다. 병원 홈페이지 담당자가 기본 개념과 확인 항목을 이해하고, 실제 공개 정보와 안내 경로를 점검할 때 참고할 기준을 정리합니다.
+- [AI는 병원 정보를 어디서 읽을까요?](https://medisite.shop/guide/ai-hospital-information-sources.html): 검색을 사용하는 AI는 접근 가능한 웹 자료를 참고할 수 있습니다. 병원 홈페이지 담당자가 기본 개념과 확인 항목을 이해하고, 실제 공개 정보와 안내 경로를 점검할 때 참고할 기준을 정리합니다.
+- [병원 이름과 연락 정보를 일관되게 관리하는 이유](https://medisite.shop/guide/consistent-hospital-contact-information.html): 병원 이름과 주소, 전화번호가 채널마다 다르면 이용자가 현재 정보를 판단하기 어려워집니다. 병원 홈페이지 담당자가 확인할 핵심 개념과 점검 기준을 쉽게 정리합니다.
+- [병원 홈페이지 무료 점검, 무엇을 볼까요?](https://medisite.shop/guide/hospital-website-audit-checkpoints.html): 홈페이지 점검은 화면의 완성도뿐 아니라 정보의 정확성과 이용 경로를 살펴보는 일입니다. 병원 홈페이지 담당자가 기본 개념과 확인 항목을 이해하고, 실제 공개 정보와 안내 경로를 점검할 때 참고할 기준을 정리합니다.
+- [외국인용 병원 홈페이지의 기본 정보 7가지](https://medisite.shop/guide/international-hospital-essential-information.html): 외국어 홈페이지는 언어가 달라도 기본 정보를 정확히 찾을 수 있어야 합니다. 병원 홈페이지 담당자가 기본 개념과 확인 항목을 이해하고, 실제 공개 정보와 안내 경로를 점검할 때 참고할 기준을 정리합니다.
 - [병원 홈페이지 SEO 기본 점검 10가지](https://medisite.shop/guide/hospital-seo-basic-checklist.html): SEO는 검색엔진이 페이지를 찾고 내용을 이해하도록 돕는 정리 활동입니다. 병원 홈페이지 담당자가 기본 개념과 확인 항목을 이해하고, 실제 공개 정보와 안내 경로를 점검할 때 참고할 기준을 정리합니다.
 - [GEO란 무엇인가: 병원 AI 검색 기초](https://medisite.shop/guide/hospital-geo-search-basics.html): GEO는 생성형 AI의 답변에서 웹 정보가 이해되고 활용될 수 있도록 정리하는 활동을 뜻합니다. 병원 홈페이지 담당자가 확인할 핵심 개념과 점검 기준을 쉽게 정리합니다.
 - [AI 답변에 "인용"된다는 것은 무슨 뜻인가요?](https://medisite.shop/guide/ai-citation-meaning.html): AI 검색에서 인용이란 AI가 답을 만들 때 참고한 홈페이지를 출처로 언급하거나 링크로 보여주는 것입니다. 병원 홈페이지가 준비할 점을 쉽게 정리했습니다.
