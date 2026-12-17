@@ -44,7 +44,7 @@ const num = x => { const n = parseInt(String(x).replace(/[^0-9]/g, ''), 10); ret
 
 /* ---------- 네이버 API ---------- */
 async function adVolume(kw) {
-  const ts = String(Date.now()), uri = '/keywordstool', key = process.env.NAVER_AD_API_KEY, sec = process.env.NAVER_AD_SECRET, cus = process.env.NAVER_AD_CUSTOMER;
+  const ts = String(Date.now()), uri = '/keywordstool', key = String(process.env.NAVER_AD_API_KEY).trim(), sec = String(process.env.NAVER_AD_SECRET).trim(), cus = String(process.env.NAVER_AD_CUSTOMER).trim();
   const sig = crypto.createHmac('sha256', sec).update(ts + '.GET.' + uri).digest('base64');
   const r = await fetch('https://api.searchad.naver.com' + uri + '?showDetail=1&hintKeywords=' + encodeURIComponent(kw), { headers: { 'X-Timestamp': ts, 'X-API-KEY': key, 'X-Customer': cus, 'X-Signature': sig } });
   if (!r.ok) { let m = ''; try { m = (await r.text()).slice(0, 80); } catch (x) {} throw new Error('ad ' + r.status + ' ' + m); }
