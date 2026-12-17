@@ -113,7 +113,12 @@ exports.handler = async function (event) {
     return json(200, { ok: true, keyword: kw, naverMonthly: V, est, series: series(V, c.data, p), related: c.ad.related, ratio: p.ratio, share: p.share, left: Math.max(0, free - n), free, mock: mockOn && !hasKeys, asOf: new Date().toISOString().slice(0, 10) }, { 'Set-Cookie': setCookie(n) });
   } catch (e) {
     const code = String(e && e.message || 'error').replace(/[^\w .:-]/g, '').slice(0, 60);   // 비밀 값 없는 오류 종류만 알려줌(원인 파악용)
-    return json(200, { ok: false, detail: code, error: '데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.' });
+    let shape = '';   // 값 자체는 알리지 않고 '모양'만 점검(원인 파악용)
+    if (/^ad 40/.test(code)) {
+      const k = String(process.env.NAVER_AD_API_KEY || '').trim(), sc = String(process.env.NAVER_AD_SECRET || '').trim(), cu = String(process.env.NAVER_AD_CUSTOMER || '').trim();
+      shape = ' | 고객ID ' + (/^\d+$/.test(cu) ? cu.length + '자리 숫자' : '숫자 아님') + ', 라이선스 ' + (/^0100000000[0-9a-f]{54}$/i.test(k) ? '모양 정상' : '모양 이상(길이 ' + k.length + ')') + ', 비밀키 길이 ' + sc.length + (/\s/.test(sc) ? '(공백포함)' : '') + (/^0100000000/.test(sc) ? '(라이선스와 같은 모양!)' : '');
+    }
+    return json(200, { ok: false, detail: code + shape, error: '데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.' });
   }
 };
 exports._t = { extractKeyword, estimate, series, params, readCount, sign };
