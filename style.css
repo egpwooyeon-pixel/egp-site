@@ -661,3 +661,30 @@ dialog.modal.rf-pg{max-width:760px}dialog.modal.rf-pg img{margin:0 0 10px;border
 .av-cta{text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @media(max-width:760px){.av-cards{grid-template-columns:1fr 1fr}.av-hero h1{font-size:34px}.av-c b{font-size:24px}.av-box{padding:22px 16px}}
 @media(max-width:380px){.av-form{flex-direction:column}.av-form .btn{width:100%}}
+
+/* 요금 카드 */
+.ptc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 18px;align-items:stretch}
+.ptc-card{background:#fff;border:1px solid #e1dcf2;border-radius:var(--r);padding:26px 22px;display:flex;flex-direction:column}
+.ptc-card.hot{background:var(--pur-d);color:#fff;border-color:var(--pur-d)}
+.ptc-card h3{font-size:14px;letter-spacing:.14em;font-weight:900;color:var(--pur-d)}
+.ptc-card.hot h3{color:var(--lime)}
+.ptc-price{margin:10px 0 16px;padding-bottom:16px;border-bottom:1px solid #eee9f8}
+.ptc-card.hot .ptc-price{border-color:#ffffff33}
+.ptc-price b{display:block;font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.25}
+.ptc-price small{font-size:12px;color:var(--mute)}
+.ptc-card.hot .ptc-price small{color:#ffffffc0}
+.ptc-card ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:22px;flex:1}
+.ptc-card li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;line-height:1.45;padding-left:20px;position:relative}
+.ptc-card li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--pur-d);font-weight:900}
+.ptc-card.hot li::before{color:var(--lime)}
+.ptc-card li b{font-weight:700}
+.ptc-card li span{text-align:right;color:var(--mute);font-size:13px}
+.ptc-card.hot li span{color:#ffffffd9}
+.ptc-cta{text-align:center;width:100%}
+.ptc-more{margin:6px 0 18px}
+.ptc-more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--pur-d);padding:10px 0;list-style:none;text-align:center}
+.ptc-more summary::after{content:" \25BE"}
+.ptc-more[open] summary::after{content:" \25B4"}
+.ptc-more summary::-webkit-details-marker{display:none}
+.ptc-more .tbl{margin-top:8px}
+@media(max-width:860px){.ptc-grid{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}}
